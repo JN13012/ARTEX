@@ -15,7 +15,7 @@ Le [go.mod d’ARTEX](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9
 
 ## Index des études
 
-**4 études techniques clôturées sur 12 (33,3 %).** Voir le
+**5 études techniques clôturées sur 12 (41,7 %).** Voir le
 [registre de couverture](../../synthesis/AUDIT_COVERAGE.md) pour les
 périmètres, les preuves et les limites.
 
@@ -26,13 +26,29 @@ périmètres, les preuves et les limites.
 | 03 | [NORMA_SDK.md](NORMA_SDK.md) · [NORMA_SDK_INTEGRATION.md](NORMA_SDK_INTEGRATION.md) · [NORMA_SDK_DIFF.md](NORMA_SDK_DIFF.md) | Clôturée | Contrats natifs de F v0.4.12. Contrats hôtes, autorités et frontières de confiance dans ARTEX épinglé. Filiation et écarts C/F/O/P de Norma, y compris les limites des oracles statiques. |
 | 04 | [AGENT_ARCHITECTURE.md](AGENT_ARCHITECTURE.md) | Clôturée sur le plan documentaire | Rôles agentiques, Engine et séparation des responsabilités. |
 | 05 | [DOUBLE_GRAPH.md](DOUBLE_GRAPH.md) | Prochaine étude | Asset Graph, Exploration Graph, couverture et persistance. |
-| 06 | [TOOLS.md](TOOLS.md) | Pilotage parallèle distinct | Inventaire des outils, formats, catalogue, MCP et dépendances. |
+| 06 | [TOOLS.md](TOOLS.md) | Validée pour publication à portée statique locale | Inventaire des outils, formats, catalogue, MCP et dépendances. |
 | 07 | [KNOWLEDGE_AND_SKILLS.md](KNOWLEDGE_AND_SKILLS.md) | À auditer | Référentiels, consultation documentaire et skills. |
 | 08 | [MEMORY_AND_LESSONS.md](MEMORY_AND_LESSONS.md) | À auditer | Sessions, mémoire, enseignements et limites du RSI. |
 | 09 | [EXECUTION_AND_TRUST.md](EXECUTION_AND_TRUST.md) | À auditer | Contrats d’exécution, autorisation, isolation et frontières de confiance. |
 | 10 | [OBSERVABILITY_LIFECYCLE.md](OBSERVABILITY_LIFECYCLE.md) | À auditer | Observabilité, preuves, archives et cycle de vie. |
 | 11 | [BENCHMARKS.md](BENCHMARKS.md) | À auditer | Tests, corpus d’évaluation, métriques et limites de qualification. |
 | 12 | [RECOMMENDATIONS.md](RECOMMENDATIONS.md) | À consolider après ARTEX_DIFF | Synthèse des enseignements et décisions proposées pour Argos V2. |
+
+<a id="archives-etude-06"></a>
+### Accès aux archives de l’étude 06
+
+La remise terminale est conservée hors Git dans
+`/home/cyber/work/argos-research/06_TOOLS/terminale/P4-FIX.zip`
+(SHA-256 `1079bcfa84af727ca868937bbfcdc8e2c7b65502f3962ab868bc41d76596aecf`).
+Elle contient `P4-FIX/RECONCILIATION_CONSOLIDATED.csv`, le registre des preuves et
+assertions, et `P4-FIX/BILAN_P3.md`, le bilan des populations et arbitrages.
+Les validations sont conservées dans `06_TOOLS/validations/`.
+
+Le SHA-256 du TOOLS original validé et conservé dans le ZIP est
+`33493f45b679c29c32da1980e119f520b5427adf0fb0a3722259c262a5d97b62`.
+La version destinée à Git a pour SHA-256 `befa6fae69eaed02ea4076f2770bb35d9f232e44c79c2d8dfa789ba4ae47ba26`.
+Seules les deux destinations des liens vers le registre et le bilan ont été
+modifiées pour pointer vers cette section.
 
 ### ARTEX_DIFF
 

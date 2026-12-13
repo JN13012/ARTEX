@@ -185,7 +185,23 @@ skills, 08 pour la mémoire, 09 pour la confiance, 10 pour la durabilité, 11
 pour les oracles et 12 pour les recommandations après ARTEX_DIFF. Le
 [mode d’accès au registre](../references/artex/AGENT_ARCHITECTURE.md#val-04-026)
 identifie le CSV et son empreinte pour l’archive locale
-`ETUDE_04_FINAL.zip`. Le lot 06 suit un pilotage parallèle distinct.
+`ETUDE_04_FINAL.zip`.
+
+### Bilan de l’étude 06
+
+[TOOLS][tools] est techniquement clôturé et validé pour publication à portée
+statique locale. L’étude rapproche 1 251 blobs ARTEX et 232 blobs Norma et
+distingue 65 clés fixes et un helper historique. Pour ARTEX, 363 chemins
+portent une preuve L3 localisée et 263 chemins un crédit L4 qualifié. Les
+264 chemins avec présence documentaire d’assertion incluent le scénario
+neutralisé E:00736, qui reste NE. Pour Norma, 13 chemins portent une preuve
+L3 localisée et 3 un crédit L4 qualifié. Les univers natifs, les unions de crédits
+de fichiers et les preuves localisées gardent leurs propres dénominateurs.
+L5 reste NE. [Registre et validations archivés][archives-06].
+
+Les contrats d’outils distinguent montage, contrôle d’appel, effets locaux
+et preuve. Les dépendances de portée globale restent suivies dans
+[REC-05-06](#rec-05-06).
 
 ## 3. Niveaux de couverture
 
@@ -221,7 +237,7 @@ Ordre de travail retenu pour la campagne, ajustable selon les découvertes. Les 
 | 03 | [NORMA_SDK.md][sdk], [NORMA_SDK_INTEGRATION.md][sdk-integration] et [NORMA_SDK_DIFF.md][sdk-diff] | Clôturé sur le plan documentaire — étude statique ([publication][publication-sdk]) | SDK natif, intégration ARTEX, différences de révisions et limites de preuve. |
 | 04 | [AGENT_ARCHITECTURE.md][agents] | Clôturé sur le plan documentaire — étude statique | Responsabilités agentiques, interfaces et cycle de vie. |
 | 05 | [DOUBLE_GRAPH.md][graph] | Prochaine étude | Modèle relationnel, intégrité des relations et couverture. |
-| 06 | [TOOLS.md][tools] | Pilotage parallèle distinct | Interfaces, métadonnées, formats, provenance et intégrations. |
+| 06 | [TOOLS.md][tools] | Validée pour publication à portée statique locale | Interfaces, métadonnées, formats, provenance et intégrations. |
 | 07 | [KNOWLEDGE_AND_SKILLS.md][knowledge] | À auditer | Référentiels, consultation, formats et ressources documentaires. |
 | 08 | [MEMORY_AND_LESSONS.md][memory] | À auditer | Contexte, mémoire, persistance, compaction et enseignements. |
 | 09 | [EXECUTION_AND_TRUST.md][trust] | À auditer | Autorisation, isolation, confidentialité et frontières de confiance. |
@@ -229,7 +245,7 @@ Ordre de travail retenu pour la campagne, ajustable selon les découvertes. Les 
 | 11 | [BENCHMARKS.md][bench] | À auditer | Tests, assertions, protocoles et limites des résultats. |
 | 12 | [RECOMMENDATIONS.md][reco] | À consolider après ARTEX_DIFF | Enseignements pour Argos V2, décisions proposées et limites. |
 
-**Avancement documentaire des études techniques : 4/12 (33,3 %).**
+**Avancement des études techniquement clôturées : 5/12 (41,7 %).**
 [ARTEX_DIFF][artex-diff] est prévu entre les études 11 et 12, hors numérotation.
 La consolidation finale des index est une opération distincte, également hors décompte.
 La [copie historique COMPONENTS_V0.md][components-v0] et la
@@ -293,6 +309,29 @@ Les [questions Q-01 à Q-21](../references/artex/COMPONENTS.md#questions-special
 
 Cette liste est ouverte. Une lacune non identifiée n'est pas une garantie satisfaite. Une étude peut révéler de nouvelles lacunes ou rouvrir des constats déjà clôturés.
 
+<a id="rec-05-06"></a>
+### REC-05-06 — Continuité du graphe métier et des outils
+
+**État ouvert.** À réconcilier lors de la clôture de DOUBLE_GRAPH. Le §5 de
+`VALIDATION_TERMINALE.md`, conservé dans les [archives 06][archives-06],
+valide la portée statique locale de TOOLS. Les conclusions globales ci-dessous
+restent bornées jusque-là.
+
+| Responsabilité commune | Clause 06 et appui | Limite à réconcilier en 05 |
+| --- | --- | --- |
+| Identités d’actifs, scopes et backlog | [add_task_scope](../references/artex/TOOLS.md#outil-add-task-scope), P2A-10129 et B2-M05. [Liens task-assets](../references/artex/TOOLS.md#clause-146), [voie opérateur](../references/artex/TOOLS.md#clause-308), B4-C051. | L’écriture locale ou la sélection d’actifs ne qualifie pas le scope global ni le backlog hérité. |
+| Lignée locale, directe et héritée | [Attribution des liens](../references/artex/TOOLS.md#clause-146), [agrégat avec sources](../references/artex/TOOLS.md#clause-322) et [projections DTO](../references/artex/TOOLS.md#clause-a-13514), P2A-13514. | Vérifier les identités et sources des liens, leur cardinalité et la sémantique de l’héritage. |
+| Faits, capacités, buts, hypothèses et admissibilité | [record_fact](../references/artex/TOOLS.md#outil-record-fact), [record_capability](../references/artex/TOOLS.md#outil-record-capability), [prove_goal](../references/artex/TOOLS.md#outil-prove-goal), [upsert_hypothesis](../references/artex/TOOLS.md#outil-upsert-hypothesis), P2A-10170/10168/10167 et [ancres de faits](../references/artex/TOOLS.md#clause-276), B4-C003. | Les refus, projections et écritures partielles bornent le handler. Réconcilier identité, provenance et éligibilité au-delà de l’appel local. |
+| Findings et relations Traffic | [Liaison](../references/artex/TOOLS.md#outil-bind-finding-traffic), [lecture](../references/artex/TOOLS.md#outil-get-finding-traffic), [DTO](../references/artex/TOOLS.md#clause-a-13514) et [interface cliente](../references/artex/TOOLS.md#clause-a-13527), P2A-10131/10138/13514/13527. | Séparer identité du nœud, identité autonome du constat, capture et autorité de la liaison. La projection ne valide pas la preuve métier. |
+| Coverage Ledger et dénominateurs | [record_coverage](../references/artex/TOOLS.md#outil-record-coverage), P2A-10169 et B2-M45. [Agrégat et lecture des non-testés](../references/artex/TOOLS.md#clause-322), B4-C071. | Réconcilier les dénominateurs de tâche, d’actifs hérités et du graphe. Un résultat local ou une lacune de preuve ne démontre pas l’exhaustivité. |
+| Digests, migration de provenance et reconstruction | [expand_digest](../references/artex/TOOLS.md#outil-expand-digest), P2A-10136 et B2-M12. [Migration de provenance](../references/artex/TOOLS.md#clause-147), P2B-UNITE-A-A06-K170. | La lecture bornée et la dégradation de provenance ne reconstruisent pas les preuves manquantes. Vérifier la fidélité des identités et relations après synthèse. |
+
+La clôture de 05 doit documenter pour chaque famille la correspondance entre
+clauses locales et invariants du graphe, les contradictions établies et la
+portée des preuves. Les contrats locaux de 06 restent acquis sauf contradiction
+significative. La publication de TOOLS à sa portée statique locale peut précéder
+ce contrôle.
+
 ### 6.2. Mise à jour après chaque étude validée
 
 Après validation d'une étude, actualiser les informations utiles : statut du document, couverture réellement établie, preuves, limites et nouvelles lacunes. Ajouter ou réorganiser les lignes selon les découvertes, sans obligation de remplir toutes les cases ni de relire des sources uniquement pour alimenter le registre.
@@ -335,6 +374,7 @@ La tenue du registre ne constitue pas un critère bloquant de recherche. La clô
 [agents]: ../references/artex/AGENT_ARCHITECTURE.md
 [graph]: ../references/artex/DOUBLE_GRAPH.md
 [tools]: ../references/artex/TOOLS.md
+[archives-06]: ../references/artex/README.md#archives-etude-06
 [knowledge]: ../references/artex/KNOWLEDGE_AND_SKILLS.md
 [memory]: ../references/artex/MEMORY_AND_LESSONS.md
 [trust]: ../references/artex/EXECUTION_AND_TRUST.md

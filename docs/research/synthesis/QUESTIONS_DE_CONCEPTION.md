@@ -35,5 +35,15 @@ comparaison avec les frameworks Python à leurs versions épinglées.
 | [Q-02](../references/artex/COMPONENTS.md#q-02) · [Échéances](../references/artex/AGENT_ARCHITECTURE.md#echeance) | Comment qualifier la convergence de l’échéance durable et des projections après pause ou reprise ? Comment distinguer estimation, dépense durable et coût physique ? |
 | [Q-16](../references/artex/COMPONENTS.md#q-16) · [Supervision](../references/artex/AGENT_ARCHITECTURE.md#supervision) | Comment démontrer l’accès autorisé et la révocation par identité et par chemin, y compris pour les données référencées et les réponses tardives ? |
 
+## Questions ouvertes issues de l’étude 06
+
+| Acquis de l’étude TOOLS | Question ouverte pour Argos V2 |
+| --- | --- |
+| Le [catalogue](../references/artex/TOOLS.md#catalogue) et les [autorités de montage](../references/artex/TOOLS.md#autorites-montage-norma) séparent présence, exposition et contrôle d’appel. | Quels états et contrôles doivent être explicites entre catalogue, assemblage et exécution ? |
+| Les [contrats métier](../references/artex/TOOLS.md#metier) et l’[ingestion](../references/artex/TOOLS.md#ingestion) distinguent écritures partielles, reprises et provenance. | Comment restituer une écriture acquise malgré l’échec d’une étape ultérieure, et quelles identités conserver pour rapprocher les preuves lors de 05 ? |
+| Les [intégrations MCP](../references/artex/TOOLS.md#mcp) distinguent découverte, montage, transport et confidentialité. | Quels états et preuves permettent de qualifier séparément l’exposition d’une capacité, le contrôle d’appel et la confidentialité des données transmises ? |
+
+Les questions qui dépendent du graphe sont suivies dans [REC-05-06](AUDIT_COVERAGE.md#rec-05-06).
+
 Sources de travail. [Études historiques](../README.md) ·
 [Étude des frameworks](../frameworks/LANGCHAIN_LANGGRAPH_DEEP_AGENTS.md)
