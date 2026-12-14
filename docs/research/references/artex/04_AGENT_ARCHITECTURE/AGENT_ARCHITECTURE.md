@@ -1,6 +1,15 @@
 # ARTEX — Architecture agentique et autorités hôtes
 
-Étude 04 du programme Argos V2. Référence statique pour les agents qui conçoivent, auditent ou qualifient les frontières de l’hôte. L’unité d’analyse est le contrat entre un décideur, une identité de travail et le mécanisme qui valide ou matérialise son effet. Les études 01 et 02 établissent la carte de dépendances et de composants. L’étude 03 établit les contrats natifs de Norma et leurs points de montage. Les questions Q-01, Q-02 et Q-16 sont traitées ici du point de vue du cycle de vie, de la temporalité et de la supervision.
+Étude 04 du programme Argos V2. Référence statique pour les agents qui conçoivent, auditent ou qualifient les frontières de l’hôte. L’unité d’analyse est le contrat entre un décideur, une identité de travail et le mécanisme qui valide ou matérialise son effet. La [carte système de l’étude 01](../01_ARCHITECTURE/ARCHITECTURE.md#2-vue-système-et-qualification-architecturale) situe les dépendances. [COMPONENTS](../02_COMPONENTS/COMPONENTS.md#index-responsabilites) identifie les composants qui portent les contrats. L’étude 03 établit les [contrats natifs de Norma](../03_NORMA_SDK/NORMA_SDK.md#architecture-et-autorités) et leurs [points de montage](../03_NORMA_SDK/NORMA_SDK_INTEGRATION.md#assemblage). L’étude 04 traite [Q-01](../02_COMPONENTS/COMPONENTS.md#q-01), [Q-02](../02_COMPONENTS/COMPONENTS.md#q-02) et [Q-16](../02_COMPONENTS/COMPONENTS.md#q-16) du point de vue du cycle de vie, de la temporalité et de la supervision.
+
+| Question de lecture | Contrat ou repère de vérification |
+| --- | --- |
+| Quel état fait autorité au démarrage ou à la reprise d’une session ? | [Propriétaires des états](#autorites), [disponibilité du processus](#processus) et [interface Norma](#norma). |
+| À quelle demande correspondent un état de tâche, une annulation ou un acquittement ? | [Admission](#admission), [écrivains terminaux](#terminal), [contrôle de cycle de vie](#controle) et [remise des notifications](#outbox). |
+| Quel compteur ou quelle horloge borne une attente ? | [Ledger et règlement](#budget), [D-025](#echeance) et [oracles statiques](#oracles). |
+| Qui valide la décision opérateur ou l’écriture d’une réponse latérale ? | [Supervision et révocation](#supervision) et [générations latérales](#side). |
+| Qu’est-ce qui a été commis avant une erreur de restauration ? | [Archives et journaux](#archives) et [compensation post-commit](#compensation-post-commit). |
+| Où retrouver les preuves et les dispositions historiques ? | [Portée des constats](#frontieres), [accès au registre](#val-04-026), [continuité V2](#comparaison-v2) et [acquis V1](#comparaison-v1). |
 
 <a id="sources"></a>
 | Corpus | Révision | Usage dans cette étude |
@@ -42,6 +51,8 @@ Le diagramme représente les autorités et les flux de décision. Les branches d
 
 Les deux boucles structurantes sont le travail piloté par Engine et les tours conversationnels admis par le serveur. Le service de questions latérales a une admission et une persistance distinctes. Le Scheduler lit des déclencheurs persistés et remet du travail à la seconde boucle. L’autorité d’un rôle s’apprécie au niveau du handler, du store ou du hook effectivement traversé. La présence d’une session, d’un profil ou d’une entrée de catalogue renseigne chacun une étape différente. [Assemblage des bundles][R-E053] · [Admission du tour][A-X-31-E02] · [Remise Scheduler][R-E098].
 
+À la lecture d’une transition, identifier l’état durable, le miroir du Manager et les contextes d’Engine qui lui correspondent. Une [relecture du store](#frontieres) et un [snapshot de handle](#processus) observent chacun leur propre autorité.
+
 <a id="processus"></a>
 ### 1.2 Démarrage, reprise et disponibilité
 
@@ -61,6 +72,8 @@ L’arrêt local combine enregistrement de routines, annulation et attente born�
 
 Le manifeste déclare une dépendance nominale Norma v0.4.11 et une substitution vers la lignée F épinglée. La clause de substitution est établie au niveau déclaratif. La résolution effective et le build appartiennent à L5. Les contrats natifs de l’étude 03 restent la référence pour la boucle de session, les messages, la reprise et les options du SDK. ARTEX choisit l’identité, les montages, les callbacks et les autorités de persistance à chacun de ses points d’appel. [Dépendance nominale][B-E001] · [Étude 03, intégration hôte](https://github.com/JN13012/argos/blob/9e2749947dcf4990be6775c7dd42f98ceeeab348/docs/research/references/artex/NORMA_SDK_INTEGRATION.md).
 
+Le [constructeur et la reprise natifs](../03_NORMA_SDK/NORMA_SDK.md#construction-reprise-et-fermeture) fixent la sémantique de la session. Le [tableau des compositions d’ARTEX](../03_NORMA_SDK/NORMA_SDK_INTEGRATION.md#assemblage) décrit les options assemblées par l’appelant et leurs dépendances. Les [pins C/F/O/P](../03_NORMA_SDK/NORMA_SDK_DIFF.md#identités-et-filiation) bornent l’attribution des écarts. L’étude 04 porte la continuité du travail et les autorités hôtes qui subsistent autour de la session.
+
 | Montage | Identité et continuité | Frontière hôte |
 | --- | --- | --- |
 | Decomposer Goals | Contexte `exp<id>-goals`. Session temporaire, essai correctif dans le même objet. | L’hôte observe les mutations d’un store, avec durée et nombre de tours propres au montage. |
@@ -73,12 +86,14 @@ Le manifeste déclare une dépendance nominale Norma v0.4.11 et une substitution
 
 Avec un store ChatAgent, `Resume` précède la mise en route du tour. Un JSONL absent démarre un historique neuf. Une erreur de lecture ou de décodage remonte, et la fixture de corruption exige la conservation du journal et zéro appel fournisseur. La restitution native retire des blocs de raisonnement non signés et assainit les paires et la queue des appels. `RunInfo` distingue tâche, exploration, intent et conversation, y compris les attributions absentes. Le contrôle syntaxique d’un SID et la vérification lexicale du répertoire étayent un choix de chemin avec une portée différente de sa protection en lecture. [Attribution][B-E040] · [Choix du chemin][B-E041] · [Session et reprise][B-E042] · [Fixture de corruption][B-E044] · [Vue reconstruite][B-E084].
 
-Les cinq constructeurs de session identifiés emploient `ModeBypass` dans les chemins examinés. L’effectivité des gardes dépend des points d’interception hôtes réellement parcourus. L’activation des primitives natives Memory, Plan, Subagent, Coordinator, TokenBudget et AskUser n’a pas été établie pour les compositions principales. Le montage NOA est par run. Un échec d’activation peut conserver le compactage classique. Le cache de vue NOA, le transcript et l’historique métier ne partagent pas nécessairement leur identité ni leur fenêtre. Le cadrage natif des résultats reçoit une option hôte active par défaut avec désactivation explicite. L’assertion de configuration et la présence du raccordement sur quatre montages sont deux observations. [Bundles hôtes][R-E053] · [Contrats natifs et écarts de filiation](https://github.com/JN13012/argos/blob/9e2749947dcf4990be6775c7dd42f98ceeeab348/docs/research/references/artex/NORMA_SDK_DIFF.md).
+Les cinq constructeurs de session identifiés emploient `ModeBypass` dans les chemins examinés. L’effectivité des gardes dépend des points d’interception hôtes réellement parcourus. L’activation des primitives natives Memory, Plan, Subagent, Coordinator, TokenBudget et AskUser n’a pas été établie pour les compositions principales. Le montage NOA est par run. Le cache de vue NOA, le transcript et l’historique métier ne partagent pas nécessairement leur identité ni leur fenêtre. Le cadrage natif des résultats reçoit une option hôte active par défaut avec désactivation explicite. L’assertion de configuration et la présence du raccordement sur quatre montages sont deux observations. [Bundles hôtes][R-E053] · [Contrats natifs et écarts de filiation](https://github.com/JN13012/argos/blob/9e2749947dcf4990be6775c7dd42f98ceeeab348/docs/research/references/artex/NORMA_SDK_DIFF.md).
 
 <a id="val-04-024"></a>
 Quand NOA est activé avec succès pour le run, l’hôte retire la compaction ordinaire et enveloppe le fournisseur. La voie de repli après erreur de montage ne transforme pas une erreur de transcript en historique neuf. Le dernier motif de stop fournisseur est suivi par un tracker distinct des causes de cancel hôte. L’usage latéral agrège les échos via `MergeEcho`. L’oracle du callback unique ne démontre ni livraison exacte de la télémétrie ni reprise des effets. Les ratios de taille de contexte sont des estimations de projection, distinctes d’un tokenizer effectif et d’une mesure de facturation. [Montage NOA][B-E047] · [Dernier stop](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/providerstop.go#L10-L57) · [Usage latéral](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/sidequestion/service.go#L23-L44) · [Projection](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/db/llm_context.go#L149-L199).
 
 NOA reçoit de l’hôte une racine d’archives et une fenêtre. À l’issue d’une initialisation réussie, F installe la vue de compaction, la capacité de compression et les sections d’instructions. Une erreur de montage hôte peut conserver le compactor ordinaire. Une erreur de lecture de registre NOA peut produire un diagnostic et un registre vide, avec une sémantique différente d’un transcript illisible. La continuité ancestrale dépend d’identités fournies à F. Le montage hôte examiné n’en transmet pas. [Activation hôte][B-E047] · [Montage F][B-E048] · [Registre et continuité][B-E049].
+
+La [persistance NOA chez l’hôte](../03_NORMA_SDK/NORMA_SDK_INTEGRATION.md#persistance-ax) distingue montage, repli et sélection des archives. Le [contrat des archives natives](../03_NORMA_SDK/NORMA_SDK.md#archives-noa-et-registre-détat) porte la fidélité de la projection conservée et celle du registre relu.
 
 ## 2. Goals, admission et cycle de travail
 
@@ -193,6 +208,8 @@ Le slot, le registre mémoire de `work`, le tampon de steering et les baux de re
 <a id="terminal"></a>
 ### 2.6 Écrivains terminaux et règlement
 
+Cette section porte sur le statut durable de la tâche. Le [règlement sous jeton](#claims) protège une tentative au niveau de l’intent. La [table des causes de fin](#controle) décrit les issues par tentative, puis la [remise des notifications](#outbox) a ses propres critères.
+
 Le passage goalless et le règlement final utilisent un prédicat d’état non terminal. Le jugement normal `met` emploie `SetTaskStatus`, filtré par ID, qui préserve le premier `completed_at` et conserve le motif existant lorsque la ligne est déjà terminale. Le chemin tente l’annulation du travail même en cas d’erreur de cette écriture. Un statut mis à jour avec le motif terminal précédent est donc possible. La protection du premier commit vaut entre les écrivains qui participent au prédicat gardé. Ces chemins ne comparent pas une génération de run. La trace d’un règlement budget peut précéder la tentative de mutation gardée et survivre à sa perte. [Écrivains de l’Engine](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/engine.go#L955-L1046) · [Mutations SQL](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/db/tasks.go#L520-L548) · [Règlement gardé](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/engine_timeout.go#L226-L283).
 
 ## 3. Rôles, sessions, configurations et supervision
@@ -213,6 +230,8 @@ Pour la création d’enfant, le profil explicite prime sur le pin parent et le 
 
 <a id="catalogue"></a>
 ### 3.2 Catalogue, bindings, options et données de contexte
+
+L’étude 04 décrit le point de raccordement et l’autorité du contrôle lors du montage hôte. Les règles de [dispatch natif](../03_NORMA_SDK/NORMA_SDK.md#autorites-outils) relèvent du SDK. [COMPONENTS](../02_COMPONENTS/COMPONENTS.md#ab-06-02) situe les composants et l’[étude 06](../06_TOOLS/TOOLS.md#catalogue) approfondit les interfaces locales du catalogue. La portée de l’autorisation effective demeure liée au contrôle traversé.
 
 Un seed introduit des valeurs par défaut à une frontière donnée. Les seeds de prompt s’appliquent si le texte est vide. Certains seeds et migrations introduisent effectivement des bindings, ce qui borne le commentaire général de seed sans binding. `wireTools` distingue l’échec de lecture du registre, qui peut conserver le catalogue entrant, et la lecture réussie, qui applique le filtre d’activation et de binding, conserve certains outils absents du registre et peut injecter des entrées liées provenant du registre de domaine. Des options de capacités indépendantes interviennent ensuite. Augmenter le catalogue et résoudre un appel sont deux hooks. Le test de leur changement concurrent observe la disponibilité des replis exercés. Il ne décrit pas une vue atomique de toute la politique. [Seeds et migrations](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/orchestration.go#L555-L613) · [Montage et registre][A-FIN-026-E01] · [Ajouts hôtes][A-FIN-026-E02].
 
@@ -261,6 +280,8 @@ Le bridge peut relayer seulement la présence d’une réponse ou partager son t
 <a id="side"></a>
 ### 3.5 Questions latérales et écritures sous génération
 
+Les [conditions terminales d’ED-002](../03_NORMA_SDK/NORMA_SDK_INTEGRATION.md#side-questions) relèvent de l’intégration. Cette section porte la conséquence locale sur la réponse et les écritures gardées par la génération de la session latérale, avec les prédicats propres au parent.
+
 La clé du parent latéral Main ne contient pas le segment que porte le transcript MainAgent. Deux segments de la même tâche peuvent donc utiliser le même emplacement de snapshot, dont la dernière capture remplace la précédente. Le passage établit cette différence de granularité et ne démontre aucun franchissement inter-tâche. [Clé parent][A-X-19-E01] · [Capture et montage][A-X-19-E02].
 
 <a id="val-04-015"></a>
@@ -296,6 +317,8 @@ Le précontrôle de disponibilité lit le snapshot du handle. La résolution du 
 Une mutation de chaîne verrouille la tâche, valide la tête, remplace les membres et augmente la révision. La mutation d’épuisement appelée avec révision écarte une erreur provenant d’une chaîne remplacée. Elle peut marquer un membre non actif sans déplacer la tête. Une avance peut reprendre un membre prêt de position antérieure si la rotation est activée. La position du compteur de tentative est locale. Dans l’oracle lu, une tentative bloquée avant exécution ne l’incrémente pas. Les voies historiques non révisionnées et la suppression administrative de profil sont distinctes. Les intents bloqués pour quota ne sont éventuellement rouverts qu’après les mutations de configuration et sur des tâches qui redeviennent disponibles et non terminales. [Mutation sous révision][A-CONT-027-E01] · [Curseur et épuisement][A-CONT-028-E01] · [Restauration et invalidation][A-FIN-014-E02].
 
 ### 4.2 Engagement d’une sortie, erreurs et santé
+
+Les [relances de transport du SDK](../03_NORMA_SDK/NORMA_SDK.md#limitation-établissement-http-et-usage) et le [routage entre profils](../03_NORMA_SDK/NORMA_SDK_INTEGRATION.md#taskllmruntime-pool-et-reprises) ont leurs propres unités. Les contrats ci-dessous qualifient le retour de la tentative et l’état hôte qui subsiste après une erreur.
 
 En mode non-streaming, le routeur de tâche agrège l’usage des essais et peut réessayer une erreur transitoire sur le même fournisseur avec un backoff annulable. Succès, compteur d’échecs consécutifs, épuisement de quota et profil global ou de binding ont des traitements différents. Un essai facturé demeure possible même en présence d’une erreur locale. En streaming, le routeur tamponne les événements qui n’engagent pas encore la sortie, avec un traitement de l’usage des essais avortés. Après engagement, une erreur peut déplacer le fournisseur du prochain appel, mais la classification remontée empêche le rejeu de la tentative Worker qui a déjà produit une sortie. Cela comprend l’échec de la persistance de l’épuisement après engagement dans la branche auditée. Le pool global ferme sa fenêtre de repli dès le premier événement transmis. [Routeur non-streaming][A-CONT-029-E01] · [Routeur streaming][A-CONT-030-E01] · [Pool global][A-FIN-017-E01].
 
@@ -334,15 +357,17 @@ Le règlement choisit `done` si `met`, sinon `timeout`. Le budget utilise lui au
 
 | Horloge ou borne | Autorité |
 | --- | --- |
-| `deadline_at` et `paused_at` | État durable de tâche, puis miroir du Manager. Échéance absolue initialisée au premier run réel. |
-| `taskDeadline` | Résolution du coordinateur, avec priorité au cache Engine. |
-| `MaxDuration`, `MaxTurns` et fenêtre | Borne d’invocation, compteur de tour SDK et taille de contexte. Les callbacks suivent leur propre unité. |
+| SQL · `deadline_at` et `paused_at` | État durable de tâche. Échéance absolue initialisée au premier run réel. |
+| Handle du Manager | Miroir de l’échéance durable lors du crédit de pause. |
+| Cache Engine | Valeur privilégiée par `taskDeadline` lorsqu’elle existe. |
+| Coordinateur d’échéance | Surveille notamment l’échéance résolue via `taskDeadline`. |
+| `MaxDuration`, `MaxTurns` et fenêtre | Borne du contexte d’outil, compteur de tour SDK et taille de contexte. Les callbacks suivent leur propre unité. |
 | Budget et TTL de claim | Dépense cumulée du ledger et horloge SQL d’éligibilité du reclaim. |
 | Délai latéral ou auxiliaire | Contexte propre au service. |
 
 **D-025 est un écart statique.** Lors de l’admission ordinaire depuis une pause estampillée, le Manager crédite l’intervalle dans `deadline_at` et recopie le résultat sur le handle. `taskDeadline` préfère un cache déjà initialisé. La voie `Run → Resume → startDeadlineCoordinator` ne montre pas de republication équivalente à celle de `ExtendTaskDeadline`. Le coordinateur surveille le contexte, l’état terminal et l’échéance absolue sans exclure la pause dans le passage lu. Le crédit durable et le miroir peuvent donc coexister avec l’ancienne échéance dans le cache. Un coordinateur encore vivant peut aussi tenter le règlement pendant la pause. La réactivation d’un timeout efface cache et marqueurs via une autre branche. Ces conditions ne déterminent pas l’interleaving réalisé, ni le gagnant face à une extension, un drain ou une fin simultanés. [Priorité au cache][R-E001] · [Reprise ordinaire][A-CONT-005-E02] · [Admission et crédit][R-E071].
 
-`TestPauseShiftsTaskDeadlineOnResume` exerce le Manager et vérifie l’estampillage, l’extension SQL, l’effacement de `paused_at` et le miroir du handle. Il ne fait pas tourner le coordinateur. Le test de snapshot concurrent porte aussi sur la cohérence locale au handle et son unité de lecture. La description du coordinateur dans l’étude 03 et le crédit de pause établi ici concernent ainsi deux autorités en présence. Les transferts 10 et 11 portent sur les frontières de reprise, d’ordonnancement et de qualification. [Oracle Manager](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/task_pause_deadline_test.go#L14-L77) · [Oracle snapshot](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/manager_lifecycle_test.go#L46-L107).
+`TestPauseShiftsTaskDeadlineOnResume` exerce le Manager et vérifie l’estampillage, l’extension SQL, l’effacement de `paused_at` et le miroir du handle. Il ne fait pas tourner le coordinateur. Le test de snapshot concurrent porte aussi sur la cohérence locale au handle et son unité de lecture. La [vue d’intégration de D-025](../03_NORMA_SDK/NORMA_SDK_INTEGRATION.md#d-025) distingue le coordinateur hôte de la [durée native de l’invocation](../03_NORMA_SDK/NORMA_SDK.md#limites-et-settlement). Les transferts 10 et 11 portent sur les frontières de reprise, d’ordonnancement et de qualification. [Oracle Manager](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/task_pause_deadline_test.go#L14-L77) · [Oracle snapshot](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/manager_lifecycle_test.go#L46-L107).
 
 ## 5. Cycle de vie, Scheduler et restitution durable
 
@@ -369,6 +394,8 @@ Cette table décrit des branches exercées à la lecture. Des causes qui coïnci
 <a id="archives"></a>
 ### 5.2 Suppression, archive et restauration
 
+La [carte des magasins et du paquet](../02_COMPONENTS/COMPONENTS.md#ax-archive) décrit les populations et supports. Cette section porte les transitions hôtes, depuis la fermeture de l’admission jusqu’à l’état que chaque magasin a validé. La [sélection du transcript et des données NOA](../03_NORMA_SDK/NORMA_SDK_INTEGRATION.md#persistance-ax) porte sur les ressources raccordées.
+
 L’hôte ferme l’admission, annule et attend les routines ou opérations comptées avant les mutations destructives. La préparation des actifs, des fichiers et du trafic peut intervenir avant le commit PostgreSQL. `DeleteTaskCascadePrepared` verrouille la tâche avant les autres tables lorsque nécessaire, puis détermine les actifs candidats sans autre propriétaire ou ancre vivante. Les options de suppression touchent parfois les constats et les journaux LLM. Les pins et demandes sont traités dans la transaction avant suppression et l’usage LLM est conservé. Une erreur de purge après commit suit un chemin distinct afin d’éviter la reprise d’une tâche déjà supprimée. Les compensations peuvent elles-mêmes échouer. [Cascade et options][A-FIN-007-E01] · [Contrôles hôtes de quiescence][R-E058] · [Traitement du post-commit de suppression](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/manager.go#L1747-L1806).
 
 <a id="val-04-017"></a>
@@ -380,10 +407,17 @@ L’archive et la restauration ont plusieurs journaux. Le journal distant est pr
 
 Au moment de la conservation, le temps restant peut être calculé à partir de l’échéance absolue malgré la pause. La restauration peut reconstituer une échéance lorsque le restant est positif. Cette voie ne garantit ni un crédit intégral de l’intervalle de pause, ni l’alignement du cache Engine. [Réadmission après restauration][R-E069] · `Réserve R-RES-B06`.
 
+<a id="compensation-post-commit"></a>
+#### Compensation post-commit (X-28)
+
 La restauration valide la table streamée et importe notamment le trafic avant les étapes de remise en service. Quand le retour de la restauration DB est fusionné avec l’erreur `Close` du flux, un commit DB réussi suivi d’un `Close` en erreur peut laisser le marqueur de succès faux. Le rollback des fichiers peut alors ne plus correspondre à la DB. Le rollback, le cleanup et les journaux ont des issues séparées. X-28 conserve ce scénario conditionnel. L’audit ne qualifie ni une panne reproduite ni une corruption observée. Les assertions d’archive lues traitent une admission ou une restauration de fixture avec d’autres préconditions. [Restauration SQL](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/db/task_archives_restore.go#L161-L306) · [Import, stage et restitution](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/task_archives.go#L362-L436) · [Branche de restauration][A-FIN-008-E01] · [Erreur de fermeture][A-X-28-E01] · [Oracle d’archive](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/task_archives_test.go#L16-L89).
+
+La compensation des fichiers laisse l’import de trafic déjà commis à son état propre. Le [contrat d’intégration et ses autres autorités durables](../03_NORMA_SDK/NORMA_SDK_INTEGRATION.md#persistance-ax) et la [carte des frontières de commit](../02_COMPONENTS/COMPONENTS.md#ax-archive) conservent les conséquences locales de ce cas.
 
 <a id="scheduler"></a>
 ### 5.3 Scheduler et séparation des deux files
+
+Les [déclencheurs persistés de COMPONENTS](../02_COMPONENTS/COMPONENTS.md#ax-sched) et la file de conversation ont chacun une identité et un état utiles au diagnostic. La [restitution](#outbox) observe des écritures et remises avec des garanties distinctes de la mise en file.
 
 <a id="val-04-007"></a>
 Le Scheduler se réveille par cycle de 5 s et amorce ses watermarks et sets sur l’historique disponible. Chaque fire de conversation lit la politique du rôle avant d’entrer sous le verrou de file. Défaut si store ou rôle absent ou lecture en erreur, `serial/all/5`. Seuls les modes reconnus modifient run/merge, et `maxParallel` prend la valeur de la ligne du rôle. `serial` impose un seul travail actif. `parallel` applique le plafond si positif et n’a pas de cap par rôle propre si non positif. Le mode parallèle ou `none` dépile la tête seule. `serial/all` fusionne toute la file. En `serial/by_task`, la tête seule part si elle est non fusionnable ou si son ID de tâche vaut zéro. Sinon la tête et les entrées fusionnables de même tâche sont réunies, et les autres restent dans leur ordre. File, compteurs et configuration sont locaux et par rôle. [Cycle et amorçage][A-SCH-01-E01] · [Défauts et pump](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/conversations.go#L619-L734).
@@ -449,10 +483,10 @@ Les preuves des chapitres précédents distinguent portée du prédicat, point d
 | --- | --- | --- |
 | Prédicat SQL et contexte local | Un CAS d’admission ou un jeton de claim borne une mutation indiquée. | Le handler direct, le steering, le cleanup et l’effet distant peuvent ne pas être dans le même domaine. |
 | Sources de preuve et état d’un goal | Recevabilité de la preuve contrôlée avant les mutations. | Lien et changement d’état peuvent diverger. La lecture bornée et la branche goalless ont des portées différentes. |
-| Échéance et terminalité | SQL crédite la pause et certains écrivains protègent le terminal. | Cache/coordinateur, `SetTaskStatus` et tentatives d’annulation demandent leurs prédicats propres. |
+| Échéance et terminalité | SQL crédite la pause et certains écrivains protègent le terminal. | [Cache et coordinateur](#echeance), [`SetTaskStatus`](#terminal) et [annulation](#controle) demandent leurs prédicats propres. |
 | Engagement fournisseur | Des événements délimitent la possibilité de retry ou de repli local. | Coût et extinction physique, invalideur et appels déjà engagés restent séparés. |
 | Déclenchement et remise | Scheduler consomme des identités ou checkpoints. Outbox possède une transaction par entrée. | File aval, crash, flush concurrent et réception externe demandent d’autres garanties. |
-| Archive et restitution | Certaines écritures et marquages sont transactionnels localement. | Rollback interstores, interruption et récupération ne forment pas une transaction distribuée. |
+| Archive et restitution | Certaines écritures et marquages sont transactionnels localement. | [X-28](#compensation-post-commit) illustre une divergence conditionnelle entre le commit SQL et la compensation des fichiers. Les garanties s’arrêtent aux transactions locales. La récupération et le rollback interstores restent à qualifier. |
 | Supervision et sécurité | Des gardes locales varient par identité, point d’appel, mode et contexte. | Révocation, contrôle des flux, confidentialité et conservation de bout en bout restent à qualifier. |
 
 La consolidation traite comme **faits** les prédicats, rapports de précédence et frontières repérés. Les courses de D-025, de steering, de cache, de réadmission, de digest, de flush ou de stage décrivent des chemins conditionnels. Aucun incident correspondant n’est attesté. Une limitation intrinsèque identifie une propriété que le contrat observé ne suffit pas à établir. Un transfert donne l’axe d’approfondissement et maintient les résultats utiles en 04.
@@ -491,11 +525,13 @@ L’union provient des crédits globaux de l’audit A final et de l’audit B s
 Le CSV utilise une ligne `FICHIER` par blob, des lignes `CONTRAT`, `CONNAISSANCE`, `PREUVE`, `ARBITRAGE`, `RÉSERVE` et `COUVERTURE`, et des relations référencées par `source` et `cible`. `source_fichier` et `id_origine` identifient les 14 569 enregistrements initiaux des quatre registres. `donnees_source` conserve les champs historiques utiles, en JSON, dont les qualifications et formulations antérieures. Le motif final de C4 bis, C5 bis et C6 bis gouverne l’interprétation du record A. Une relation de recouvrement, d’appui ou de portée n’établit pas une équivalence. La comparaison des `passage` sert à retrouver des coordonnées de preuve communes, même lorsque chaque travail conserve son crédit propre. Les 454 unités de connaissance, les 863 références initiales et les 187 vérifications additionnelles restent adressables. Les fichiers d’inventaire d’une famille de reproduction restent décrits à la portée métadonnée.
 
 <a id="val-04-026"></a>
-**Archive et identifiants.** Le registre `RECONCILIATION_CONSOLIDATED.csv` est destiné à l’archive documentaire locale `ETUDE_04_FINAL.zip`, hors dépôt Git. Son SHA-256 est `9c0050619dc7a5acce1f89e65a5733bd3767d06854137d0340dd2a661c0968ea`. Le pilote assure la conservation et la remise de l’archive aux lecteurs autorisés. Pour consulter le registre, vérifier son empreinte sur le manifeste `SHA256SUMS` après extraction. Aucune adresse de téléchargement distante n’est établie.
+**Archive et identifiants.** Le registre maître `RECONCILIATION_CONSOLIDATED.csv` est conservé dans l’archive documentaire locale `ETUDE_04_FINAL.zip`, hors dépôt Git. Son SHA-256 est `9c0050619dc7a5acce1f89e65a5733bd3767d06854137d0340dd2a661c0968ea`. Le pilote assure la conservation et la remise de l’archive aux lecteurs autorisés. Pour consulter le registre, vérifier son empreinte sur le manifeste `SHA256SUMS` après extraction. Aucune adresse de téléchargement distante n’est établie.
 
 Pour retrouver une référence historique, chercher la paire `source_fichier` et `id_origine`. Par exemple `RECONCILIATION_A.csv` avec `R-E069` rejoint sa ligne de provenance, puis les relations `source` → `cible` mènent à sa preuve consolidée. `passage` rapproche des coordonnées de preuve et `relation` précise le sens du lien. Les lignes `VALIDATION_CORRECTIVE`, `PROVENANCE_VALIDATION` et `COMPARAISON_DOCUMENTAIRE` tracent la remise corrective. Elles n’alimentent aucun crédit d’investigation. Selon l’index épinglé, [ARTEX_DIFF est prévu entre 11 et 12](https://github.com/JN13012/argos/blob/9e2749947dcf4990be6775c7dd42f98ceeeab348/docs/research/references/artex/README.md#L27-L40).
 
 Pour préparer une étude suivante, filtrer `type=TRANSFERT` et `destination` sur le numéro de l’étude. `source` identifie le fichier, la connaissance, le contrat ou l’arbitrage à consulter. `cible` rejoint la ligne `DESTINATION`. `motif`, `portee` et `limite` portent la raison, la frontière conservée en 04 et les réserves. Les lignes `FICHIER` joignent le chemin, le SHA et les crédits. Pour 06, ce filtre permet d’identifier directement les raccordements et les oracles associés au catalogue, aux bindings, à la visibilité, à la résolution et aux transports. Il ne conditionne pas les découvertes de l’étude 06 ni son calendrier.
+
+Dans RESEARCH_TRANSFERS, la reprise `H04:<identifiant>` garde l’identifiant du transfert de 04 dans `id_origine`. Le transfert émis et la disposition de reprise de 06 gardent leur provenance et leurs destinations respectives. Voir [l’accès aux archives de l’étude 06](../README.md#archives-etude-06).
 
 | Étude | Approfondissement transmissible | Contrat à préserver en 04 |
 | --- | --- | --- |
@@ -510,6 +546,8 @@ Pour préparer une étude suivante, filtrer `type=TRANSFERT` et `destination` su
 
 <a id="enseignements"></a>
 ### 6.4 Critères de conception pour Argos V2
+
+Les critères de cette section sont des questions de conception issues de la lecture statique d’ARTEX. Les décisions de produit et les exigences indépendantes sont tenues dans [Architecture Argos V2](../../../../ARCHITECTURE.md) et [Sécurité Argos V2](../../../../SECURITY.md).
 
 Q-01 demande d’identifier la transaction, la clé de coordination, les états où une mutation est autorisée et l’autorité qui conclut. La preuve d’une mutation doit pouvoir être vérifiée par un reçu ou une relecture du store, même si le modèle a répondu positivement. Q-02 demande de distinguer l’échéance durable, le miroir, le cache, l’horloge de règlement et le signal de fin. L’estimation d’un budget, la réservation d’une dépense et le rapprochement financier doivent avoir des unités explicites. Q-16 demande de séparer admission du message, décision, acquittement, visibilité et révocation pour chaque identité. En pratique, les données non fiables, la mémoire et le transcript ont besoin d’un cadre d’autorisation indépendant du modèle et du fait qu’un hook a été observé.
 
