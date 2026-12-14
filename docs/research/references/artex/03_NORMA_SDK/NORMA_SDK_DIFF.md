@@ -2,6 +2,8 @@
 
 Référence statique des quatre révisions épinglées. F est la base de [la référence native](NORMA_SDK.md) et la substitution déclarée dans [l'intégration ARTEX](NORMA_SDK_INTEGRATION.md). Les assertions de tests décrivent les témoins présents dans les sources. **L5 reste NE.**
 
+Partir des [pins et de la filiation](#identités-et-filiation), puis suivre l’axe concerné. Les sections [représentation](#raisonnement-représentation-et-reprise) et [NOA](#contexte-noa-et-localisation) comparent la reprise et la projection. La [garde mémoire](#garde-mémoire-sous-linux) relève d’O. La [synchronisation du contexte](#p--synchronisation-de-la-référence-de-contexte) relève de P. Les [oracles](#différences-doracles-et-décisions-de-qualification) distinguent les changements de fixture des changements de comportement.
+
 ## Identités et filiation
 
 | Alias | Version établie | Commit | Arbre Git |
@@ -69,6 +71,8 @@ O ajoute un garde périodique pour les tâches gérées, et les voies synchrones
 Le seuil par défaut met en cache le budget cgroup ou RAM lu et utilise `max(512 MiB, floor(budget/5) × 4)`, ou 2 GiB faute de budget. Le plancher peut dépasser un budget inférieur. La surcharge est lue aux ticks, avec zéro/off pour désactivation et repli par défaut sur valeur non analysable. Le seuil affiché au moment de la restitution n'identifie pas forcément celui de l'échantillon initial. Bash, TaskList et TaskOutput d'O peuvent restituer une raison mémoire ou volume au lieu du code de sortie. L'état logique et la notification précèdent parfois la fin physique. L'intervalle de contrôle autorise des dépassements intermédiaires et le garde demeure un mécanisme Linux de tâches gérées. C, F et P n'héritent pas de ce watchdog du seul fait de leur filiation. [O memGuardPass et defaultMemCap][diff-o-guard] · [O mesures Linux][diff-o-measure] · [O contrat Bash géré][diff-o-bash]
 
 ## P — Synchronisation de la référence de contexte
+
+Le [settlement natif dans F](NORMA_SDK.md#limites-et-settlement) donne la base de comparaison. Le [remplacement déclaré par ARTEX](NORMA_SDK_INTEGRATION.md#assemblage) désigne F.
 
 P change exactement `harness/query.go`, `harness/streaming.go` et `harness/tools.go`. Un `RWMutex` protège `toolCtx` via accesseurs. Le changement organise la lecture dans `execOne`. `streamExec.finish` capture la référence une fois par itération et emploie la même valeur pour `Err()` et `Done()`. La transition vers la clôture continue à remplacer le contexte d'outil par le parent vivant lorsque la branche correspondante est prise. Les appels qui ont déjà reçu le contexte antérieur gardent leur propre contexte. La protection de cette référence n'établit ni la jonction d'une goroutine d'outil non coopérative ni la synchronisation de tous les autres états du harness.
 

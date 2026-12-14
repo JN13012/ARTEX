@@ -2,6 +2,13 @@
 
 Cette référence décrit BaaRai/Norma au commit `6f8b270a424f028cd4657b6a91dd92277b13163b`, arbre `7e6a10a1f7ba52c1fcc8952601fdde0c7674e9a1`. Les garanties sont bornées aux chemins statiquement établis et aux oracles explicitement lus. **L5 reste NE.** Voir [l'intégration ARTEX](NORMA_SDK_INTEGRATION.md) pour les choix de l'hôte et [les différences C/F/O/P](NORMA_SDK_DIFF.md) pour les autres révisions.
 
+| Contrat à retrouver | Point d’entrée dans F |
+|---|---|
+| Options, identité, reprise, événements et fin de session | [Construction](#construction-reprise-et-fermeture), [événements](#événements-ordonnancement-et-drainage) et [settlement](#limites-et-settlement). |
+| Registre, permission, disponibilité et durée de vie des ressources | [Dispatch et autorités](#autorites-outils), [ressources locales](#primitives-locales-et-cycle-de-vie-des-ressources) et [MCP natif](#mcp). |
+| Formats fournisseur, terminaison et usage | [Projections et transport](#llm), [terminal Responses](#terminal-responses) et [assertions fournisseur](#portée-des-assertions-fournisseur). |
+| Compaction, vue NOA et reprise | [Compaction intégrée](#compaction-integree), [projection NOA](#noa) et [transcripts, archives et reconstruction](#persistance). |
+
 ## Architecture et autorités
 
 | Ensemble | Rôle et interface |
@@ -33,6 +40,8 @@ Il y a 16 familles de packages SDK. Le README les regroupe différemment et omet
 | `Close` et `Run` | `Close` appelle le cleanup du manager présent, remet son pointeur à nil et rend nil. Il ne marque pas la Session inutilisable. Un itérateur déjà créé peut garder un recorder et une référence au manager. Provider, outils hôte, client MCP et spill appartiennent à leurs propres propriétaires. `Run` ferme la session via defer et restitue texte/erreur, sans collecter `Writer.Err`. |
 
 [NewSession, Close et Reset][sdk-session-core] · [Resume][sdk-resume-core] · [Prompt et Run][sdk-prompt]
+
+L’[intégration ARTEX par composition](NORMA_SDK_INTEGRATION.md#assemblage) décrit les conditions qui déterminent la liste reçue au constructeur, ainsi que l’identité et les ressources choisies par l’appelant.
 
 ### Préparation et projection
 
@@ -71,7 +80,9 @@ La sortie synthétique d'interruption peut faire disparaître un état d'exécut
 | Durée et annulation | `MaxDuration` établit une deadline du contexte d'outil. Modèle et hooks utilisent le parent. Une réponse textuelle finale après échéance peut donc se terminer normalement. L'annulation parent à l'entrée relève d'AbortedStreaming et après traitements outils d'AbortedTools. |
 | Settlement | Exige des options et un prompt effectif. Conserve la cause initiale, compte ses tours séparément (deux par défaut) et projette un catalogue filtré. La voie d'échéance outil en vol remet le contexte outil au parent vivant. La voie de délai à la frontière de tour ne le fait pas. Si tours et durée sont atteints ensemble à cette frontière, la cause par tours prime. |
 
-L'arrêt naturel du settlement conserve sa cause de départ et saute les continuations ordinaires. En régime normal, `Stop` peut empêcher une continuation ou fournir des erreurs ajoutées comme message user. Les notices puis l'incitation de budget peuvent élargir le nombre de requêtes. Le masque `DisabledTools` filtre les schémas. La politique de dispatch doit établir les interdictions effectives sur les voies réellement utilisées. Le correctif P synchronise la référence du contexte, avec une portée séparée de la différence logique des deux délais. [Boucle, seuils et branches terminales][sdk-loop] · [beginSettlement et continuations][sdk-settlement] · [Test de délai et annulation parent][sdk-settle-test]
+L'arrêt naturel du settlement conserve sa cause de départ et saute les continuations ordinaires. En régime normal, `Stop` peut empêcher une continuation ou fournir des erreurs ajoutées comme message user. Les notices puis l'incitation de budget peuvent élargir le nombre de requêtes. Le masque `DisabledTools` filtre les schémas. La politique de dispatch doit établir les interdictions effectives sur les voies réellement utilisées. La [synchronisation de la référence de contexte](NORMA_SDK_DIFF.md#p--synchronisation-de-la-référence-de-contexte) appartient à P. Les branches d’échéance et de clôture ci-dessus décrivent F. [Boucle, seuils et branches terminales][sdk-loop] · [beginSettlement et continuations][sdk-settlement] · [Test de délai et annulation parent][sdk-settle-test]
+
+Dans le SDK, `MaxDuration` borne le contexte d’outil. L’[échéance durable et le coordinateur d’ARTEX](NORMA_SDK_INTEGRATION.md#d-025) ont leur propre cycle de vie.
 
 [sdk-readme]: https://github.com/BaaRai/Norma/blob/6f8b270a424f028cd4657b6a91dd92277b13163b/README.md
 [sdk-session-options]: https://github.com/BaaRai/Norma/blob/6f8b270a424f028cd4657b6a91dd92277b13163b/agentcore/agentcore.go#L85-L368
@@ -323,6 +334,8 @@ F conserve le thinking dont seule la signature est reçue. Le type et les adapta
 
 Anthropic utilise un corps commun aux deux voies. Sans boundary positif le système n'est pas marqué. Un boundary interne découpe préfixe éphémère et suffixe. Un boundary à la taille du système ou au-delà marque le bloc unique. Les frames inconnues et certaines frames JSON invalides sont ignorées, et la voie synchrone lit le corps entier sans plafond local dans la méthode. La présence d'un marqueur de cache ne démontre pas un hit.
 
+<a id="terminal-responses"></a>
+
 Responses reconstruit `input` à chaque appel et demande `store:false`, sans `previous_response_id`. C'est une propriété de la requête émise. Les garanties de rétention appartiennent au service. Le parseur de flux préfère le nom d'événement SSE au champ type JSON. Il n'adopte pas directement les arguments présents dans `item.added` et ignore `item.done`. Le delta terminal vaut normalement `end_turn`, avec `max_tokens` pour la cause `max_output_tokens`. La réponse synchrone recompose texte, reasoning et appels, et peut fournir `tool_use` à partir des appels formés. Le champ `status` décodé ne gouverne pas ce choix. Le harness inspecte aussi les appels. Un consommateur qui exige un `SEMessageStop` explicite a un contrat différent de la terminaison de la boucle, notamment les [Side Questions et leur capture](NORMA_SDK_INTEGRATION.md#side-questions).
 
 [Accumulator.Add et Message][llm-acc] · [Chat Completions, projection et parsing][llm-chat] · [Anthropic buildBody][llm-anthropic-body] · [Anthropic Stream][llm-anthropic-stream] · [Responses Stream et parseResponsesFrame][llm-responses-stream] · [parseResponsesResponse][llm-responses-complete] · [streamAndExecute][llm-stream-harness]
@@ -347,7 +360,7 @@ Seul Chat Completions relance ici une réponse sémantiquement vide. Stream exig
 | Anthropic, échos d'usage | Les assertions contrôlent la fusion lorsque des échos partiels coexistent. Elles n'établissent pas l'exactitude d'un compteur cumulatif d'un service réel. |
 | Chat Completions | Les fixtures portent sur l'usage direct, la réponse vide, les clés de limite, les alias de raisonnement et la signature d'appel. Le témoin à appel unique ne discrimine pas le mélange de fragments simultanés. |
 | Responses | Le test flux asserte texte, appel et usage, et fournit un résumé de reasoning sans l'asserter dans son contrôle principal. Le test synchrone contrôle explicitement le bloc. La projection de requête et `store:false` ont leurs propres assertions. |
-| Relance HTTP 503 | Dans F, le témoin invoque directement `doStream` sans client HTTP injecté alors que ce chemin accède au champ. Les deux requêtes attendues ne sont donc pas un oracle valide en l'état. O corrige ce montage de fixture. Il s'agit d'une réserve L4 à la portée de l'oracle, avec lecture statique disponible. |
+| Relance HTTP 503 | Dans F, le témoin invoque directement `doStream` sans client HTTP injecté alors que ce chemin accède au champ. Les deux requêtes attendues ne sont donc pas un oracle valide en l'état. O corrige ce montage de fixture. Il s'agit d'une réserve L4 à la portée de l'oracle, avec lecture statique disponible. Voir la [comparaison du témoin sur C/F/O/P](NORMA_SDK_DIFF.md#différences-doracles-et-décisions-de-qualification). |
 
 [Anthropic, replay opaque][llm-opaque-test] · [Anthropic, échos][llm-echo-test] · [Chat, signatures][llm-signature-test] · [Responses, Stream et Complete][llm-responses-test] · [TestDoStreamHonorsConfiguredRetries][llm-retry-test]
 
@@ -497,6 +510,8 @@ Le journal conserve les records de la conversation. Le record peut contenir UUID
 `Messages` reconstruit messages et usage à partir des records porteurs. Le type de record boundary est ignoré lors de cette lecture, tandis que le message marker `compact_boundary` reste parmi les messages reconstruits. Un marker peut porter des métadonnées objet, un ancien format entier ou un payload non résolu qui donne des métadonnées vides. `MessagesAfterBoundary` conserve le marqueur le plus récent et son suffixe. `MessagesForAPI` retire les marqueurs et apparie appels/résultats par présence des IDs, sans établir leur ordre causal. Dans F, `Resume` retire les thinkings sans signature non blanche, les messages rendus vides, applique l'appariement à l'historique reconstruit, puis retire les derniers messages assistant porteurs d'appels. L'usage des records reste celui lu. Reprendre cette représentation n'établit pas à lui seul l'état des effets externes ni celui des outils interrompus. [Store.Append, Store.Load et Messages][tr-store] · [NewWriter, ResumeWriter et Writer.write][tr-writer] · [Session.Resume et cleanResumed][tr-resume]
 
 ### Archives NOA et registre d'état
+
+Le journal décrit l’historique logique. L’archive NOA conserve le contenu projeté lors de la compression et le registre porte l’état et ses références. Leur inclusion dans un paquet de tâche dépend du [montage et de la sélection d’archives d’ARTEX](NORMA_SDK_INTEGRATION.md#persistance-ax).
 
 | Objet | Écriture et autorité | Limite de continuité |
 |---|---|---|

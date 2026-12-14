@@ -2,10 +2,17 @@
 
 ARTEX est pris au commit `becc47a58fa8859274a9fcd5cd9e599173f5445b`, arbre `64ded7a251142b5148d996f1cb2015f9665065ca`. Ce document décrit les contrats d'intégration, les contrôles défensifs et les propriétaires d'état ou de ressources. Les preuves sont statiques. **L5 reste NE**, y compris pour l'activation en environnement réel.
 
+| Responsabilité de l’hôte | Point d’entrée |
+|---|---|
+| Choix du rôle, identité de session, options et ressources | [Compositions](#assemblage) et [contrôles et effets hôtes](#autorites). |
+| Choix du fournisseur, attribution de l’usage et fin du flux | [Routage et frontières d’usage](#fournisseurs-hotes) et [compatibilité terminale ED-002](#side-questions). |
+| Admission, échéance, règlement et suivi | [Cycle hôte](#cycle-hote) et [D-025](#d-025). |
+| Montage NOA, transcript, archives et magasins | [Autorités de persistance hôtes](#persistance-ax) et [correspondances AX/NX](#responsabilites-nx). |
+
 <a id="assemblage"></a>
 ## Dépendance et compositions
 
-Le manifeste AX déclare le module `github.com/Autumn-27/artex`, Go 1.26.11 et une dépendance `github.com/Autumn-27/norma v0.4.11` remplacée par `github.com/BaaRai/Norma v0.4.12`. Le code natif de référence est donc F au pin `6f8b270a424f028cd4657b6a91dd92277b13163b`. `go.sum` porte des valeurs déclarées pour ce remplacement. Le graphe construit resterait à vérifier. Les dépendances directes d'AX peuvent déclarer une version différente d'un module utilisé par F, par exemple `golang.org/x/net`. La licence racine déclarée d'AX est AGPL v3. Les bibliothèques et leurs obligations gardent une provenance distincte. Voir [F natif](NORMA_SDK.md) et [filiation et variantes](NORMA_SDK_DIFF.md). [go.mod AX][ax-module] · [Licence racine AX][ax-license]
+Le manifeste AX déclare le module `github.com/Autumn-27/artex`, Go 1.26.11 et une dépendance `github.com/Autumn-27/norma v0.4.11` remplacée par `github.com/BaaRai/Norma v0.4.12`. Le code natif de référence est donc F au pin `6f8b270a424f028cd4657b6a91dd92277b13163b`. `go.sum` porte des valeurs déclarées pour ce remplacement. Le graphe construit resterait à vérifier. Les dépendances directes d'AX peuvent déclarer une version différente d'un module utilisé par F, par exemple `golang.org/x/net`. La licence racine déclarée d'AX est AGPL v3. Les bibliothèques et leurs obligations gardent une provenance distincte. Voir [F natif](NORMA_SDK.md) et [filiation et variantes](NORMA_SDK_DIFF.md#identités-et-filiation). [go.mod AX][ax-module] · [Licence racine AX][ax-license]
 
 Le SDK fournit la Session et le harness, des types de fournisseur et d'événements, le dispatch local, les hooks, le JSONL et des primitives de réduction de contexte. L'hôte porte la sélection de rôle, les sources de configuration, les politiques et ressources métier, les tâches et la durabilité applicative. Le bundle par tâche et les providers par profil ont leurs propres caches. Une invalidation de cache affecte les constructions futures. Les sessions et appels en cours ont des états propres.
 
@@ -34,7 +41,7 @@ Dans Worker et Planner, une deadline positive sélectionne la variante task du s
 
 Le compactor classique des quatre constructions passe un `ContextWindow` positif à F et utilise 200 000 lorsque la résolution de fenêtre ne donne aucune valeur positive. F monte alors son résumeur sur le provider de session. [Configuration du compactor][ax-compaction-config]
 
-Les Options laissent les capacités natives `Memory`, `Plan`, `Subagent`, `Coordinator`, `TokenBudget` et `AskUser` sans montage explicite dans les cinq chemins. Les objets métier hôtes ont des propriétaires distincts. Si `Tools` reste nil jusqu'à `NewSession`, F fournit sa base native. Une liste non nil vide omet cette base tout en permettant les ajouts conditionnels. Pour Auto, la valeur de base nil ne suffit donc pas à établir la liste reçue au constructeur. [Worker][ax-worker] · [Identité Worker][ax-worker-id] · [Plafond Worker][ax-worker-turns] · [Planner][ax-planner] · [MainAgent][ax-main] · [Chat][ax-chat] · [Goal Decomposer][ax-goals] · [Deadline][ax-clamp] · [Settlement][ax-wrapup] · [Capture et reprise][ax-resume] · [Montage NOA][ax-noa]
+Les Options laissent les capacités natives `Memory`, `Plan`, `Subagent`, `Coordinator`, `TokenBudget` et `AskUser` sans montage explicite dans les cinq chemins. Les objets métier hôtes ont des propriétaires distincts. Si `Tools` reste nil jusqu'à `NewSession`, F fournit sa base native. Une liste non nil vide omet cette base tout en permettant les ajouts conditionnels. Pour Auto, la valeur de base nil ne suffit donc pas à établir la liste reçue au constructeur. Voir le [contrat natif de NewSession](NORMA_SDK.md#construction-reprise-et-fermeture) pour la signification de la liste à ce point d’appel. [Worker][ax-worker] · [Identité Worker][ax-worker-id] · [Plafond Worker][ax-worker-turns] · [Planner][ax-planner] · [MainAgent][ax-main] · [Chat][ax-chat] · [Goal Decomposer][ax-goals] · [Deadline][ax-clamp] · [Settlement][ax-wrapup] · [Capture et reprise][ax-resume] · [Montage NOA][ax-noa]
 
 <a id="autorites"></a>
 ## Catalogue, contrôles et effets hôtes
@@ -309,6 +316,8 @@ Le service possède une mémoire et une exécution distinctes de la Session pare
 
 En mode streaming, `Answer` marque sa réponse complète à réception d'un **`SEMessageStop` explicite**. La capture de réponse intermédiaire requiert aussi ce signal, sans échec, avec contexte vivant et flux consommé. Le provider Responses F ne l'émet pas lorsque completed/incomplete produit un `SEMessageDelta`. Sur un **flux Responses non transformé**, la réponse peut donc être classée interrompue et le contenu intermédiaire ne pas être sauvegardé malgré une terminaison normale côté fournisseur. La capture initiale de requête et la publication finale d'une projection ont des conditions séparées. La voie `Complete` suit un autre contrat. Cette incompatibilité conditionnelle relève du service et de sa capture, avec des critères distincts du StopTracker et de la fin de la boucle Norma. Le témoin Side Questions qui injecte déjà `SEMessageStop` ne discrimine pas cette incompatibilité.
 
+Le [contrat natif du producteur Responses F](NORMA_SDK.md#terminal-responses) établit le signal émis. ED-002 décrit ici la conséquence pour le consommateur hôte, confirmée par lecture statique sur ce flux. La compatibilité dynamique des compositions qui consomment ou transforment le flux reste à qualifier.
+
 La réponse latérale utilise un provider direct. L'identité de modèle est dérivée d'une sélection de paramètres, dont le format, la base, le modèle et quelques propriétés de projection. Elle ne constitue pas un hash de la configuration complète ou du contenu. Un schéma d'outil peut rester dans la demande dérivée et un outil peut être annoncé dans la réponse, mais le service de réponse n'exécute pas son handler. La projection des résumés retire les schémas. Un résultat textuel peut être accepté même en présence d'un appel non exécuté.
 
 La fixture de séparation demande un outil au fournisseur simulé. Elle contrôle `ToolUse=true`, un appel fournisseur, un texte expliquant l'absence d'exécution de l'outil et l'absence d'erreur. Le transcript principal relu est égal octet pour octet, le nombre d'activités reste égal et le snapshot non vide garde sa version. Ce témoin caractérise cette demande et le scénario simulé, avec une portée distincte des garanties en concurrence. [Témoin de séparation][ax-side-separation]
@@ -384,7 +393,21 @@ Le ledger hôte combine limite par tâche, limite par intent, réserve de restit
 
 La réserve habituelle vaut le maximum de 5 % et d'un plancher de 20 000 tokens ou deux tours sur la dimension limitée. Le reste est saturé à zéro. L'admission étudie le restant au-dessus de la marge et la possibilité de couvrir l'estimation, avec des prédicats distincts. Elle ne réserve pas atomiquement le coût estimé de plusieurs appels concurrents. Le défaut d'estimation par run est de 50 000 tokens et dix tours avant adaptation aux runs terminés. Le compteur par intent compare sa limite au restant de la tâche disponible au-delà de la réserve. Les mesures arrivent après l'appel et peuvent dépasser une prévision. Le coût physique reste d'autorité fournisseur.
 
-La tâche peut restaurer une base de consommation depuis SQL sans reconstruire la moyenne ni l'état wrap-up. Les limites de tours du SDK ont des unités différentes des tours metered. La deadline absolue s'amorce au premier run réel sous contrôle hôte et continue pendant une pause. `MaxDuration` règle une invocation du SDK. Les hooks peuvent décider de la suite d'un run selon les compteurs sans annuler les effets en vol. [Ledger de budget][ax-budget] · [Gestion du deadline][ax-engine-time] · [Résolveurs de clôture][ax-wrapup]
+La tâche peut restaurer une base de consommation depuis SQL sans reconstruire la moyenne ni l'état wrap-up. Les limites de tours du SDK ont des unités différentes des tours metered. Les hooks peuvent décider de la suite d'un run selon les compteurs sans annuler les effets en vol. [Ledger de budget][ax-budget] · [Gestion du deadline][ax-engine-time] · [Résolveurs de clôture][ax-wrapup]
+
+<a id="d-025"></a>
+### Échéance hôte et reprise (D-025)
+
+| Autorité | Contrat observé |
+|---|---|
+| SQL | `deadline_at` est initialisé au premier run réel. À l’admission ordinaire depuis une pause estampillée, le Manager crédite l’intervalle de pause et efface `paused_at`. |
+| Handle du Manager | La reprise met à jour le miroir de l’échéance durable. |
+| Cache Engine | `taskDeadline` privilégie une valeur en cache déjà initialisée. Le chemin `Run → Resume → startDeadlineCoordinator` ne montre pas de republication équivalente à celle de `ExtendTaskDeadline`. La réactivation d’un timeout efface cache et marqueurs par une branche distincte. |
+| Coordinateur d’échéance | Il surveille le contexte, l’état terminal et l’échéance résolue via `taskDeadline`. Même si la pause annule le contexte d’exécution, un coordinateur encore vivant peut tenter le règlement pendant la pause. |
+
+Le crédit durable et le miroir peuvent coexister avec l’ancienne échéance en cache. `TestPauseShiftsTaskDeadlineOnResume` vérifie l’estampillage, le crédit SQL, l’effacement de `paused_at` et le miroir du handle. Son périmètre couvre le Manager, avec le cache Engine et le coordinateur hors des assertions. Le témoin concurrent de snapshot porte sur la cohérence locale de la lecture du handle. La convergence après reprise et l’ordre réel face à une extension, un drain ou une fin simultanés restent ouverts. Voir [D-025 et la portée des oracles dans l’étude 04](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#echeance) et [AX-DEADLINE](../02_COMPONENTS/COMPONENTS.md#ax-deadline).
+
+`MaxDuration` règle une invocation du SDK via le [contexte d’outil natif](NORMA_SDK.md#limites-et-settlement). La durée consommée, le budget hôte et l’échéance durable ont des autorités séparées.
 
 <a id="persistance-ax"></a>
 ## NOA, transcript, archives et magasins métier
@@ -396,6 +419,8 @@ La tâche peut restaurer une base de consommation depuis SQL sans reconstruire l
 | Digests métier | La compaction de graphe utilise une synthèse applicative avec son provider et son store. Une revérification postérieure du statut des éléments peut retirer des membres sans recalculer le corps déjà synthétisé. Digest, contenu source et double graphe n'ont pas la même autorité. |
 | Side snapshots et capture | Vue, requête et réponse latérales ont leurs chemins, version et génération propres. Le transcript ne certifie pas la conservation de la réponse réellement envoyée au service. |
 | Traces, activités, usage et preuve | Lignes PG, trafic SQLite, blobs, FTS et fichiers ont des périmètres et modèles d'échec distincts. Les références d'un message d'agent ne justifient pas l'intégrité de toutes ces sources. |
+
+L’hôte rattache les identités et les supports. Le SDK définit le [contenu projeté](NORMA_SDK.md#noa) et le [contrat de persistance des archives et du registre](NORMA_SDK.md#archives-noa-et-registre-détat).
 
 Le montage `enableNoa` est résolu par run chez Worker, Planner, MainAgent et ChatAgent, avant le constructeur et l'éventuel Resume.
 
@@ -421,7 +446,7 @@ La restauration rétablit trafic, fichiers et PostgreSQL dans des étapes distin
 <a id="responsabilites-nx"></a>
 ## Continuité des 39 responsabilités NX
 
-Les NX sont des responsabilités de l'étude 02. La colonne AX rapporte le montage dans les voies lues et la preuve à rechercher au-delà. Q-13 interroge disponibilité, raccordement, exposition, activation et autorisation. Q-14 interroge continuité, confidentialité et fidélité de la reconstruction. Q-15 interroge précédence effective, rejouabilité, fidélité des mesures et compatibilité. Ces questions ont des réponses statiques bornées dans les sections référencées. [Étude 02, AB-09/10/11 et questions ouvertes][ax-ar-components]
+Les NX sont des responsabilités de l'étude 02. La colonne AX rapporte le montage dans les voies lues et la preuve à rechercher au-delà. Q-13 interroge disponibilité, raccordement, exposition, activation et autorisation. Q-14 interroge continuité, confidentialité et fidélité de la reconstruction. Q-15 interroge précédence effective, rejouabilité, fidélité des mesures et compatibilité. Ces questions ont des réponses statiques bornées dans les sections référencées. [Étude 02 au pin historique][ax-ar-components] · Correspondances courantes [Q-13](../02_COMPONENTS/COMPONENTS.md#q-13), [Q-14](../02_COMPONENTS/COMPONENTS.md#q-14) et [Q-15](../02_COMPONENTS/COMPONENTS.md#q-15).
 
 | NX | Primitive ou responsabilité native | Montage hôte et contrainte à conserver |
 |---|---|---|
@@ -478,6 +503,8 @@ Les NX sont des responsabilités de l'étude 02. La colonne AX rapporte le monta
 | 10 — OBSERVABILITY_LIFECYCLE | Compteurs, traces, coût, attribution, terminal, reprise et cohérence multi-store. |
 | 11 — BENCHMARKS | Oracles dynamiques distincts des assertions lues. Traiter les branches de format, fenêtre, usage, panne, délai et concurrence avec leurs préconditions. |
 | 12 — RECOMMENDATIONS | Comparer les contrats nécessaires dans les frameworks Python aux versions épinglées de leur étude, et préciser les compromis et risques sur preuves. |
+
+Pour les responsabilités déjà approfondies, l’étude 04 porte les [autorités du cycle hôte](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#autorites) et l’étude 06 les [contrats locaux de catalogue](../06_TOOLS/TOOLS.md#catalogue). L’intégration garde leurs conséquences sur les options, la session et ses dépendances. Les neuf destinations de la table renseignent la provenance des transferts.
 
 Pour la comparaison des frameworks et les recommandations, garder les neuf critères transférés. Examiner la reprise avant et après effet, la différence entre budget et véritable terminaison, la portée de l'approbation par chemin, le confinement par backend, la provenance et la rétention, la fidélité de la compaction, les formats et leurs événements terminaux, les fenêtres de retry et leurs coûts, puis la délégation et l'annulation des enfants. Une réponse exige à chaque fois un contrat observable, le point de contrôle effectif et un oracle qui discrimine la propriété. Les évaluations de LangChain, LangGraph et Deep Agents restent bornées aux versions de [l'étude des frameworks][ax-ar-frameworks].
 
