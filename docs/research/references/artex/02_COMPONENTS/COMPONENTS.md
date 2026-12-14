@@ -4,7 +4,11 @@
 
 Cette cartographie présente 140 responsabilités, dont 101 pour ARTEX et 39 pour Norma. Elle décrit leurs propriétaires, états, interfaces et interactions aux révisions étudiées. Elle conserve les 139 unités et 86 décisions du rapprochement A/B et y intègre les résultats de la réconciliation historique. Les références épinglées et les questions de qualification figurent en fin de document.
 
+La [vue système de l’étude 01](../01_ARCHITECTURE/ARCHITECTURE.md#2-vue-système-et-qualification-architecturale) situe les grands ensembles. COMPONENTS décrit les responsabilités transversales et les effets aux frontières. La profondeur visée est M3. Les contrats locaux plus détaillés, notamment sur la persistance, les preuves et FTS, restent dans leurs fiches. Les études spécialisées approfondissent leurs propres contrats, avec les renvois auprès des mécanismes concernés.
+
 ## Sommaire
+
+Pour une responsabilité connue, partir de l’[index AX/NX](#index-responsabilites). Pour une question, partir des [acquis et limites Q-01 à Q-21](#questions-specialisees). Les [autorités du stockage](#ab-04-01), la [chaîne de preuve et de rapport](#ab-05-02) et la [projection FTS](#ax-fts) ont des entrées directes.
 
 - [AB-01 — Mandat, preuves et intégration](#ab-01)
 - [AB-02 — Socle, runtime et distribution](#ab-02)
@@ -60,6 +64,8 @@ Les deux inventaires concordent pour corpus, chemin, révision, type et mode. AR
 L1 porte sur l’inventaire, L2 sur la structure, L3 sur une lecture sémantique et L4 sur les assertions lues. B attribue en plus L2 C aux 155 sous-arbres, classés L2 NE par A. Les conventions L4 diffèrent sur 844 chemins classés NE chez A et NA chez B. La réunion L4 compte 119 chemins de la population de 636 tests nommés d’A et trois validateurs autonomes, `cmd/artex-archive-check/main.go`, `web/scripts/check-i18n.mjs` et `web/scripts/navigation-browser.py`. Le rapprochement se fait par chemin, les fragments lus restent propres à chaque passe. Les champs cumulatifs et de dernière passe décrivent des portées différentes. La récupération et l’extraction lexicale restent des observations distinctes de la sémantique et des assertions.
 
 Les statuts des registres sont C pour complet sur la portée déclarée, P pour partiel, NE pour non évalué et NA pour non applicable. D1 identifie, D2 établit un contrat délimité et D3 traite une question structurante ciblée. Les trois D3 d’A portent sur l’échéance, la boucle SDK et l’accès différé. Aucun code du corpus n’a été exécuté dans la campagne. L5 est hors périmètre.
+
+L1–L5 qualifient les lectures et assertions de la campagne. D1–D3 indiquent la profondeur de restitution des fiches d’origine. La grille M évalue la maîtrise documentaire par famille de mécanismes. Les dénominateurs et crédits historiques de cette section restent ceux des registres d’audit.
 
 La réconciliation historique rapproche aussi les qualifications Browser FINAL et Codex B2.1. Sur les 1 483 blobs, elle compte 903 chemins avec des preuves structurelles et 561 avec des lectures sémantiques. Pour L4, 261 chemins sont crédités sur une population normalisée de 648 candidats ou supports, dont 636 tests nommés, trois validateurs autonomes et neuf autres candidats ou supports Legacy. Ces présences sont partielles sur l’univers normalisé. Les registres historiques peuvent marquer une lecture complète à leur échelle locale. La jointure ne mesure ni le volume de code couvert ni la réussite de tests. Les 155 objets de type arbre gardent leur qualification de structure Git.
 
@@ -373,7 +379,7 @@ Au redémarrage, la reconstitution de consommation sélectionne des catégories 
 
 **Origines** A `A-BUDGET`, `A-ENGINE` · B `A-ENGINE` · Parent [AX-ENGINE](#ax-engine).
 
-La première exécution réelle, lorsque le modèle est prêt, initialise le premier départ et l’échéance persistée. L’Engine garde un cache et le handle expose un état courant. Dans le chemin lu, `taskDeadline` préfère le cache et le coordinateur lit l’échéance et l’état terminal. La reprise ordinaire relance ou réveille le dispositif sans rafraîchissement explicite du cache dans la branche étudiée. L’extension explicite met à jour le cache et la reprise d’une tâche expirée efface les marqueurs du run précédent pour permettre un nouveau départ. Le risque de divergence est statique et ciblé. Le test de pause et reprise observe le décalage SQL et le snapshot du handle. Il ne consulte pas le cache du coordinateur. L’effet observable après reprise et sous concurrence reste ouvert en Q-02.
+La première exécution réelle, lorsque le modèle est prêt, initialise le premier départ et l’échéance persistée. L’Engine garde un cache et le handle expose un état courant. Dans le chemin lu, `taskDeadline` préfère le cache et le coordinateur lit l’échéance et l’état terminal. La reprise ordinaire relance ou réveille le dispositif sans rafraîchissement explicite du cache dans la branche étudiée. L’extension explicite met à jour le cache et la reprise d’une tâche expirée efface les marqueurs du run précédent pour permettre un nouveau départ. Le risque de divergence est statique et ciblé. Le test de pause et reprise observe le crédit de pause dans SQL, l’effacement de `paused_at` et le miroir du handle. Ses assertions portent sur SQL et le handle. Après reprise, leur convergence avec l’échéance que le coordinateur résout via le cache Engine reste ouverte, de même que les effets sous concurrence. Voir [D-025 dans l’étude 04](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#echeance) et [Q-02](#q-02).
 
 **Questions associées** [Q-02](#q-02).
 
@@ -493,6 +499,8 @@ Le catalogue hôte expose des fonctions de coordination entre engagements. Il co
 <a id="ab-04-01"></a>
 ### AB-04.01 — Persistance, migrations, secrets et archives
 
+Le store métier, le magasin de trafic et les fichiers ont des frontières de commit propres. [AX-DATA](#ax-data) et [AX-ARCHIVE](#ax-archive) cartographient les mutations et la reprise de ces supports. L’[étude 04](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#archives) approfondit la quiescence et les suites du commit. L’[étude 10](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#archivage-compression-et-restauration) porte la qualification de la continuité inter-magasins.
+
 <a id="ax-data"></a>
 #### AX-DATA — Persistance PostgreSQL et unités de travail
 
@@ -548,6 +556,8 @@ Le format produit est v3. Le défaut 2 du DDL et les formats acceptés en lectur
 Dans le chemin de restauration lu, les preuves sont préparées avant l’import du trafic SQLite, puis les fichiers sont installés et la restauration PostgreSQL est tentée. Le rollback des fichiers ne compense pas un import SQLite déjà commis. La reprise des stages de suppression dépend de l’autorité du journal et du type d’opération. Le passage à l’état froid, le paquet, sa copie distante et la sauvegarde d’installation ont des frontières distinctes. La convergence après un commit ambigu reste ouverte en [Q-04](#q-04).
 
 [ARTEX `db/task_archives.go` L599–635][P52-010] · [ARTEX `db/task_archives_restore.go` L60–138][P52-011] · [ARTEX `db/schema.sql` L1220–1237][P52-012] · [ARTEX `server/task_archives.go` L362–425][P52-013] · [ARTEX `server/manager.go` L479–500][P52-014]
+
+Le cas X-28 précise la frontière post-commit. Une erreur de fermeture du flux après un commit PostgreSQL réussi peut laisser le marqueur de succès faux et déclencher la compensation des fichiers alors que l’état SQL est durable. L’import SQLite déjà commis conserve sa frontière propre. Le [scénario statique de l’étude 04](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#archives) établit cette possibilité conditionnelle. Sa fréquence et son effet en production restent indéterminés.
 
 **Questions associées** [Q-04](#q-04), [Q-09](#q-09), [Q-12](#q-12), [Q-20](#q-20).
 
@@ -637,6 +647,8 @@ Le serveur résout une connexion MCP configurée, consulte les ressources ScopeS
 ### AB-04.03 — Graphes, faits, registres de couverture et capitalisation
 
 Trois modèles de couverture et d’état coexistent. Le graphe d’exploration porte nœuds, faits et digests. Le graphe de couverture projette le catalogue et les affiliations. Le Coverage Ledger conserve déclarations courantes, historique et lacunes par surface et classe. Les connaissances embarquées et la capitalisation ont leurs propres dépôts et entrées.
+
+Les fiches ci-dessous conservent les interactions locales de ces représentations. Le [dossier préparatoire 05](../05_DOUBLE_GRAPH/DOUBLE_GRAPH.md#2-architecture-générale) borne la modélisation métier prévue. [REC-05-06](../../../synthesis/AUDIT_COVERAGE.md#rec-05-06) identifie les questions d’identité, de lignée, de provenance et de population à réconcilier lors de la reprise de 05, suspendue jusqu’à la clôture de R7.
 
 [ARTEX `db/task_scope.go` L538–575][SRC-167] · [ARTEX `db/coverage_ledger.go` L207–259][SRC-168] · [ARTEX `db/digest.go` L122–151][SRC-169] · [ARTEX `db/coverage_ledger.go` L151–188][SRC-170]
 
@@ -797,6 +809,8 @@ Le service consultatif résout sa configuration et son seuil, dérive une emprei
 
 Le snapshot identifie un contenu, la liaison relie ce contenu à un constat, l’évaluation statue selon ses critères et le rapport compare des versions. Le retest représente un dossier temporel avec ses activités, son snapshot et sa conversation.
 
+Pour suivre une modification, partir des [liaisons et de leur compteur](#ax-evidence), puis consulter les [versions du rapport](#ax-report), l’[état de vérification](#ax-verify) ou le [dossier de recontrôle](#ax-retest) selon l’objet observé. L’étude 04 approfondit la [publication du rapport](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#reporter) et le [scellement du verdict](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#retester). La carte conserve les identités et effets locaux sur chaque objet.
+
 <a id="ax-evidence"></a>
 #### AX-EVIDENCE — Conservation des instantanés, liaisons et versions de preuve
 
@@ -804,7 +818,7 @@ Le snapshot identifie un contenu, la liaison relie ce contenu à un constat, l�
 
 L’identité du snapshot est le SHA-256 du JSON normalisé après remise à zéro de `ID`, `CreatedAt` et `Rewritten`, et retrait de `RewriteRuleIDs`. `SourceTrafficID` et `CapturedAt` restent inclus. Le nettoyage UTF-8 porte sur l’ID source, l’URL, la méthode, le type de contenu et les en-têtes de requête et réponse. Le magasin des corps référencés vérifie séparément leur empreinte et leur longueur. Ce contrôle physique ne calcule pas l’identité du snapshot SQL.
 
-La coordination des opérations d’évidence s’appuie sur un verrou consultatif transactionnel partagé. La préparation des corps peut précéder la liaison SQL. La colonne `evidence_version` de la ligne du constat dans `findings` versionne l’ensemble de ses preuves. Un lot d’ajouts réussi l’incrémente une seule fois si au moins une nouvelle liaison a été insérée. Un lot sans nouvelle liaison ne l’incrémente pas. L’édition du rôle ou de la note, le retrait et le réordonnancement vérifient la version attendue du constat avant d’incrémenter ce même compteur après succès. Les corps déjà présents et liaisons existantes suivent leurs branches propres. Les opérations sur fichiers ont une portée distincte de la transaction SQL. Évaluation et fraîcheur du rapport ont des prédicats séparés. Q-05 garde la rétention, la collecte de références et la continuité d’identité après restauration.
+La coordination des opérations d’évidence s’appuie sur un verrou consultatif transactionnel partagé. La préparation des corps peut précéder la liaison SQL. La colonne `evidence_version` de la ligne du constat dans `findings` versionne l’ensemble de ses preuves. Un lot d’ajouts réussi l’incrémente une seule fois si au moins une nouvelle liaison a été insérée. Un lot sans nouvelle liaison ne l’incrémente pas. L’édition du rôle ou de la note, le retrait et le réordonnancement vérifient la version attendue du constat avant d’incrémenter ce même compteur après succès. Les corps déjà présents et liaisons existantes suivent leurs branches propres. Les opérations sur fichiers ont une portée distincte de la transaction SQL. [Évaluation](#ax-verify) et [fraîcheur du rapport](#ax-report) ont des prédicats séparés. [Q-05](#q-05) garde la rétention, la collecte de références et la continuité d’identité après restauration.
 
 La lecture des métadonnées et le téléchargement d’un corps volumineux ont des portées de verrou distinctes. Dans le contexte de tâche lu, les preuves héritées peuvent être consultées avec des limites de mutation propres. La préparation, la rétention et la collecte concernent les références et les corps conservés, indépendamment de la capture courante. L’identité de contenu ne donne aucune authentification de la source.
 
@@ -845,7 +859,7 @@ Le dossier référence le constat avec suppression en cascade et la conversation
 
 **Origines** A `A-REPORT` · B `A-FIND-REPORT` · Parent [AX-FIND](#ax-find).
 
-La restitution distingue document, export et fraîcheur calculée. Pour un rapport non vide, `ReportStale` compare `evidence_version` et `report_evidence_version`, deux colonnes du constat. Une divergence rend le rapport périmé sans que son contenu ait changé. Dans le chemin d’écriture étudié, la version attendue, si fournie, est comparée à la version courante avant d’être enregistrée comme `report_evidence_version`. Sans version fournie, l’écriture enregistre 0 lorsque le compteur des preuves est à 0, et `-1` sinon. La projection de qualité retourne `unavailable` si la lecture échoue, `missing` en l’absence de ligne et les données de qualité lorsqu’elles sont présentes. Ces états sont indépendants du prédicat de fraîcheur. Un export CSV préfixe certaines valeurs en fonction de leur premier caractère dans le helper lu. La sûreté du transport et de la lecture dans tous les tableurs demeure ouverte. Q-05 garde la pertinence du rapport au regard de ses preuves.
+La restitution distingue document, export et fraîcheur calculée. Pour un rapport non vide, `ReportStale` compare [`evidence_version`](#ax-evidence) et `report_evidence_version`, deux colonnes du constat. Une divergence rend le rapport périmé sans que son contenu ait changé. Dans le chemin d’écriture étudié, la version attendue, si fournie, est comparée à la version courante avant d’être enregistrée comme `report_evidence_version`. Sans version fournie, l’écriture enregistre 0 lorsque le compteur des preuves est à 0, et `-1` sinon. La projection de qualité retourne `unavailable` si la lecture échoue, `missing` en l’absence de ligne et les données de qualité lorsqu’elles sont présentes. Ces états sont indépendants du prédicat de fraîcheur. Un export CSV préfixe certaines valeurs en fonction de leur premier caractère dans le helper lu. La sûreté du transport et de la lecture dans tous les tableurs demeure ouverte. Q-05 garde la pertinence du rapport au regard de ses preuves.
 
 La voie ZIP prépare les pièces et relit le conteneur avant l’envoi dans le chemin étudié. Elle peut exposer des données différentes de la projection JSON. Vérifier ce conteneur ne prouve ni l’authenticité des données capturées ni la qualité du verdict.
 
@@ -958,6 +972,8 @@ L’administration gère profils et liaisons de rôle, textes de configuration v
 <a id="ab-06-02"></a>
 ### AB-06.02 — Outils hôtes, catalogue et MCP
 
+Le [montage chez l’hôte](../03_NORMA_SDK/NORMA_SDK_INTEGRATION.md#autorites) rattache les options aux sessions. Le [contrat de catalogue de l’étude 06](../06_TOOLS/TOOLS.md#catalogue) approfondit la distinction entre la métadonnée, la résolution et la visibilité. Les fiches ci-dessous conservent la portée de l’assemblage et le lien avec l’[autorité de politique](#ax-policy).
+
 <a id="ax-tools"></a>
 #### AX-TOOLS — Registres, assemblage et adaptation des outils hôtes
 
@@ -1036,6 +1052,8 @@ Le serveur résout les références de données par type et identité. Une réf�
 **Origines** A `A-SIDE` · B `A-CHAT`, `A-SIDE-CONTEXT` · Parent [AX-CHAT](#ax-chat).
 
 Une question latérale construit une vue de contexte propre et rend réponse et usage au service appelant. Dans les chemins lus, Stream et Complete détectent une demande d’outil et la branche Answer ne la dispatche pas. Le scénario lu attend un appel, contexte inchangé et usage conservé sur erreur. Un autre oracle couvre une reprise bornée. L’activité latérale conserve sa propre sortie et son suivi compte tenu de cette portée locale.
+
+ED-002 précise le résultat local en streaming. Sur un flux Responses F non transformé, la fin normale côté fournisseur peut aboutir à une réponse latérale classée interrompue, avec capture intermédiaire absente. La voie Complete suit son propre contrat. Le témoin qui injecte déjà le signal terminal attendu n’éprouve pas cette combinaison. Voir le [contrat d’intégration ED-002](../03_NORMA_SDK/NORMA_SDK_INTEGRATION.md#side-questions).
 
 **Questions associées** [Q-15](#q-15), [Q-16](#q-16).
 
@@ -1263,6 +1281,8 @@ La réservation et la consommation concernent le dossier du canal. Le service po
 <a id="ab-07-03"></a>
 ### AB-07.03 — Gouvernance réseau, capture et stockage
 
+Suivre la [persistance de l’échange](#ax-traffic), puis la [projection FTS](#ax-fts) ou le [contrat d’export HAR](#ax-har). Chaque étape a ses propres identités et critères de disponibilité. La preuve rattachée à un constat relève de [AX-EVIDENCE](#ax-evidence).
+
 <a id="ax-egress"></a>
 #### AX-EGRESS — Gouverneur de cadence et interface de profil
 
@@ -1318,6 +1338,8 @@ Quand FTS est disponible, trois branches distinctes alimentent l’index.
 La barrière prend pour cible les travaux déjà enfilés et attend leur traitement, la fermeture de la file ou le délai borné à 30 secondes. Le compteur `done` avance au retour de la tentative d’indexation, y compris si celle-ci a échoué. Les entrées encore en attente peuvent être reprises à la réouverture. Le retour de la barrière n’atteste donc pas la réussite de chaque écriture ou l’exhaustivité de la recherche. La disponibilité de l’index et son contenu restent distincts des données du magasin. [Q-09](#q-09) garde les fenêtres d’erreur et de reprise.
 
 [ARTEX `traffic/traffic.go` L723–734][P52-096] · [ARTEX `traffic/traffic.go` L833–856][P52-097] · [ARTEX `traffic/external.go` L78–130][SRC-358] · [ARTEX `traffic/fts_queue.go` L84–168][P52-098]
+
+Une recherche vide peut correspondre à un échange persisté dont l’indexation manque ou a échoué. Les assertions relevées concernent la visibilité des fixtures, l’absence d’index orphelin et la reprise d’une entrée pending. Elles laissent ouvertes la convergence et la latence sous panne ou concurrence. Voir la [limite de restitution de l’étude 06](../06_TOOLS/TOOLS.md#clause-310).
 
 **Questions associées** [Q-09](#q-09).
 
@@ -1530,6 +1552,8 @@ L’extension possède collecte, états d’envoi et projection des compteurs. L
 ### AB-09.01 — Session Norma, boucle et événements
 
 Cette partie porte sur la bibliothèque Norma. Les options, contrôles et ressources propres à ARTEX se lisent dans [AB-06](#ab-06) et [AB-07](#ab-07).
+
+Les fiches NX situent les primitives et leurs interactions. Les contrats détaillés relèvent du [SDK natif F](../03_NORMA_SDK/NORMA_SDK.md#architecture-et-autorités), le raccordement observable de l’[intégration hôte](../03_NORMA_SDK/NORMA_SDK_INTEGRATION.md#assemblage) et les écarts entre révisions de la [comparaison C/F/O/P](../03_NORMA_SDK/NORMA_SDK_DIFF.md#identités-et-filiation).
 
 <a id="nx-session"></a>
 #### NX-SESSION — API de session SDK et composition d’options
@@ -1935,7 +1959,7 @@ La projection garde la correspondance des messages avec les blocs, assemble les 
 
 **Origines** A `N-NOA-STATE` · B `N-NOA-PERSIST` · Parent [NX-NOA](#nx-noa).
 
-`Save` met l’état en cache avant la tentative d’écriture durable, qui peut utiliser un remplacement de fichier temporaire selon configuration. `Load` lit le cache ou la représentation durable et la valide. La représentation durable JSON est versionnée. Elle porte identifiant de session, identifiants de blocs, références et compteurs. L’état chargé est cloné à la sortie du cache. Les archives de blocs sont conservées séparément. Si la session chargée n’a aucun bloc et que des ancêtres sont fournis, l’adaptateur peut hériter d’un ledger selon les références et limites d’héritage.
+`Save` met l’état en cache avant la tentative d’écriture durable, qui peut utiliser un remplacement de fichier temporaire selon configuration. `Load` privilégie le cache, puis lit la représentation durable si nécessaire. La représentation durable porte identifiant de session, identifiants de blocs, références et compteurs. Sur disque, les contrôles portent sur le JSON et la version du format. La cohérence du graphe NOA et la présence des archives demandent leurs propres vérifications. Voir [le contrat natif des archives et du registre](../03_NORMA_SDK/NORMA_SDK.md#archives-noa-et-registre-détat). L’état chargé est cloné à la sortie du cache. Les archives de blocs sont conservées séparément. Si la session chargée n’a aucun bloc et que des ancêtres sont fournis, l’adaptateur peut hériter d’un ledger selon les références et limites d’héritage.
 
 `RebuildFromHistory` reconstruit l’état à partir des appels de compression enregistrés, sans appel au modèle. Il reprend les résumés enregistrés et adopte les archives existantes. Il installe l’état reconstruit et tente Save. Si la tentative échoue, elle produit un avertissement et la session est tout de même rendue. Mémoire seule, fichier absent ou invalide et reconstruction forment des états distincts. Le remplacement de fichier ne démontre pas à lui seul la durabilité après panne. Q-14 conserve la cohérence après échecs et les limites de rétention.
 
@@ -2013,7 +2037,9 @@ Les flèches ordinaires vers le modèle indiquent une suggestion possible et son
 
 **Origines** A `A-BENCH` · B `A-AUX`, `A-BENCH`.
 
-Les auxiliaires de benchmark séparent jeux de référence, collecte et calcul. Le Compose épinglé compte 27 lignes. Il déclare `Dockerfile.bench` et `bench/.env` et mentionne `bench/.env.example` en commentaire. L’inventaire épinglé est dépourvu de ces trois chemins. La précision inclut les identifiants invalides dans son dénominateur malgré la description documentaire. Les deux valeurs de `precision_bounds_until_verified` sont identiques. La somme maximale des poids vaut cinq, tandis que `mean_gate_score_of_6` annonce six. Les sorties déclarées comportent références de données et de méthode, identités de modèles, états métiers, verdicts par entrée et taux. Le juge configurable a ses critères de validation et le rapprochement des références de capture et d’horodatage a une portée propre. Le résultat de revue de soumission et le registre de couverture métier correspondent à d’autres unités. Corrélation textuelle ou temporelle et causalité demandent des preuves séparées. Aucune mesure de capacité n’a été produite.
+Les auxiliaires de benchmark séparent jeux de référence, collecte et calcul. Le Compose épinglé compte 27 lignes. Il déclare `Dockerfile.bench` et `bench/.env` et mentionne `bench/.env.example` en commentaire. L’inventaire épinglé est dépourvu de ces trois chemins.
+
+**Calcul des métriques** · La précision inclut les identifiants invalides dans son dénominateur malgré la description documentaire. Les deux valeurs de `precision_bounds_until_verified` sont identiques. La somme maximale des poids vaut cinq, tandis que `mean_gate_score_of_6` annonce six. Les sorties déclarées comportent références de données et de méthode, identités de modèles, états métiers, verdicts par entrée et taux. Le juge configurable a ses critères de validation et le rapprochement des références de capture et d’horodatage a une portée propre. Le [résultat de revue de soumission](#ax-submission) et le [registre de couverture métier](#ax-ledger) correspondent à d’autres unités. Corrélation textuelle ou temporelle et causalité demandent des preuves séparées. Aucune mesure de capacité n’a été produite.
 
 **Questions associées** [Q-19](#q-19), [Q-21](#q-21).
 
@@ -2096,14 +2122,18 @@ Les IDs AB et les numéros de sections suivent le plan validé P4. Les origines 
 <a id="questions-specialisees"></a>
 ## Questions spécialisées
 
-Les 21 questions rassemblent les 46 points différés des deux investigations A/B et les approfondissements historiques réconciliés. Les destinations désignent les études où reprendre ces questions. Les constats et assertions restent auprès de leurs responsabilités.
+Les 21 questions rassemblent les 46 points différés des deux investigations A/B et les approfondissements historiques réconciliés. Chaque état distingue l’acquis statique de la qualification restante. Les constats et assertions restent auprès de leurs responsabilités. Les reprises spécialisées gardent leurs destinations historiques. Le lien vers une étude publiée indique la portée de son apport. Un dossier préparatoire donne le périmètre d’une suite ouverte. Les comparaisons avec Argos et les qualifications historiques des études 09 et 10 gardent leur portée V1.
+
+Les identifiants Q et les ancres de cette section servent également de sélecteurs dans RESEARCH_TRANSFERS pour les 21 origines documentaires de l’étude 02.
 
 <a id="q-01"></a>
 ### Q-01 — orchestration et lifecycle
 
 Quelle est la couverture des déclencheurs, du bootstrap, des transitions terminales, des variantes métier et de la reprise des tâches ?
 
-Contrats fonctionnels établis. Équité, courses, exhaustivité des transitions et reprise sous panne ouvertes.
+**État** · Partiel sur le cycle de vie. Contrats fonctionnels établis. Équité, courses, exhaustivité des transitions et reprise sous panne ouvertes.
+
+**Repères** · [AX-ADMISSION](#ax-admission), [AX-SCHED](#ax-sched) et [AX-MANAGER](#ax-manager) donnent la carte locale. L’étude 04 précise les [claims et effets tardifs](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#claims) et les [écrivains terminaux](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#terminal). [Étude 10 · reprise après interruption](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#reprise-après-interruption) pour le périmètre de qualification en cas de panne.
 
 **Reprise spécialisée** · AGENT_ARCHITECTURE, OBSERVABILITY_LIFECYCLE. Comparer claim, bail, settlement, reprise et drainage par unité de travail. Examiner les effets des écritures tardives et le repli du contrôle de suppression.
 
@@ -2112,7 +2142,9 @@ Contrats fonctionnels établis. Équité, courses, exhaustivité des transitions
 
 Comment convergent échéance persistée, cache et handle lors de pause, reprise et extension, et comment l’usage influe-t-il sur la finalisation ?
 
-Écart statique D-025 maintenu et périmètre du test limité à SQL/handle. Effets dynamiques et comptabilité exhaustive ouverts.
+**État** · Partiel sur l’échéance et la comptabilité. Écart statique D-025 maintenu et périmètre du test limité à SQL/handle. Effets dynamiques et comptabilité exhaustive ouverts.
+
+**Repères** · [D-025](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#echeance) distingue crédit de pause dans SQL, miroir du handle, cache Engine et lecture du coordinateur. [AX-BUDGET](#ax-budget) porte la consommation locale. [Étude 10 · télémétrie LLM](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#télémétrie-llm) pour la suite sur l’attribution des mesures.
 
 Voir [AX-DEADLINE](#ax-deadline) pour la preuve SQL, l’état du handle et la priorité du cache.
 
@@ -2123,7 +2155,9 @@ Voir [AX-DEADLINE](#ax-deadline) pour la preuve SQL, l’état du handle et la p
 
 Quelles activités, écritures post-commit, projections et livraisons sont préservées à travers les pannes ?
 
-Outbox, flux, historique, archivage et projections ont des propriétaires et garanties à vérifier séparément.
+**État** · Partiel sur les autorités de persistance et de livraison. Outbox, flux, historique, archivage et projections ont des propriétaires et garanties à vérifier séparément.
+
+**Repères** · [AX-ACTIVITY](#ax-activity) et [AX-DATA](#ax-data) décrivent les frontières locales. L’étude 04 précise l’[outbox et les notifications](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#outbox). [Étude 10 · reprise](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#reprise-après-interruption) pour la réconciliation sous panne.
 
 **Reprise spécialisée** · OBSERVABILITY_LIFECYCLE. Comparer le journal, l’outbox et le replay SSE après panne ou reconnexion. L’exclusion de flush concurrents et la cohérence de la vue restent ouvertes.
 
@@ -2132,7 +2166,9 @@ Outbox, flux, historique, archivage et projections ont des propriétaires et gar
 
 Quels champs et identités survivent aux archives, exports, sauvegardes et restaurations entre magasins ?
 
-Interfaces établies. Atomicité, conservation, rétention, fidélité et reprise réelle ouvertes.
+**État** · Partiel sur le paquet et les commits locaux. Interfaces établies. Atomicité, conservation, rétention, fidélité et reprise réelle ouvertes.
+
+**Repères** · [AX-ARCHIVE](#ax-archive) regroupe populations, exclusions et compensations. Le [cycle de restauration de l’étude 04](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#archives) documente le scénario conditionnel X-28. [Étude 10 · archives et restauration](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#archivage-compression-et-restauration) pour les garanties inter-magasins.
 
 **Reprise spécialisée** · OBSERVABILITY_LIFECYCLE. Reprendre les exclusions snapshot/stub et les identités rétablies. Examiner séparément commit par magasin, compensation, compatibilité du paquet, conservation des clés et reprise après commit ambigu.
 
@@ -2141,7 +2177,9 @@ Interfaces établies. Atomicité, conservation, rétention, fidélité et repris
 
 Quelle intégrité peut être établie sur les liaisons, snapshots, verdicts et versions après changements concurrents ?
 
-Empreinte, vérification, version et fraîcheur déjà séparées. Exactitude, causalité et rétention restent ouvertes.
+**État** · Partiel sur le contrat d’identité et de version. Empreinte, vérification, version et fraîcheur déjà séparées. Exactitude, causalité et rétention restent ouvertes.
+
+**Repères** · [AX-EVIDENCE](#ax-evidence), [AX-VERIFY](#ax-verify) et [AX-REPORT](#ax-report) portent les distinctions locales. L’étude 04 précise le [Reporter](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#reporter) et le [Retester](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#retester). La [famille constats et preuves dans REC-05-06](../../../synthesis/AUDIT_COVERAGE.md#rec-05-06) et l’[étude 10 · intégrité des preuves](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#persistance-et-intégrité-des-preuves) cadrent la suite.
 
 **Reprise spécialisée** · DOUBLE_GRAPH, OBSERVABILITY_LIFECYCLE. Décrire la matrice preuve initiale, alternative, triage, Reporter et recontrôle. Qualifier versions, conservation et causalité exactement à la portée des observations.
 
@@ -2150,7 +2188,9 @@ Empreinte, vérification, version et fraîcheur déjà séparées. Exactitude, c
 
 Quelles frontières et décisions effectives s’appliquent aux outils, y compris différés, et quand la révocation prend-elle effet ?
 
-Disponibilité, visibilité, garde, données non fiables et politique distinguées. Couverture effective par hôte ouverte.
+**État** · Partiel sur les contrôles observés. Disponibilité, visibilité, garde, données non fiables et politique distinguées. Couverture effective par hôte ouverte.
+
+**Repères** · [AX-POLICY](#ax-policy) et [AX-BOUNDARY](#ax-boundary) portent la décision et la provenance locale. Le [catalogue étudié en 06](../06_TOOLS/TOOLS.md#catalogue) précise la visibilité. L’[étude 09](../09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md) porte les garanties de confiance à approfondir.
 
 **Reprise spécialisée** · EXECUTION_AND_TRUST, TOOLS. Vérifier la composition des contrôles par rôle, l’autorité sur l’entrée effective, la révocation et les appels imbriqués selon les hôtes.
 
@@ -2159,7 +2199,9 @@ Disponibilité, visibilité, garde, données non fiables et politique distingué
 
 Quels prérequis, variantes de plateforme, effets d’annulation et garanties de confinement s’appliquent au workspace, à l’intervention et aux processus ?
 
-Variantes déclarées et interfaces statiques cartographiées. Qualification, contrôle des descendants et portée opérateur ouverts.
+**État** · Cartographié à la portée des chemins observés. Variantes déclarées et interfaces statiques cartographiées. Qualification, contrôle des descendants et portée opérateur ouverts.
+
+**Repères** · [AX-ISOLATION](#ax-isolation), [AX-WORKSPACE](#ax-workspace) et [AX-BROWSER](#ax-browser) bornent les autorités locales. L’étude 04 précise le [cycle de pause et d’annulation](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#controle). L’[étude 09](../09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md) garde la qualification par plateforme.
 
 **Reprise spécialisée** · EXECUTION_AND_TRUST, AGENT_ARCHITECTURE. Qualifier le confinement, la terminaison des processus et le cycle d’arbitrage du navigateur partagé par plateforme et configuration.
 
@@ -2168,7 +2210,9 @@ Variantes déclarées et interfaces statiques cartographiées. Qualification, co
 
 Quels chemins consomment chaque politique réseau, profil de cadence ou contrôle d’identité et selon quel déploiement ?
 
-Contrats d’entrée, sortie, profil et option identifiés. Portée et efficacité en déploiement ouvertes.
+**État** · Cartographié à la portée des interfaces déclarées et lues. Contrats d’entrée, sortie, profil et option identifiés. Portée et efficacité en déploiement ouvertes.
+
+**Repères** · [AX-EGRESS](#ax-egress) et [AX-EGRESS-SIDECAR](#ax-egress-sidecar) distinguent les responsabilités. La [carte des frontières de l’étude 01](../01_ARCHITECTURE/ARCHITECTURE.md#124-identité-processus-secrets-et-réseau) situe leurs limites. [Étude 09](../09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md) et [étude 10 · observabilité](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#observabilité-et-journalisation) pour la suite.
 
 **Reprise spécialisée** · EXECUTION_AND_TRUST, OBSERVABILITY_LIFECYCLE. Séparer profil de cadence, surcouche et transports réellement participants. Qualifier la portée des contrôles dans chaque déploiement.
 
@@ -2177,7 +2221,9 @@ Contrats d’entrée, sortie, profil et option identifiés. Portée et efficacit
 
 Quels formats, contrôles et états activés sont fidèlement préservés entre navigateur, capture, import, stockage et vues ?
 
-Versionnement corrigé pour les hooks, séparation des règles et du chargement. Fidélité, confidentialité, rétention et robustesse ouvertes.
+**État** · Partiel sur la capture, la transformation et la recherche. Versionnement corrigé pour les hooks, séparation des règles et du chargement. Fidélité, confidentialité, rétention et robustesse ouvertes.
+
+**Repères** · [AX-TRAFFIC-HOOK](#ax-traffic-hook) porte le versionnement et [AX-FTS](#ax-fts) la fin de tentative distincte de la présence dans l’index. [Étude 10 · intégrité](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#persistance-et-intégrité-des-preuves) et [étude 09](../09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md) pour la conservation et la confidentialité.
 
 **Reprise spécialisée** · OBSERVABILITY_LIFECYCLE, EXECUTION_AND_TRUST. Qualifier la fidélité entre capture, import, aperçu, index et preuve. Inclure les pertes et reprises FTS après erreur des branches différées, et la portée des variantes d’intégration.
 
@@ -2186,7 +2232,9 @@ Versionnement corrigé pour les hooks, séparation des règles et du chargement.
 
 Quelle parité entre modes, exhaustivité des parcours, qualité de restitution et accessibilité des écrans et langues ?
 
-Choix d’adaptateur et contrats ciblés décrits. Parité, rendu et qualité linguistique non qualifiés.
+**État** · Partiel sur les contrats de projection et de build. Choix d’adaptateur et contrats ciblés décrits. Parité, rendu et qualité linguistique non qualifiés.
+
+**Repères** · [AX-UI-HELPER](#ax-ui-helper) et [AX-UI-MOCK](#ax-ui-mock) bornent la fusion et la sélection de l’adaptateur. [Étude 10 · traçabilité](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#traçabilité-des-résultats) et [étude 11 · évaluation](../11_BENCHMARKS/BENCHMARKS.md#4-qualité-de-lévaluation) pour la qualification.
 
 **Reprise spécialisée** · OBSERVABILITY_LIFECYCLE, BENCHMARKS. Relier l’oracle de fusion à son implémentation et réexaminer l’invalidation, les réponses concurrentes, le navigateur et la parité des variantes.
 
@@ -2195,7 +2243,9 @@ Choix d’adaptateur et contrats ciblés décrits. Parité, rendu et qualité li
 
 Comment se réconcilient les dossiers de messagerie, les décisions et les notifications après anomalie ou concurrence ?
 
-La consommation du dossier, le verdict et les vues Web sont distingués. Réception, livraison, idempotence globale et récupération ouvertes.
+**État** · Partiel sur les états locaux des canaux. La consommation du dossier, le verdict et les vues Web sont distingués. Réception, livraison, idempotence globale et récupération ouvertes.
+
+**Repères** · [AX-NOTIFY](#ax-notify), [AX-BRIDGE](#ax-bridge) et [AX-APPROVAL](#ax-approval) donnent les trois autorités à confronter. L’étude 04 précise la [publication et les transports](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#outbox). [Étude 10 · reprise](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#reprise-après-interruption) et [étude 09](../09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md) pour les garanties transversales.
 
 **Reprise spécialisée** · OBSERVABILITY_LIFECYCLE, EXECUTION_AND_TRUST. Reprendre le savepoint, le fan-out et le bail de livraison, le curseur avant action et la clôture du dossier. Comparer les garanties de chaque autorité en cas de panne ou de concurrence.
 
@@ -2204,7 +2254,9 @@ La consommation du dossier, le verdict et les vues Web sont distingués. Récept
 
 Quelle disponibilité et fidélité des imports, transports distants et configurations externes ?
 
-Frontières d’intégration établies à la portée des chemins lus. Validation distante et confidentialité ouvertes.
+**État** · Partiel sur les formats et interfaces locales. Frontières d’intégration établies à la portée des chemins lus. Validation distante et confidentialité ouvertes.
+
+**Repères** · [AX-MCP](#ax-mcp), [AX-TRAFFIC](#ax-traffic) et [AX-HAR](#ax-har) distinguent le transport, l’enregistrement direct et l’import. L’étude 06 précise les [contrats de décodage et de provenance](../06_TOOLS/TOOLS.md#ingestion). L’[étude 09](../09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md) garde la qualification de confiance aux frontières.
 
 **Reprise spécialisée** · TOOLS, EXECUTION_AND_TRUST. Comparer les conditions de transport, contrats de données et confidentialité des adaptateurs et imports distants. La parité entre ingestion directe et HAR reste à qualifier.
 
@@ -2213,7 +2265,9 @@ Frontières d’intégration établies à la portée des chemins lus. Validation
 
 Quelles primitives optionnelles sont activées, directement ou indirectement, par hôte et variante de session ?
 
-Imports directs ARTEX et intégrations observées tracés. L’absence exhaustive ou l’activation réelle exigent des preuves propres.
+**État** · Partiel sur les compositions observées. Imports directs ARTEX et intégrations observées tracés. L’absence exhaustive ou l’activation réelle exigent des preuves propres.
+
+**Repères** · [AB-01.03](#ab-01-03) et [NX-SESSION](#nx-session) situent la primitive et son usage. L’étude 03 rattache les [39 responsabilités NX](../03_NORMA_SDK/NORMA_SDK_INTEGRATION.md#responsabilites-nx) aux voies lues et l’étude 04 décrit le [montage par l’hôte](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#norma). L’[étude 07](../07_KNOWLEDGE_AND_SKILLS/KNOWLEDGE_AND_SKILLS.md#6-skills) porte la gouvernance des skills à approfondir.
 
 **Reprise spécialisée** · NORMA_SDK, AGENT_ARCHITECTURE, KNOWLEDGE_AND_SKILLS. Distinguer activation effective et primitives disponibles, y compris ressources différées, options de session et choix d’assemblage.
 
@@ -2222,7 +2276,9 @@ Imports directs ARTEX et intégrations observées tracés. L’absence exhaustiv
 
 Quelle continuité, fidélité et confidentialité entre transcript, projection, archive, pression de contexte et reconstruction ?
 
-Responsabilités et oracles ciblés établis. Causalité sous panne et fidélité par format restent ouvertes.
+**État** · Partiel sur la fidélité et la reprise. Responsabilités et oracles ciblés établis. Causalité sous panne et fidélité par format restent ouvertes.
+
+**Repères** · [NX-TRANSCRIPT](#nx-transcript) et [NX-NOA-STATE](#nx-noa-state) distinguent journal, registre et archives. L’étude 03 précise le [rejeu natif](../03_NORMA_SDK/NORMA_SDK.md#persistance) et la [persistance hôte](../03_NORMA_SDK/NORMA_SDK_INTEGRATION.md#persistance-ax). L’[étude 08](../08_MEMORY_AND_LESSONS/MEMORY_AND_LESSONS.md#7-limites-et-risques) porte la fidélité et les limites d’usage.
 
 **Reprise spécialisée** · NORMA_SDK, MEMORY_AND_LESSONS. Reprendre les marqueurs JSONL, la vue et l’héritage des archives. Tester les invariants de fidélité et de durabilité sous échec d’écriture et résultat partiel de compression.
 
@@ -2231,7 +2287,9 @@ Responsabilités et oracles ciblés établis. Causalité sous panne et fidélit�
 
 Quels paramètres sont effectifs et quelles données, métriques et champs sont fidèles selon profil, format, routage et reprise ?
 
-Résolution et variantes bornées cartographiées. Confidentialité, coût, exactitude et résilience à qualifier.
+**État** · Partiel sur les représentations et unités de mesure. Résolution et variantes bornées cartographiées. Confidentialité, coût, exactitude et résilience à qualifier.
+
+**Repères** · [AX-LLM-TRACE](#ax-llm-trace) distingue taille, contenu, usage et attribution. L’étude 03 précise [routage et frontières d’usage](../03_NORMA_SDK/NORMA_SDK_INTEGRATION.md#fournisseurs-hotes) ainsi que la [compatibilité terminale ED-002](../03_NORMA_SDK/NORMA_SDK_INTEGRATION.md#side-questions). [Étude 10 · télémétrie](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#télémétrie-llm) pour la suite.
 
 **Reprise spécialisée** · NORMA_SDK, OBSERVABILITY_LIFECYCLE. Comparer les projections par protocole, le seuil de rejeu selon le routeur, les reprises par appel logique et la comptabilité physique. Séparer télémétrie de taille, contenu et coûts.
 
@@ -2240,7 +2298,9 @@ Résolution et variantes bornées cartographiées. Confidentialité, coût, exac
 
 Quelles garanties entourent le passage de données référencées, les questions latérales et les interactions opérateur ?
 
-Chargement, bornage et scénarios ciblés décrits. Étendue des données et décisions d’accès restent ouvertes.
+**État** · Partiel sur les contrats d’interaction. Chargement, bornage et scénarios ciblés décrits. Étendue des données et décisions d’accès restent ouvertes.
+
+**Repères** · [AX-OPERATOR](#ax-operator), [AX-CHAT-DATA](#ax-chat-data) et [AX-SIDE](#ax-side) séparent intervention, référencement et réponse latérale. L’étude 04 précise la [supervision](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#supervision) et la [génération latérale](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#side). L’[étude 09](../09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md) porte les garanties d’accès.
 
 **Reprise spécialisée** · AGENT_ARCHITECTURE, EXECUTION_AND_TRUST. Comparer le cycle d’intervention, la réponse latérale et les droits sur les données de contexte ou les réponses tardives.
 
@@ -2249,7 +2309,9 @@ Chargement, bornage et scénarios ciblés décrits. Étendue des données et dé
 
 Comment les chemins de provenance, la capitalisation et la qualité des mesures influent-ils sur les vues et la couverture métier ?
 
-Graphes, ledger, faits et connaissances séparés. Représentativité, actualité, sémantique métier et fidélité ouvertes.
+**État** · Cartographié localement, réconciliation métier ouverte. Graphes, ledger, faits et connaissances séparés. Représentativité, actualité, sémantique métier et fidélité ouvertes.
+
+**Repères** · [AB-04.03](#ab-04-03), [AX-LEDGER](#ax-ledger) et [AX-TASK-OUTCOME](#ax-task-outcome) décrivent leurs unités respectives. [REC-05-06](../../../synthesis/AUDIT_COVERAGE.md#rec-05-06) garde la réconciliation pour la [reprise de 05](../05_DOUBLE_GRAPH/DOUBLE_GRAPH.md#5-coverage-ledger). L’[étude 07](../07_KNOWLEDGE_AND_SKILLS/KNOWLEDGE_AND_SKILLS.md#2-séparation-des-responsabilités) prépare la séparation des autorités du corpus.
 
 **Reprise spécialisée** · DOUBLE_GRAPH, KNOWLEDGE_AND_SKILLS. Réconcilier populations du scope, ancres, provenance, ledger, complétude, digests et TaskOutcome. Les compteurs et déclarations n’attestent pas à eux seuls l’activité observée ou la validité d’un résultat.
 
@@ -2258,7 +2320,9 @@ Graphes, ledger, faits et connaissances séparés. Représentativité, actualit�
 
 Quelles familles sont protégées de bout en bout et comment les clés, destinations et sauvegardes sont-elles maîtrisées ?
 
-Initialisation, écritures partielles et masquage décrits pour les branches identifiées. Rotation, échecs et couverture restent ouverts.
+**État** · Partiel sur les mécanismes de protection observés. Initialisation, écritures partielles et masquage décrits pour les branches identifiées. Rotation, échecs et couverture restent ouverts.
+
+**Repères** · [AX-SECRETS](#ax-secrets) et [AX-ARCHIVE](#ax-archive) distinguent l’autorité des clés et les ressources restaurées. [Étude 09](../09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md) et [étude 10 · données sensibles](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#données-sensibles) pour les limites de confidentialité et de conservation.
 
 **Reprise spécialisée** · EXECUTION_AND_TRUST, OBSERVABILITY_LIFECYCLE. Vérifier rétention et droits des captures, exports, archives et traces, rotation des clés et limites de projection des données sensibles.
 
@@ -2267,7 +2331,9 @@ Initialisation, écritures partielles et masquage décrits pour les branches ide
 
 Quels artefacts sont réellement construits, publiés ou redistribuables et avec quelle provenance ?
 
-Corrections Compose, GHCR et directive Go conservées. Disponibilité, droits, activation et ressources expérimentales non qualifiés.
+**État** · Partiel sur la recette et les références déclarées. Corrections Compose, GHCR et directive Go conservées. Disponibilité, droits, activation et ressources expérimentales non qualifiés.
+
+**Repères** · [AX-DEPLOY](#ax-deploy), [AX-CI](#ax-ci) et [NX-PACK](#nx-pack) situent compilation, distribution et déclarations. L’[index ARTEX](../README.md#provenance-et-limites) donne la provenance du corpus, et l’[étude 11](../11_BENCHMARKS/BENCHMARKS.md#7-performances-reproductibilité-et-limites) le périmètre des artefacts expérimentaux.
 
 **Reprise spécialisée** · BENCHMARKS, README. Vérifier parité de build, versions, provenance et droits de redistribution. Distinguer recettes, tests conditionnels et artefacts publiés.
 
@@ -2276,7 +2342,9 @@ Corrections Compose, GHCR et directive Go conservées. Disponibilité, droits, a
 
 Quels déploiements activent les chemins d’identité et quelles migrations ou maintenances modifient les garanties de persistance ?
 
-Contrats observés établis. Qualification migration par migration et effets de déploiement ouverts.
+**État** · Partiel sur les branches observées de migration et de maintenance. Contrats observés établis. Qualification migration par migration et effets de déploiement ouverts.
+
+**Repères** · [AX-MIGRATIONS](#ax-migrations), [AX-ISOLATION](#ax-isolation) et [AX-TOOLS](#ax-tools) donnent les frontières locales. L’[étude 10 · persistance](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#persistance-et-intégrité-des-preuves) et l’[étude 09](../09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md) portent la qualification de la persistance et de l’identité en déploiement.
 
 **Reprise spécialisée** · OBSERVABILITY_LIFECYCLE, EXECUTION_AND_TRUST. Rapprocher migrations, catalogue effectif, réparations, maintenance, identités et préconditions de déploiement.
 
@@ -2285,7 +2353,9 @@ Contrats observés établis. Qualification migration par migration et effets de 
 
 Quelles assertions et mesures représentent réellement les contrats, une fois clarifiés dénominateurs, bornes, poids et portée des oracles ?
 
-Constats statiques de métrique et limites du verdict conservés. Représentativité, causalité et exécution hors étude documentaire.
+**État** · Partiel à la portée des calculs et assertions lus. Constats statiques de métrique et limites du verdict conservés. Représentativité, causalité et exécution hors étude documentaire.
+
+**Repères** · [AX-TASK-OUTCOME](#ax-task-outcome), [AX-SUBMISSION](#ax-submission) et [AX-UI-HELPER](#ax-ui-helper) identifient les unités et les témoins locaux. L’[étude 11 · qualité de l’évaluation](../11_BENCHMARKS/BENCHMARKS.md#4-qualité-de-lévaluation) porte la qualification de ces mesures.
 
 Voir [AX-BENCH](#ax-bench) pour les trois écarts statiques et [AB-01.02](#ab-01-02) pour les dénominateurs de couverture.
 
