@@ -114,6 +114,6 @@ ambiants et nombreux cycles de vie augmentent les coûts de qualification.
 ARTEX compose un serveur métier et Norma, Strix assemble un run et Agents
 SDK. Argos doit conserver la politique et les preuves dans ses domaines
 propriétaires quel que soit le harness évalué.
-[ARTEX](../artex/ARCHITECTURE.md) · [Strix](../strix/ARCHITECTURE.md) ·
+[ARTEX](../artex/01_ARCHITECTURE/ARCHITECTURE.md) · [Strix](../strix/ARCHITECTURE.md) ·
 [Architecture cible Argos](https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/architecture/AGENTIC_CORE.md) ·
 [ADR 0008](https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/architecture/adr/0008-observability-lifecycle.md)

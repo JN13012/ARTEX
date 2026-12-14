@@ -100,7 +100,7 @@ Une mémoire LangGraph ne constitue pas un registre métier complet. Il faut év
 
 L'évaluation peut porter sur des cas documentaires et défensifs : exactitude de restitution, isolation entre sessions, correction ou retrait d'une note erronée, restauration et respect de la confidentialité. Les mécanismes de contrôle restent indépendants des modèles.
 
-Voir [l'étude des frameworks](../../frameworks/LANGCHAIN_LANGGRAPH_DEEP_AGENTS.md) et [la sécurité d'Argos](../../../SECURITY.md).
+Voir [l'étude des frameworks](../../../frameworks/LANGCHAIN_LANGGRAPH_DEEP_AGENTS.md) et [la sécurité d'Argos](../../../../SECURITY.md).
 
 ## 9. Maturité et qualification
 

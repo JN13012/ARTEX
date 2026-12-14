@@ -1246,7 +1246,7 @@ Nmap n’est pas épinglé individuellement par le Dockerfile. La licence de la 
 <!-- Références centralisées, SHA complets pour les corpus étudiés. Les tags des tiers sont signalés en annexe C. -->
 
 [activity-outbox]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/db/activity_outbox.go
-[agent-architecture-md]: AGENT_ARCHITECTURE.md
+[agent-architecture-md]: ../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md
 [agent-chat]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/chat.go
 [api-middleware]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/server.go#L1117-L1140
 [archive-check]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/cmd/artex-archive-check/main.go
@@ -1329,7 +1329,7 @@ Nmap n’est pas épinglé individuellement par le Dockerfile. La licence de la 
 [backup]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/scripts/backup.sh
 [bbot-lock]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/requirements-bbot.lock
 [bedrock]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/bedrock_gateway.go
-[benchmarks-md]: BENCHMARKS.md
+[benchmarks-md]: ../11_BENCHMARKS/BENCHMARKS.md
 [browser]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/sharedbrowser.go
 [browser-cdp]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/sharedbrowser_cdp.go
 [browser-guard]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/sharedbrowser_guard.go
@@ -1337,7 +1337,7 @@ Nmap n’est pas épinglé individuellement par le Dockerfile. La licence de la 
 [chatbridge-server]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/chatbridge.go
 [coldgraph]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/coldgraph.go
 [compaction]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/compaction.go
-[components-md]: COMPONENTS.md
+[components-md]: ../02_COMPONENTS/COMPONENTS.md
 [compose]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/docker-compose.yml
 [compose-bench]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/docker-compose.bench.yml
 [compose-desktop]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/docker-compose.desktop.yml
@@ -1353,7 +1353,7 @@ Nmap n’est pas épinglé individuellement par le Dockerfile. La licence de la 
 [dev]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/dev.sh
 [digest]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/db/digest.go
 [dockerfile]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/Dockerfile
-[double-graph-md]: DOUBLE_GRAPH.md
+[double-graph-md]: ../05_DOUBLE_GRAPH/DOUBLE_GRAPH.md
 [egress]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/egress/egress.go
 [egress-doc]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/egress-guard/README.md
 [embed-ui]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/webui_embed.go
@@ -1362,7 +1362,7 @@ Nmap n’est pas épinglé individuellement par le Dockerfile. La licence de la 
 [envseal]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/envseal.go
 [evidence]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/evidence/store.go
 [execpriv]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/execpriv.go
-[execution-and-trust-md]: EXECUTION_AND_TRUST.md
+[execution-and-trust-md]: ../09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md
 [extension-bg]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/extension/background.js
 [extension-manifest]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/extension/manifest.json
 [file-id]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/filetools_identity.go
@@ -1409,7 +1409,7 @@ Nmap n’est pas épinglé individuellement par le Dockerfile. La licence de la 
 [historique-artex]: https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/research/references/artex/ARCHITECTURE.md
 [isolation]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/isolation.go
 [isolation-unix]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/isolation_unix.go
-[knowledge-and-skills-md]: KNOWLEDGE_AND_SKILLS.md
+[knowledge-and-skills-md]: ../07_KNOWLEDGE_AND_SKILLS/KNOWLEDGE_AND_SKILLS.md
 [knowledge-notice]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/knowledge/NOTICE
 [knowledge-sources]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/knowledge/data/sources.json
 [knowledge-tool]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/knowledge_tool.go
@@ -1423,7 +1423,7 @@ Nmap n’est pas épinglé individuellement par le Dockerfile. La licence de la 
 [mcp-client]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/mcphttp/client.go
 [mcp-ssrf]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/mcphttp/ssrf.go
 [mcpdiscover]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/mcpdiscover.go
-[memory-and-lessons-md]: MEMORY_AND_LESSONS.md
+[memory-and-lessons-md]: ../08_MEMORY_AND_LESSONS/MEMORY_AND_LESSONS.md
 [migrate]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/db/migrate.go#L112-L176
 [migrations]: https://github.com/JN13012/ARTEX/tree/becc47a58fa8859274a9fcd5cd9e599173f5445b/db/migrations
 [next-config]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/web/next.config.mjs#L3-L39
@@ -1439,19 +1439,19 @@ Nmap n’est pas épinglé individuellement par le Dockerfile. La licence de la 
 [norma-permission-permission-go-l86-l120]: https://github.com/BaaRai/Norma/blob/6f8b270a424f028cd4657b6a91dd92277b13163b/permission/permission.go#L86-L120
 [norma-plan-plan-go]: https://github.com/BaaRai/Norma/blob/6f8b270a424f028cd4657b6a91dd92277b13163b/plan/plan.go
 [norma-query]: https://github.com/BaaRai/Norma/blob/6f8b270a424f028cd4657b6a91dd92277b13163b/harness/query.go
-[norma-sdk-md]: NORMA_SDK.md
+[norma-sdk-md]: ../03_NORMA_SDK/NORMA_SDK.md
 [norma-tag]: https://api.github.com/repos/BaaRai/Norma/git/tags/3211ccc39b107c515c5e63757ccf71dad0b3d385
 [norma-transcript]: https://github.com/BaaRai/Norma/blob/6f8b270a424f028cd4657b6a91dd92277b13163b/transcript/transcript.go
 [norma-tree]: https://github.com/BaaRai/Norma/tree/6f8b270a424f028cd4657b6a91dd92277b13163b
 [norma-untrusted]: https://github.com/BaaRai/Norma/blob/6f8b270a424f028cd4657b6a91dd92277b13163b/harness/untrusted.go
 [notifier]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/notifier.go
 [notify-http]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/notify/http.go
-[observability-lifecycle-md]: OBSERVABILITY_LIFECYCLE.md
+[observability-lifecycle-md]: ../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md
 [ops]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/docs/OPS.md
 [p-chatbridge]: https://github.com/JN13012/ARTEX/tree/becc47a58fa8859274a9fcd5cd9e599173f5445b/chatbridge
 [pathconfine]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/pathconfine.go
-[readme-md]: README.md
-[recommendations-md]: RECOMMENDATIONS.md
+[readme-md]: ../README.md
+[recommendations-md]: ../12_RECOMMENDATIONS/RECOMMENDATIONS.md
 [report-findings]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/report/findings.go
 [rewrite-hooks]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/traffic/rewrite_hooks.go
 [s3]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/archivestore/s3.go
@@ -1465,7 +1465,7 @@ Nmap n’est pas épinglé individuellement par le Dockerfile. La licence de la 
 [skill-lock]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/skills/api-recon/scripts/package-lock.json
 [skill-package]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/skills/api-recon/scripts/package.json
 [systemd]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/docs/examples/artex.service
-[tools-md]: TOOLS.md
+[tools-md]: ../06_TOOLS/TOOLS.md
 [traffic]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/traffic/traffic.go
 [traffic-archive]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/traffic/archive.go
 [traffic-ingest]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/traffic_ingest.go

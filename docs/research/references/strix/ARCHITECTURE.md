@@ -118,6 +118,6 @@ pas une génération de commit commune. ARTEX centralise l’état métier en
 PostgreSQL et coordonne ses morceaux sur disque. Argos fait autorité dans
 les transactions propriétaires et fédère la lecture. La comparaison doit
 donc distinguer regroupement physique, sauvegarde de session, atomicité de
-preuve et remise d’un rapport. [Architecture ARTEX](../artex/ARCHITECTURE.md) ·
+preuve et remise d’un rapport. [Architecture ARTEX](../artex/01_ARCHITECTURE/ARCHITECTURE.md) ·
 [Architecture Argos](https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/architecture/ARCHITECTURE.md) ·
 [ADR 0008](https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/architecture/adr/0008-observability-lifecycle.md)

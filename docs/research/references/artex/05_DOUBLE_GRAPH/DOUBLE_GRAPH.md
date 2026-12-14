@@ -82,7 +82,7 @@ ARTEX utilise PostgreSQL pour ses données métier. La documentation indique des
 
 Cette séparation évite de confondre historique conversationnel, données métier et preuves. Elle pose toutefois des questions de cohérence entre supports, de sauvegarde, de suppression, de confidentialité et de restauration. La présence d'un fichier ou d'une référence ne prouve pas sa restaurabilité.
 
-Voir [OBSERVABILITY_LIFECYCLE.md](OBSERVABILITY_LIFECYCLE.md) et [EXECUTION_AND_TRUST.md](EXECUTION_AND_TRUST.md).
+Voir [OBSERVABILITY_LIFECYCLE.md](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md) et [EXECUTION_AND_TRUST.md](../09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md).
 
 ## 8. Points forts et limites
 
@@ -105,7 +105,7 @@ Pour Argos, les besoins de consultation d'un inventaire fourni par l'opérateur,
 
 Les contrôles d'accès, de confidentialité et d'intégrité restent indépendants des informations fournies par le LLM. Cette étude ne prescrit pas de mécanisme de planification de tests offensifs ni de sélection automatique de cibles.
 
-Les décisions transversales seront consolidées dans [RECOMMENDATIONS.md](RECOMMENDATIONS.md).
+Les décisions transversales seront consolidées dans [RECOMMENDATIONS.md](../12_RECOMMENDATIONS/RECOMMENDATIONS.md).
 
 ## 10. Sources vérifiables
 

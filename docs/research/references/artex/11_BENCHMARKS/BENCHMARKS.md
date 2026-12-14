@@ -71,7 +71,7 @@ Les tests adversariaux identifiés portent notamment sur la validité des liens 
 | Couverture fonctionnelle | Fonctions et cas de comportement dont la validation est documentée |
 | Couverture métier | Étendue des travaux et constats enregistrés dans le contexte évalué |
 
-Le Coverage Ledger d'ARTEX relève de la troisième notion ; il ne remplace ni la couverture du code ni une mesure indépendante de la qualité des conclusions. Voir [DOUBLE_GRAPH.md](DOUBLE_GRAPH.md).
+Le Coverage Ledger d'ARTEX relève de la troisième notion ; il ne remplace ni la couverture du code ni une mesure indépendante de la qualité des conclusions. Voir [DOUBLE_GRAPH.md](../05_DOUBLE_GRAPH/DOUBLE_GRAPH.md).
 
 ## 7. Performances, reproductibilité et limites
 
@@ -96,7 +96,7 @@ Aucune mesure de latence, consommation mémoire, coût LLM, débit ou taux de co
 
 Sans définir de moteur de benchmark propriétaire ni de seuil arbitraire, retenir la distinction entre tests logiciels, exactitude des analyses documentaires et vérification des preuves. Pour les traitements documentaires et défensifs, examiner les erreurs de classification, les citations non étayées, la fidélité des résumés, la séparation des sessions et la protection des données. Mesurer aussi la latence et les coûts dans des conditions documentées lorsque ces fonctionnalités existent.
 
-La définition du protocole d'Argos, le choix des outils de couverture et les seuils d'acceptation restent à décider. Les conclusions d'ensemble seront consolidées dans [RECOMMENDATIONS.md](RECOMMENDATIONS.md).
+La définition du protocole d'Argos, le choix des outils de couverture et les seuils d'acceptation restent à décider. Les conclusions d'ensemble seront consolidées dans [RECOMMENDATIONS.md](../12_RECOMMENDATIONS/RECOMMENDATIONS.md).
 
 ## 10. Niveau de preuve
 
@@ -104,4 +104,4 @@ La définition du protocole d'Argos, le choix des outils de couverture et les se
 - **Documenté par ARTEX :** périmètre DrostBench, règles d'évaluation L3 et limites statistiques.
 - **Non démontré dans cette étude :** exécution des suites, précision effective, couverture réelle, performance, résistance générale aux injections, comparaison avec d'autres produits.
 
-Sources complémentaires : [Architecture ARTEX](https://github.com/JN13012/ARTEX/blob/becc47a5/docs/ARCHITECTURE.md), [Roadmap publique #440](https://github.com/BaaRai/ARTEX/issues/440), [étude historique des composants](https://github.com/JN13012/argos/blob/3d319dc927344e80d7686993f8661f7cdc95c8bd/docs/research/references/artex/COMPONENTS_V0.md), [observabilité](OBSERVABILITY_LIFECYCLE.md).
+Sources complémentaires : [Architecture ARTEX](https://github.com/JN13012/ARTEX/blob/becc47a5/docs/ARCHITECTURE.md), [Roadmap publique #440](https://github.com/BaaRai/ARTEX/issues/440), [étude historique des composants](https://github.com/JN13012/argos/blob/3d319dc927344e80d7686993f8661f7cdc95c8bd/docs/research/references/artex/COMPONENTS_V0.md), [observabilité](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md).

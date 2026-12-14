@@ -64,10 +64,10 @@ et les synthèses de V1 renvoient à la révision archivée `e28b135aeecbfc5b948
 
 ## Études complémentaires V2
 
-- [ARTEX et Norma](references/artex/README.md) · 5 études techniques sur 12 clôturées (41,7 %). La prochaine dans l’ordre de recherche est [05 — DOUBLE_GRAPH](references/artex/DOUBLE_GRAPH.md). [TOOLS](references/artex/TOOLS.md) est validé pour publication à sa portée statique locale. Ses pièces de validation sont conservées dans les [archives de l’étude 06](references/artex/README.md#archives-etude-06).
-- Étude 03 · [SDK natif F](references/artex/NORMA_SDK.md), [intégration dans ARTEX](references/artex/NORMA_SDK_INTEGRATION.md) et [filiation et écarts C/F/O/P](references/artex/NORMA_SDK_DIFF.md).
+- [ARTEX et Norma](references/artex/README.md) · 5 études techniques sur 12 clôturées (41,7 %). La prochaine dans l’ordre de recherche est [05 — DOUBLE_GRAPH](references/artex/05_DOUBLE_GRAPH/DOUBLE_GRAPH.md). [TOOLS](references/artex/06_TOOLS/TOOLS.md) est validé pour publication à sa portée statique locale. Ses pièces de validation sont conservées dans les [archives de l’étude 06](references/artex/README.md#archives-etude-06).
+- Étude 03 · [SDK natif F](references/artex/03_NORMA_SDK/NORMA_SDK.md), [intégration dans ARTEX](references/artex/03_NORMA_SDK/NORMA_SDK_INTEGRATION.md) et [filiation et écarts C/F/O/P](references/artex/03_NORMA_SDK/NORMA_SDK_DIFF.md).
 - [ARTEX_DIFF](references/artex/README.md#artex_diff) · comparaison prévue entre les études 11 — BENCHMARKS et 12 — RECOMMENDATIONS, en amont de la consolidation finale des index.
-- [Recommandations issues de l’étude ARTEX](references/artex/RECOMMENDATIONS.md) · synthèse existante à consolider lors de l’étude 12.
+- [Recommandations issues de l’étude ARTEX](references/artex/12_RECOMMENDATIONS/RECOMMENDATIONS.md) · synthèse existante à consolider lors de l’étude 12.
 
 ## Études des frameworks
 

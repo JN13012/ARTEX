@@ -8,7 +8,7 @@ décisions proposées concernent V1.
 ## Références et méthode
 
 La comparaison statique s’appuie sur les [sources épinglées](README.md), la
-[revue ARTEX validée](../artex/OBSERVABILITY_LIFECYCLE.md), l’[ADR 0008](https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/architecture/adr/0008-observability-lifecycle.md)
+[revue ARTEX validée](../artex/10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md), l’[ADR 0008](https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/architecture/adr/0008-observability-lifecycle.md)
 et les [résultats C.2](https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/architecture/OBSERVABILITY_C2_QUALIFICATION.md).
 Les coûts et priorités sont des estimations pour Argos. **Faible** correspond
 à un changement local ou documentaire, **moyen** implique plusieurs contrats
@@ -45,7 +45,7 @@ supplémentaires ou une nouvelle exploitation.
   transactions propriétaires. **D, haute, faible.** Reprendre la lisibilité
   du regroupement physique par run comme propriété de l’inventaire et
   déclarer l’autorité, le lecteur et la génération de chaque source.
-  [Autorités ARTEX](../artex/ARCHITECTURE.md#dépendances-et-autorités) ·
+  [Autorités ARTEX](https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/research/references/artex/ARCHITECTURE.md#dépendances-et-autorités) ·
   [Inventaire Argos](https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/architecture/OBSERVABILITY_LIFECYCLE.md#contrats-dinventaire-et-dopération)
 
 ### Observabilité et journalisation
@@ -87,7 +87,7 @@ supplémentaires ou une nouvelle exploitation.
   moyen.** Décrire la dépendance d’une référence au producteur et à son
   instantané. Distinguer preuve vérifiée, référence sans preuve résolue
   et capture indisponible dans les rapports et manifestes.
-  [Preuves ARTEX](../artex/OBSERVABILITY_LIFECYCLE.md#persistance-et-intégrité-des-preuves) ·
+  [Preuves ARTEX](../artex/10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#persistance-et-intégrité-des-preuves) ·
   [Reçus Argos](https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/argos/backend/attack/web/receipts.py)
 
 ### Traçabilité des résultats
@@ -124,7 +124,7 @@ supplémentaires ou une nouvelle exploitation.
   **F, moyenne, moyen.** Évaluer la télémétrie par tentative avec champs
   autorisés, raison d’absence, unité et provenance. Mesurer le coût du
   suivi et vérifier un repli ou une reprise sur fixtures, sans activer
-  la capture de contenu. [Télémétrie ARTEX](../artex/OBSERVABILITY_LIFECYCLE.md#télémétrie-llm) ·
+  la capture de contenu. [Télémétrie ARTEX](../artex/10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#télémétrie-llm) ·
   [Ollama Argos](https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/argos/backend/attack/review/ollama.py)
 
 ### Données sensibles
@@ -164,7 +164,7 @@ supplémentaires ou une nouvelle exploitation.
   Argos prévoit un plan avec génération, manifeste et références
   externes. **D/E, haute, moyen.** Reprendre l’idée d’une simulation
   liée au contenu, définir la fermeture déclarée et tester ensuite la
-  restauration privée sur copie. [Archives ARTEX](../artex/OBSERVABILITY_LIFECYCLE.md#archivage-compression-et-restauration) ·
+  restauration privée sur copie. [Archives ARTEX](../artex/10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#archivage-compression-et-restauration) ·
   [Plan et manifeste Argos](https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/architecture/OBSERVABILITY_LIFECYCLE.md#contrats-dinventaire-et-dopération)
 
 ### Reprise après interruption
@@ -246,7 +246,7 @@ révision. La revue Strix ne change ni ce diagnostic ni les preuves
 disponibles. Avant D, la recommandation reste de déclarer le dernier writer
 attesté et de protéger une provenance indéterminée. E/F doivent éprouver
 la barrière d’écriture, la fermeture du paquet et la parité des lecteurs.
-[Analyse C.2 conservée](../artex/OBSERVABILITY_LIFECYCLE.md#retour-aux-writers-pré-c2)
+[Analyse C.2 conservée](../artex/10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#retour-aux-writers-pré-c2)
 
 ## Décisions proposées pour validation
 

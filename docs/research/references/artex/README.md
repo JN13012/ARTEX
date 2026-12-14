@@ -21,18 +21,18 @@ périmètres, les preuves et les limites.
 
 | Nº | Document | Statut | Contenu |
 | ---: | --- | --- | --- |
-| 01 | [ARCHITECTURE.md](ARCHITECTURE.md) | Clôturée | Architecture générale, dépendances et responsabilités. |
-| 02 | [COMPONENTS.md](COMPONENTS.md) | Clôturée | Cartographie transversale des composants et de leur maturité. |
-| 03 | [NORMA_SDK.md](NORMA_SDK.md) · [NORMA_SDK_INTEGRATION.md](NORMA_SDK_INTEGRATION.md) · [NORMA_SDK_DIFF.md](NORMA_SDK_DIFF.md) | Clôturée | Contrats natifs de F v0.4.12. Contrats hôtes, autorités et frontières de confiance dans ARTEX épinglé. Filiation et écarts C/F/O/P de Norma, y compris les limites des oracles statiques. |
-| 04 | [AGENT_ARCHITECTURE.md](AGENT_ARCHITECTURE.md) | Clôturée sur le plan documentaire | Rôles agentiques, Engine et séparation des responsabilités. |
-| 05 | [DOUBLE_GRAPH.md](DOUBLE_GRAPH.md) | Prochaine étude | Asset Graph, Exploration Graph, couverture et persistance. |
-| 06 | [TOOLS.md](TOOLS.md) | Validée pour publication à portée statique locale | Inventaire des outils, formats, catalogue, MCP et dépendances. |
-| 07 | [KNOWLEDGE_AND_SKILLS.md](KNOWLEDGE_AND_SKILLS.md) | À auditer | Référentiels, consultation documentaire et skills. |
-| 08 | [MEMORY_AND_LESSONS.md](MEMORY_AND_LESSONS.md) | À auditer | Sessions, mémoire, enseignements et limites du RSI. |
-| 09 | [EXECUTION_AND_TRUST.md](EXECUTION_AND_TRUST.md) | À auditer | Contrats d’exécution, autorisation, isolation et frontières de confiance. |
-| 10 | [OBSERVABILITY_LIFECYCLE.md](OBSERVABILITY_LIFECYCLE.md) | À auditer | Observabilité, preuves, archives et cycle de vie. |
-| 11 | [BENCHMARKS.md](BENCHMARKS.md) | À auditer | Tests, corpus d’évaluation, métriques et limites de qualification. |
-| 12 | [RECOMMENDATIONS.md](RECOMMENDATIONS.md) | À consolider après ARTEX_DIFF | Synthèse des enseignements et décisions proposées pour Argos V2. |
+| 01 | [ARCHITECTURE.md](01_ARCHITECTURE/ARCHITECTURE.md) | Clôturée | Architecture générale, dépendances et responsabilités. |
+| 02 | [COMPONENTS.md](02_COMPONENTS/COMPONENTS.md) | Clôturée | Cartographie transversale des composants et de leur maturité. |
+| 03 | [NORMA_SDK.md](03_NORMA_SDK/NORMA_SDK.md) · [NORMA_SDK_INTEGRATION.md](03_NORMA_SDK/NORMA_SDK_INTEGRATION.md) · [NORMA_SDK_DIFF.md](03_NORMA_SDK/NORMA_SDK_DIFF.md) | Clôturée | Contrats natifs de F v0.4.12. Contrats hôtes, autorités et frontières de confiance dans ARTEX épinglé. Filiation et écarts C/F/O/P de Norma, y compris les limites des oracles statiques. |
+| 04 | [AGENT_ARCHITECTURE.md](04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md) | Clôturée sur le plan documentaire | Rôles agentiques, Engine et séparation des responsabilités. |
+| 05 | [DOUBLE_GRAPH.md](05_DOUBLE_GRAPH/DOUBLE_GRAPH.md) | Prochaine étude | Asset Graph, Exploration Graph, couverture et persistance. |
+| 06 | [TOOLS.md](06_TOOLS/TOOLS.md) | Validée pour publication à portée statique locale | Inventaire des outils, formats, catalogue, MCP et dépendances. |
+| 07 | [KNOWLEDGE_AND_SKILLS.md](07_KNOWLEDGE_AND_SKILLS/KNOWLEDGE_AND_SKILLS.md) | À auditer | Référentiels, consultation documentaire et skills. |
+| 08 | [MEMORY_AND_LESSONS.md](08_MEMORY_AND_LESSONS/MEMORY_AND_LESSONS.md) | À auditer | Sessions, mémoire, enseignements et limites du RSI. |
+| 09 | [EXECUTION_AND_TRUST.md](09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md) | À auditer | Contrats d’exécution, autorisation, isolation et frontières de confiance. |
+| 10 | [OBSERVABILITY_LIFECYCLE.md](10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md) | À auditer | Observabilité, preuves, archives et cycle de vie. |
+| 11 | [BENCHMARKS.md](11_BENCHMARKS/BENCHMARKS.md) | À auditer | Tests, corpus d’évaluation, métriques et limites de qualification. |
+| 12 | [RECOMMENDATIONS.md](12_RECOMMENDATIONS/RECOMMENDATIONS.md) | À consolider après ARTEX_DIFF | Synthèse des enseignements et décisions proposées pour Argos V2. |
 
 <a id="archives-etude-06"></a>
 ### Accès aux archives de l’étude 06
@@ -46,9 +46,10 @@ Les validations sont conservées dans `06_TOOLS/validations/`.
 
 Le SHA-256 du TOOLS original validé et conservé dans le ZIP est
 `33493f45b679c29c32da1980e119f520b5427adf0fb0a3722259c262a5d97b62`.
-La version destinée à Git a pour SHA-256 `befa6fae69eaed02ea4076f2770bb35d9f232e44c79c2d8dfa789ba4ae47ba26`.
-Seules les deux destinations des liens vers le registre et le bilan ont été
-modifiées pour pointer vers cette section.
+La [version Git antérieure à la migration D13](https://github.com/JN13012/argos/blob/94e4b2b99959bcb7583eec1f9198de6f4da8f61d/docs/research/references/artex/TOOLS.md)
+a pour SHA-256 `befa6fae69eaed02ea4076f2770bb35d9f232e44c79c2d8dfa789ba4ae47ba26`.
+Par rapport à l’original validé, elle adapte les deux destinations des liens
+vers le registre et le bilan pour pointer vers cette section.
 
 ### ARTEX_DIFF
 

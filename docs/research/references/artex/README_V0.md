@@ -6,7 +6,7 @@ initiale. Les comparaisons et recommandations visant Argos concernent V1.
 [Source dans l’archive Argos V1](https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/research/references/artex/README.md).
 
 La note de portée ci-dessous décrit la revue ARTEX initiale. Le
-[complément ARTEX et Norma](EXECUTION_AND_TRUST.md) a ensuite étendu le
+[complément ARTEX et Norma](09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md) a ensuite étendu le
 corpus à une révision épinglée de Norma.
 
 R&D.1.1 complète la première étude consacrée à l’observabilité et au cycle de
@@ -16,11 +16,11 @@ La comparaison prend Argos sur `feat/m4-recon-coverage` à `bcd43b8`.
 
 | Document | Contenu |
 | --- | --- |
-| [Architecture](ARCHITECTURE.md) | Arborescence, dépendances, autorités et frontières de confiance |
+| [Architecture](https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/research/references/artex/ARCHITECTURE.md) | Arborescence, dépendances, autorités et frontières de confiance |
 | [Composants](https://github.com/JN13012/argos/blob/3d319dc927344e80d7686993f8661f7cdc95c8bd/docs/research/references/artex/COMPONENTS_V0.md) | Responsabilités, stockage, preuves et maturité de chaque composant |
-| [Observabilité et cycle de vie](OBSERVABILITY_LIFECYCLE.md) | Étude initiale déplacée, avec son contexte historique, ses mesures C.2 et l’analyse du retour aux anciens writers |
-| [Recommandations](RECOMMENDATIONS.md) | Comparaison avec Argos, priorités et décisions à valider |
-| [Contrats d’exécution et frontières de confiance](EXECUTION_AND_TRUST.md) | Complément V2 au même SHA, avec Norma épinglé, skills, contrôles et preuves |
+| [Observabilité et cycle de vie](https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/research/references/artex/OBSERVABILITY_LIFECYCLE.md) | Étude initiale déplacée, avec son contexte historique, ses mesures C.2 et l’analyse du retour aux anciens writers |
+| [Recommandations](https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/research/references/artex/RECOMMENDATIONS.md) | Comparaison avec Argos, priorités et décisions à valider |
+| [Contrats d’exécution et frontières de confiance](09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md) | Complément V2 au même SHA, avec Norma épinglé, skills, contrôles et preuves |
 
 ## Provenance et portée
 

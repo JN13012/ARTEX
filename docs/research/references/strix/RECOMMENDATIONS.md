@@ -8,7 +8,7 @@ Les recommandations, priorités et portes de validation de ce document ont
 
 [Architecture de Strix](ARCHITECTURE.md) · [Grille des composants](COMPONENTS.md) ·
 [Observabilité et cycle de vie](OBSERVABILITY_LIFECYCLE.md) ·
-[Recommandations ARTEX](../artex/RECOMMENDATIONS.md)
+[Recommandations ARTEX](../artex/12_RECOMMENDATIONS/RECOMMENDATIONS.md)
 
 La priorité R&D.2 est de préserver l’autorité des données de mission en D
 et E. Strix illustre l’intérêt d’une restitution locale accessible et d’une

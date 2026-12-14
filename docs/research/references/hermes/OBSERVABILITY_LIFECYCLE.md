@@ -7,7 +7,7 @@ décisions proposées concernent V1.
 
 ## Références et méthode
 
-Revue statique des [sources épinglées](README.md), des [études ARTEX](../artex/OBSERVABILITY_LIFECYCLE.md)
+Revue statique des [sources épinglées](README.md), des [études ARTEX](../artex/10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md)
 et [Strix](../strix/OBSERVABILITY_LIFECYCLE.md), et des contrats
 [Argos](https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/architecture/OBSERVABILITY_LIFECYCLE.md) à `c8287bf).
 Les coûts sont estimés pour Argos. **Faible** désigne un changement local
@@ -83,7 +83,7 @@ ou documentaire. **Moyen** implique plusieurs contrats ou fixtures.
   **D/E, haute, moyen.** Réutiliser la notion de reçu partiel et
   la distinction entre mutation attestée, référence résolue et effet
   vérifié. Qualifier les états incomplets avec les lecteurs d’Argos.
-  [Preuves ARTEX](../artex/OBSERVABILITY_LIFECYCLE.md#persistance-et-intégrité-des-preuves) ·
+  [Preuves ARTEX](../artex/10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#persistance-et-intégrité-des-preuves) ·
   [Preuves Strix](../strix/OBSERVABILITY_LIFECYCLE.md#persistance-et-intégrité-des-preuves) ·
   [C.2 Argos](https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/architecture/OBSERVABILITY_C2_QUALIFICATION.md)
 
@@ -251,7 +251,7 @@ Pour Argos, la conclusion pré-C.2 demeure. L’ancien writer HTTP peut
 écrêter des refus et Recon peut dissocier snapshot et historique.
 D doit rendre ces états visibles, E/F doit éprouver la barrière réelle
 d’écriture et la restauration de copies avec les lecteurs propriétaires.
-[Analyse conservée](../artex/OBSERVABILITY_LIFECYCLE.md#retour-aux-writers-pré-c2)
+[Analyse conservée](../artex/10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#retour-aux-writers-pré-c2)
 
 ## Décisions proposées pour validation
 

@@ -552,13 +552,13 @@ Le principe commun à la restitution d’avant la consolidation demeure la disti
 <a id="continuite-components"></a>
 ### 6.7 Continuité avec COMPONENTS
 
-Le registre rattache 81 entrées ciblées de la [cartographie des composants](COMPONENTS.md#questions-specialisees) aux sections de cette étude, avec acquis d’origine, approfondissements, réserves et destinations. Ce sont des correspondances entre responsabilités ou questions, sans nouveau dénominateur de couverture. Les entrées NX portent sur ce que l’hôte raccorde ou consomme. Les contrats natifs restent en étude 03.
+Le registre rattache 81 entrées ciblées de la [cartographie des composants](../02_COMPONENTS/COMPONENTS.md#questions-specialisees) aux sections de cette étude, avec acquis d’origine, approfondissements, réserves et destinations. Ce sont des correspondances entre responsabilités ou questions, sans nouveau dénominateur de couverture. Les entrées NX portent sur ce que l’hôte raccorde ou consomme. Les contrats natifs restent en étude 03.
 
 | Question | Approfondissement de l’étude 04 | Suite |
 | --- | --- | --- |
-| [Q-01](COMPONENTS.md#q-01) | Admission et compensation, fenêtre de claim sans prédicat de dépendance, jetons et écrivains terminaux, reprise et archivage. | Graphe en 05. Pannes, drainage et effets tardifs en 09–11. |
-| [Q-02](COMPONENTS.md#q-02) | Comparateurs de budget, coûts et lanes, distinction SQL/handle/cache et branches exactes de D-025. | Comptabilité, temporalité et qualification en 10–11. |
-| [Q-16](COMPONENTS.md#q-16) | Identités et gardes opérateur, décisions et acquittements distincts, données référencées et génération latérale. | Fidélité en 08. Confidentialité, révocation et durabilité en 09–11. |
+| [Q-01](../02_COMPONENTS/COMPONENTS.md#q-01) | Admission et compensation, fenêtre de claim sans prédicat de dépendance, jetons et écrivains terminaux, reprise et archivage. | Graphe en 05. Pannes, drainage et effets tardifs en 09–11. |
+| [Q-02](../02_COMPONENTS/COMPONENTS.md#q-02) | Comparateurs de budget, coûts et lanes, distinction SQL/handle/cache et branches exactes de D-025. | Comptabilité, temporalité et qualification en 10–11. |
+| [Q-16](../02_COMPONENTS/COMPONENTS.md#q-16) | Identités et gardes opérateur, décisions et acquittements distincts, données référencées et génération latérale. | Fidélité en 08. Confidentialité, révocation et durabilité en 09–11. |
 
 Les détails du catalogue et de ses raccordements sont disponibles pour le lot 06 piloté séparément. Les critères de réutilisation et les questions de conception restent ouverts jusqu’à la synthèse 12.
 

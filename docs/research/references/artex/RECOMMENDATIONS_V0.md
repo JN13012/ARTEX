@@ -6,8 +6,8 @@ Les recommandations, priorités et portes de validation de ce document ont
 [l’architecture V2](../../../ARCHITECTURE.md).
 [Source dans l’archive Argos V1](https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/research/references/artex/RECOMMENDATIONS.md).
 
-[Architecture ARTEX](ARCHITECTURE.md) · [Composants et maturité](https://github.com/JN13012/argos/blob/3d319dc927344e80d7686993f8661f7cdc95c8bd/docs/research/references/artex/COMPONENTS_V0.md) ·
-[Étude Observability & Data Lifecycle validée](OBSERVABILITY_LIFECYCLE.md)
+[Architecture ARTEX](https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/research/references/artex/ARCHITECTURE.md) · [Composants et maturité](https://github.com/JN13012/argos/blob/3d319dc927344e80d7686993f8661f7cdc95c8bd/docs/research/references/artex/COMPONENTS_V0.md) ·
+[Étude Observability & Data Lifecycle validée](https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/research/references/artex/OBSERVABILITY_LIFECYCLE.md)
 
 R&D.1.1 confirme l’intérêt des contrats de données et des pratiques de
 reprise observés dans ARTEX. Leurs coûts et garanties dépendent toutefois
@@ -35,7 +35,7 @@ ci-dessous sont soumises à validation sur la base Argos `bcd43b8`.
 | --- | --- | --- |
 | **Conserver** | Haute · ADR 0008, C.2 et D–F | Garder l’autorité transactionnelle du domaine, la lecture fédérée et le modèle CLI. Une surface de diagnostic saturée ne doit pas compromettre les faits d’audit obligatoires. |
 | **Conserver** | Haute · W2/P1.5 et M3.4–M3.5 | Garder les contrôles séparés du modèle, les adaptateurs par transport et la séparation entre mémoire, connaissance et preuve. Exiger une portée explicite pour chaque autorisation et champ restitué. |
-| **Améliorer** | Haute · D puis E/F | Documenter provenance des writers, statut de compatibilité et vérificateur par source. Protéger les données indéterminées. Sur copies, éprouver le retour aux anciens writers HTTP et Recon, avec vérification de la barrière d’écriture. [Analyse conservée](OBSERVABILITY_LIFECYCLE.md#retour-aux-writers-pré-c2) |
+| **Améliorer** | Haute · D puis E/F | Documenter provenance des writers, statut de compatibilité et vérificateur par source. Protéger les données indéterminées. Sur copies, éprouver le retour aux anciens writers HTTP et Recon, avec vérification de la barrière d’écriture. [Analyse conservée](https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/research/references/artex/OBSERVABILITY_LIFECYCLE.md#retour-aux-writers-pré-c2) |
 | **Améliorer** | Haute · W6 et E | Réutiliser les empreintes et snapshots existants pour rattacher un rapport à sa génération de preuve. Qualifier la référence résolue, manquante ou devenue obsolète. L’export et la preuve privée peuvent avoir des périmètres différents. |
 | **Refactoriser** | Conditionnelle · E/F | Garder la base par mission comme hypothèse de pilote. Comparer avec le stockage actuel la contention, la durée de restauration sélective et le coût de fermeture des dépendances. Toute consolidation physique exige des résultats de parité et une reprise sur copies avant décision. |
 | **Ajouter** | Haute · E/F | Instrumenter pour la qualification les coupures entre staging, commit propriétaire, installation et nettoyage. Le test de reprise doit séparer identification du commit, conservation des preuves et nouvelles écritures. Associer les résultats à un manifeste reproductible et à un état de restauration vérifié. |

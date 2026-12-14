@@ -8,7 +8,7 @@ Les recommandations, priorités et portes de validation de ce document ont
 
 [Architecture Hermes](ARCHITECTURE.md) · [Grille des composants](COMPONENTS.md) ·
 [Observabilité et cycle de vie](OBSERVABILITY_LIFECYCLE.md) ·
-[Recommandations ARTEX](../artex/RECOMMENDATIONS.md) ·
+[Recommandations ARTEX](../artex/12_RECOMMENDATIONS/RECOMMENDATIONS.md) ·
 [Recommandations Strix](../strix/RECOMMENDATIONS.md)
 
 La revue identifie des contrats réutilisables pour Argos. Les acquis

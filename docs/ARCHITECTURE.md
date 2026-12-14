@@ -395,14 +395,14 @@ Les résultats de M3 éclaireront les décisions suivantes, à prendre lorsque l
 ## 9. Références
 
 - [Index des recherches](research/README.md).
-- [Architecture ARTEX](research/references/artex/ARCHITECTURE.md) et [ARTEX / Norma — frontières de confiance](research/references/artex/EXECUTION_AND_TRUST.md) : études historiques sur des révisions épinglées.
-- [ARTEX — Double Graph & Coverage](research/references/artex/DOUBLE_GRAPH.md).
-- [ARTEX — Tools & MCP](research/references/artex/TOOLS.md) et [recommandations pour Argos V2](research/references/artex/RECOMMENDATIONS.md).
-- Étude 03 clôturée. [SDK Norma natif F](research/references/artex/NORMA_SDK.md) · [Intégration dans ARTEX](research/references/artex/NORMA_SDK_INTEGRATION.md) · [Filiation et écarts C/F/O/P](research/references/artex/NORMA_SDK_DIFF.md).
-- [ARTEX — Knowledge & Skills](research/references/artex/KNOWLEDGE_AND_SKILLS.md).
-- [ARTEX — Memory & Lessons](research/references/artex/MEMORY_AND_LESSONS.md).
-- [ARTEX — Observabilité et cycle de vie](research/references/artex/OBSERVABILITY_LIFECYCLE.md) (comparaison historique avec Argos V1).
-- [ARTEX — Benchmarks & Performance](research/references/artex/BENCHMARKS.md) (étude statique du protocole et de l'outillage, sans vérification des performances).
+- [Architecture ARTEX](research/references/artex/01_ARCHITECTURE/ARCHITECTURE.md) et [ARTEX / Norma — frontières de confiance](research/references/artex/09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md) : études historiques sur des révisions épinglées.
+- [ARTEX — Double Graph & Coverage](research/references/artex/05_DOUBLE_GRAPH/DOUBLE_GRAPH.md).
+- [ARTEX — Tools & MCP](research/references/artex/06_TOOLS/TOOLS.md) et [recommandations pour Argos V2](research/references/artex/12_RECOMMENDATIONS/RECOMMENDATIONS.md).
+- Étude 03 clôturée. [SDK Norma natif F](research/references/artex/03_NORMA_SDK/NORMA_SDK.md) · [Intégration dans ARTEX](research/references/artex/03_NORMA_SDK/NORMA_SDK_INTEGRATION.md) · [Filiation et écarts C/F/O/P](research/references/artex/03_NORMA_SDK/NORMA_SDK_DIFF.md).
+- [ARTEX — Knowledge & Skills](research/references/artex/07_KNOWLEDGE_AND_SKILLS/KNOWLEDGE_AND_SKILLS.md).
+- [ARTEX — Memory & Lessons](research/references/artex/08_MEMORY_AND_LESSONS/MEMORY_AND_LESSONS.md).
+- [ARTEX — Observabilité et cycle de vie](research/references/artex/10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md) (comparaison historique avec Argos V1).
+- [ARTEX — Benchmarks & Performance](research/references/artex/11_BENCHMARKS/BENCHMARKS.md) (étude statique du protocole et de l'outillage, sans vérification des performances).
 - [LangChain, LangGraph et Deep Agents](research/frameworks/LANGCHAIN_LANGGRAPH_DEEP_AGENTS.md) : étude documentaire et statique, sans qualification pratique.
 - [Questions de conception](research/synthesis/QUESTIONS_DE_CONCEPTION.md).
 - [Consignes de contribution](../AGENTS.md) et [guide de développement](DEVELOPMENT.md).

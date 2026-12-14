@@ -7,7 +7,7 @@
 - [Norma et cycle de vie](#norma) · [Ingestion](#ingestion) · [MCP et ressources](#mcp) · [Navigateur et Traffic](#traffic)
 - [Comparaison Argos V1 et questions V2](#argos-v2) · [Frontières](#frontieres) · [Clauses complémentaires](#clauses-complementaires)
 
-Le [registre](README.md#archives-etude-06) contient les observations, les références primaires, les assertions et leur provenance. Les qualifications C, P, NE et NA s’appliquent à l’unité et au niveau de lecture indiqués. L5 est NE. Le [bilan](README.md#archives-etude-06) décrit les populations de référence, les critères d’arbitrage et les limites à reprendre en P4.
+Le [registre](../README.md#archives-etude-06) contient les observations, les références primaires, les assertions et leur provenance. Les qualifications C, P, NE et NA s’appliquent à l’unité et au niveau de lecture indiqués. L5 est NE. Le [bilan](../README.md#archives-etude-06) décrit les populations de référence, les critères d’arbitrage et les limites à reprendre en P4.
 
 <a id="modele"></a>
 ## Lire les états d’un outil

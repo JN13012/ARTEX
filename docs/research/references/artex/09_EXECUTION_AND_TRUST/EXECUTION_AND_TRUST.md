@@ -5,8 +5,8 @@ Les passages sur Argos, dont les propositions de transfert et la revue
 d’architecture citée, concernent V1.
 [Source dans l’archive Argos V1](https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/research/references/artex/EXECUTION_AND_TRUST.md).
 
-Complément à la [carte d’architecture](ARCHITECTURE.md), à
-[l’inventaire](COMPONENTS.md) et à l’[étude de cycle de vie](OBSERVABILITY_LIFECYCLE.md).
+Complément à la [carte d’architecture](../01_ARCHITECTURE/ARCHITECTURE.md), à
+[l’inventaire](../02_COMPONENTS/COMPONENTS.md) et à l’[étude de cycle de vie](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md).
 La revue V2 examine le code au SHA
 [`becc47a58fa8859274a9fcd5cd9e599173f5445b`](https://github.com/JN13012/ARTEX/commit/becc47a58fa8859274a9fcd5cd9e599173f5445b)
 dans le corpus Git local. Le connecteur GitHub a résolu le même fichier
