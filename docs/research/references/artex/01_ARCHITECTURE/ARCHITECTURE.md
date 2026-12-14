@@ -2,7 +2,15 @@
 
 > Étude de recherche comparative pour Argos V2, consolidant la revue historique, deux audits indépendants et deux audits croisés réalisés dans ChatGPT Browser, puis les vérifications statiques complémentaires de Codex (4 décembre 2026). Elle décrit les révisions épinglées. Les décisions d’architecture Argos V2 et la qualification de sécurité ou de production relèvent de leurs documents propres.
 
-[Corpus, licences et index][readme-md] · [Inventaire et maturité][components-md] · [Étude Norma][norma-sdk-md]
+L’étude 01 cartographie ARTEX au niveau système, avec les autorités sur les états, les dépendances et les interactions entre composants. Les choix approuvés pour Argos V2 figurent dans [Architecture Argos V2](../../../../ARCHITECTURE.md). Le [corpus, ses licences et le statut des études][readme-md] donnent le périmètre de recherche.
+
+| Question de lecture | Section de la carte |
+| --- | --- |
+| Quels processus, magasins et services interagissent ? | [Vue système](#2-vue-système-et-qualification-architecturale) et [assemblage](#4-dépendances-internes-et-assemblage). |
+| À qui appartiennent une session, une transition de tâche ou une intervention opérateur ? | [Frontière ARTEX/Norma](#6-frontière-artex--norma--tiers), [exécution](#7-architecture-dexécution) et [interfaces](#10-interfaces-et-intégrations). |
+| Quel support fait autorité sur une donnée et quelles sont les limites de reprise ? | [Autorités de persistance](#8-architecture-des-données-et-autorités-de-persistance) et [représentations du contexte](#9-contexte-connaissances-et-mémoire). |
+| Quels contrôles dépendent du rôle ou du déploiement ? | [Configuration](#11-configuration-et-déploiement) et [frontières de confiance](#12-frontières-de-confiance-et-garanties-conditionnelles). |
+| Où retrouver les rectifications, les limites et leur provenance ? | [Historique des rectifications](#13-contradictions-documentaires-et-arbitrages), [études spécialisées](#14-limites-de-couverture-et-navigation) et [registres ARCH, CMP, IND et CODEX](#annexe-b--réconciliation-des-registres-arch-et-cmp). L’[annexe A](#annexe-a--comparaison-historique-avec-argos-v1) conserve la comparaison V1. L’[annexe C](#annexe-c--références-de-licences-et-versions-externes) rassemble les notices et révisions. |
 
 ## 1. Périmètre, méthode et niveau de preuve
 
@@ -15,7 +23,7 @@
 
 Le module Go d'ARTEX est `github.com/Autumn-27/artex`. Son `go.mod` déclare `github.com/Autumn-27/norma v0.4.11`, remplacé par `github.com/BaaRai/Norma v0.4.12`. Les imports conservent donc le chemin de module historique de Norma ; ils ne désignent pas une seconde version simultanément intégrée. Le [tag Norma v0.4.12][norma-tag] résout vers le commit épinglé ; le tag est déclaré non signé, sans chaîne de confiance jusqu'à l'auteur initial. Le `go.sum` contient les empreintes du module de remplacement.
 
-Les arbres Git récursifs du [fork étudié][artex-api-tree] et du [dépôt amont][upstream-api-tree] correspondent au SHA étudié : même arbre, mêmes 1 382 entrées (1 251 blobs et 131 arbres), mêmes chemins, modes et SHA ; les réponses ne sont pas tronquées. Cela établit l'identité des snapshots comparés, pas leur innocuité ni l'authenticité d'une distribution binaire. Les 44 liens uniques du document Argos initial se répartissent en 38 références ARTEX, 3 références historiques Argos V1 et 3 renvois relatifs locaux ; les chemins ont été retrouvés dans les arbres respectifs. Voir [document initial][argos-original].
+Les arbres Git récursifs du [fork étudié][artex-api-tree] et du [dépôt amont][upstream-api-tree] correspondent au SHA étudié : même arbre, mêmes 1 382 entrées (1 251 blobs et 131 arbres), mêmes chemins, modes et SHA ; les réponses ne sont pas tronquées. Cela établit l'identité des snapshots comparés, pas leur innocuité ni l'authenticité d'une distribution binaire. Les 44 liens uniques du document Argos initial se répartissent en 38 références ARTEX, 3 références historiques Argos V1 et 3 renvois relatifs locaux ; les chemins ont été retrouvés dans les arbres respectifs. Les 38 références initialement dirigées vers BaaRai/ARTEX correspondent au fork au SHA étudié. Leur normalisation vers le fork fixe la provenance des citations. Voir [document initial][argos-original].
 
 **Convention de lecture :**
 
@@ -288,7 +296,7 @@ Ce graphe comporte 23 nœuds et 50 relations distinctes, sans cycle relevé dans
 
 **I —** `server` est le principal *composition root* applicatif. Il importe directement 18 packages ARTEX et assemble les services de domaine. Le couplage direct `agent → db` montre que le domaine agentique n'est pas entièrement indépendant des stores. `db → notify` et `db → sidequestion` témoignent également d'une dépendance à des structures ou services de domaine ; cela ne démontre ni une inversion de dépendance systématique ni un cycle d'import.
 
-Le package `report` importe `db`, pas `evidence` directement dans la cartographie observée. Le serveur coordonne notamment les deux lors des exports. `evidence` utilise `db` et `traffic`. `chatbridge` réutilise `notify` ; ce sont néanmoins des responsabilités distinctes (interaction entrante et notifications sortantes).
+Dans la matrice observée, `db` est l’unique dépendance interne directe de `report`. Dans la carte historique, la flèche `report → evidence` figure dans une vue des responsabilités et des flux de données. Le serveur coordonne `report` et `evidence` lors des exports. `evidence` utilise `db` et `traffic`. `chatbridge` réutilise `notify`, avec des responsabilités distinctes pour les interactions entrantes et les notifications sortantes. [Carte initiale Argos][argos-original].
 
 Les appels via hooks, interfaces injectées et callbacks ne se déduisent pas toujours de la seule direction des imports. L'assemblage des outils par le serveur, par exemple, est injecté dans l'infrastructure des agents ; il ne signifie pas que `agent` importe `server`.
 
@@ -422,15 +430,15 @@ Les options génériques `Plan` et `Memory` de Norma sont atteintes statiquement
 
 L’arbre Norma comprend 16 packages SDK hors tests et six packages de démonstration ou d’exemple. Dans le SDK, `agentcore` assemble la session autour de `harness`, qui s’appuie sur `llm`, `permission` et `tool`. `hook`, `plan`, `skill` et `mcp` exposent des extensions. `transcript` et `memory` portent des mécanismes de persistance génériques. `compaction`, `noa` et `noaadapter` gèrent le contexte. `coordinator` et `subagent` fournissent les primitives de coordination du SDK.
 
-La fabrique de modèles Norma distingue Anthropic, Chat Completions et Responses. ARTEX complète cette base par ses profils et les adaptations Ollama et Bedrock Gateway. Dans Norma, le constructeur assigne un ID de session indépendamment du writer JSONL, dont le raccordement dépend du magasin fourni. Voir la divergence de commentaire au §13. [Fabrique Norma][norma-provider] · [Adaptation ARTEX][artex-provider] · [Identifiant de session][norma-session-id].
+La fabrique de modèles Norma distingue Anthropic, Chat Completions et Responses. ARTEX complète cette base par ses profils et les adaptations Ollama et Bedrock Gateway. Dans Norma, le constructeur assigne toujours un identifiant `SessionID`, y compris quand aucun magasin de transcription n’est fourni. Le raccordement du writer JSONL dépend du magasin. Cette distinction corrige le commentaire sur l’identifiant en l’absence de persistance. [Fabrique Norma][norma-provider] · [Adaptation ARTEX][artex-provider] · [Identifiant de session][norma-session-id].
 
-Sources : [`Norma/agentcore/agentcore.go#L85-L94`][norma-agentcore-agentcore-go-l85-l94] · [`Norma/agentcore/agentcore.go#L284-L365`][norma-agentcore-agentcore-go-l284-l365] · [`Norma/harness/query.go`][norma-query] · [`Norma/harness/tools.go`][norma-harness-tools-go] · [`Norma/memory/memory.go`][norma-memory-memory-go] · [`Norma/plan/plan.go`][norma-plan-plan-go] · [`agent/assembly.go`][artex-agent-assembly-go] · [`server/assembly.go`][assembly] · [`server/mcpdiscover.go`][mcpdiscover]. Étude détaillée : [NORMA_SDK.md][norma-sdk-md].
+Sources : [`Norma/agentcore/agentcore.go#L85-L94`][norma-agentcore-agentcore-go-l85-l94] · [`Norma/agentcore/agentcore.go#L284-L365`][norma-agentcore-agentcore-go-l284-l365] · [`Norma/harness/query.go`][norma-query] · [`Norma/harness/tools.go`][norma-harness-tools-go] · [`Norma/memory/memory.go`][norma-memory-memory-go] · [`Norma/plan/plan.go`][norma-plan-plan-go] · [`agent/assembly.go`][artex-agent-assembly-go] · [`server/assembly.go`][assembly] · [`server/mcpdiscover.go`][mcpdiscover]. Contrats propriétaires · [Construction, reprise et fermeture de la session native](../03_NORMA_SDK/NORMA_SDK.md#construction-reprise-et-fermeture) et [compositions effectives dans ARTEX](../03_NORMA_SDK/NORMA_SDK_INTEGRATION.md#assemblage).
 
 ## 7. Architecture d'exécution
 
 ### 7.1. Démarrage et orchestration
 
-**V —** Le point d’entrée résout la configuration et les privilèges, prépare l’identité d’exécution et applique la politique d’isolation selon l’autotest et la plateforme. Le Manager ouvre les stores. PostgreSQL est initialisé avec schéma et migrations sous verrou. `server.New` compose les services, lance certains traitements en arrière-plan et tente la reprise des tâches admises non terminales avant de rendre la main au point d’entrée. L’écoute HTTP s’ouvre ensuite.
+**V —** Le point d’entrée résout la configuration et les privilèges, prépare l’identité d’exécution et applique la politique d’isolation selon l’autotest et la plateforme. L’autotest, quand il s’applique, et la décision d’isolation précèdent la création du Manager et du serveur. Le Manager ouvre les stores. PostgreSQL est initialisé avec schéma et migrations sous verrou. `server.New` compose les services, lance certains traitements en arrière-plan et tente la reprise des tâches admises non terminales avant de rendre la main au point d’entrée. L’écoute HTTP s’ouvre ensuite.
 
 ```mermaid
 flowchart TD
@@ -534,7 +542,7 @@ Sources : [`agent/goals.go#L154-L197`][artex-agent-goals-go-l154-l197] · [`agen
 | Clés cryptographiques | Fichiers ou configuration de démarrage | Matériel de signature et de chiffrement, hors workspace ordinaire. |
 | Budgets actifs | Mémoire et reconstitution partielle depuis PostgreSQL | Registre runtime, consommation persistée au périmètre défini. |
 
-Les deux graphes résident dans PostgreSQL : le graphe d'actifs décrit ce qui existe ; le graphe d'exploration décrit ce qui a été envisagé, exécuté ou observé, avec relations et ancres vers les actifs. Les détails de modélisation relèvent de [DOUBLE_GRAPH.md][double-graph-md].
+Les deux graphes résident dans PostgreSQL : le graphe d'actifs décrit ce qui existe ; le graphe d'exploration décrit ce qui a été envisagé, exécuté ou observé, avec relations et ancres vers les actifs. L’étude 05 prépare la modélisation des [actifs](../05_DOUBLE_GRAPH/DOUBLE_GRAPH.md#3-asset-graph), de l’[exploration](../05_DOUBLE_GRAPH/DOUBLE_GRAPH.md#4-exploration-graph) et de la [couverture](../05_DOUBLE_GRAPH/DOUBLE_GRAPH.md#5-coverage-ledger). Elle reste suspendue jusqu’à la clôture de R7. Le registre [REC-05-06](../../../synthesis/AUDIT_COVERAGE.md#rec-05-06) conserve les questions à réconcilier. Sur les constats et preuves, la [carte des identités et versions](../02_COMPONENTS/COMPONENTS.md#ab-05-02) complète ce registre des autorités.
 
 ```mermaid
 flowchart LR
@@ -605,6 +613,8 @@ Le répertoire des clés et celui des skills sont résolus séparément. Les sor
 Sources : [`config/config.go`][config] · [`db/migrate.go`][artex-db-migrate-go] · [`db/migrations`][migrations] · [`traffic/traffic.go#L302-L325`][artex-traffic-traffic-go-l302-l325] · [`traffic/archive.go`][traffic-archive] · [`evidence/store.go`][evidence] · [`server/task_archive_package.go#L85-L130`][artex-server-task-archive-package-go-l85-l130].
 
 ### 8.3. Budgets : registre mémoire et consommation persistée
+
+L’Engine porte le registre actif. Le [contrat de comptabilité et de règlement de l’étude 04](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#budget) détaille les unités, la réserve et la portée des oracles.
 
 Les budgets de tâche et d'intention sont facultatifs. Le moteur crée un registre en mémoire, réserve une marge pour la clôture et utilise la consommation pour l'admission des travaux. Contrairement au commentaire de `.env.example` indiquant un redémarrage à zéro, `seedBudget` reconstruit les totaux d'un nouveau registre depuis `llm_usage`. La requête `TaskLLMSpend` retient les catégories `planner`, `worker`, `judge` et `compactor`, pas tous les appels associés à la tâche. Les moyennes par worker ne sont pas restaurées ; une erreur de lecture peut empêcher la reconstruction et les écritures d'usage sont best-effort.
 
@@ -683,7 +693,7 @@ Sources : [db/db.go][db], [db/schema.sql][schema], [db/migrate.go, L112–176][m
 
 ## 9. Contexte, connaissances et mémoire
 
-La gestion du contexte est distribuée entre ARTEX et Norma. Il ne faut pas réduire ces fonctions à un unique moteur Memory ou RAG.
+ARTEX possède les données et les synthèses métier. Norma construit les représentations conversationnelles de session. Les mécanismes de consultation, de projection, de compaction et de persistance ont chacun leurs propres entrées et leur propre autorité.
 
 | Mécanisme | Origine | Objet |
 | --- | --- | --- |
@@ -699,9 +709,11 @@ La gestion du contexte est distribuée entre ARTEX et Norma. Il ne faut pas réd
 
 **V —** Tool RAG utilise BM25, désactivé par défaut, avec un Top K de 12 outils non essentiels et un seuil de catalogue de 20. Il intervient après `ToolResolve` et ne peut qu'en retirer des outils, sans ajouter de droit ni modifier les schémas. Il n'établit pas l'existence d'une base vectorielle. Aucun moteur vectoriel dédié n'a été identifié dans les mécanismes étudiés.
 
-NOA est résolu par run ; lorsqu'il est activé avec succès, le compactor hôte remplace la compaction intégrée. En cas d'échec d'intégration, le code prévoit un retour à la compaction habituelle. Les résumés et digests sont des vues dérivées, non un remplacement de l'autorité métier. La compaction du graphe ARTEX (Cold Graph / Digest Compaction) est distincte de NOA et de la compaction conversationnelle Norma : elle combine maintenance synchrone et compression des nœuds éligibles, avec relations `covers` et versions persistées. L’extraction initiale RSI des leçons des tâches clôturées est déterministe ; elle n’entraîne pas le modèle et ne modifie pas elle-même les prompts. La télémétrie de contexte est distincte des captures normalisées ou brutes des appels LLM. Les originaux NOA sont conservés sous `<workDir>/noa/<sessionID>/` lorsque le mécanisme est actif. Les notices de provenance des connaissances déclarent 706 entrées ATT&CK, 133 WSTG et 956 CWE, avec dates et empreintes des sources. Sources : [compaction ARTEX][compaction] · [cold graph][coldgraph] · [digests][digest] · [leçons][lessons] · [télémétrie][llm-context] · [capture][llm-capture] · [provenance des données][knowledge-sources].
+NOA est résolu par run ; lorsqu'il est activé avec succès, le compactor hôte remplace la compaction intégrée. En cas d'échec d'intégration, le code prévoit un retour à la compaction habituelle. Les résumés et digests sont des vues dérivées, non un remplacement de l'autorité métier. La compaction du graphe ARTEX (Cold Graph / Digest Compaction) est distincte de NOA et de la compaction conversationnelle Norma : elle combine maintenance synchrone et compression des nœuds éligibles, avec relations `covers` et versions persistées. L’extraction initiale RSI des leçons des tâches clôturées est déterministe ; elle n’entraîne pas le modèle et ne modifie pas elle-même les prompts. La télémétrie de contexte est distincte des captures normalisées ou brutes des appels LLM. Les archives NOA sont conservées sous `<workDir>/noa/<sessionID>/` lorsque le mécanisme est actif. Les notices de provenance des connaissances déclarent 706 entrées ATT&CK, 133 WSTG et 956 CWE, avec dates et empreintes des sources. Sources : [compaction ARTEX][compaction] · [cold graph][coldgraph] · [digests][digest] · [leçons][lessons] · [télémétrie][llm-context] · [capture][llm-capture] · [provenance des données][knowledge-sources].
 
-Lorsque le raccordement NOA réussit, le SDK ajoute aux originaux de compression un état de session versionné, `state.json`. Le magasin générique offre aussi une variante en mémoire. Le chemin ARTEX examiné fournit un répertoire d’archives. Dans le magasin de transcriptions JSONL, un ajout vide le tampon applicatif. Une ligne JSON malformée peut faire échouer la lecture. La normalisation des blocs à la reprise couvre un problème différent. [État NOA][norma-noa-state] · [Repli local][norma-noa-overflow] · [Transcriptions][norma-transcript] · [Reprise Norma][norma-agentcore].
+Dans le vocabulaire NOA, un original de compression correspond au contenu de la projection utilisé lors de la compression. Le Markdown archivé peut donc déjà contenir des aperçus ou des troncatures. Le journal JSONL porte l’historique logique de conversation lorsque le magasin est raccordé. Les octets archivés et les captures d’échanges avec le fournisseur ont chacun leur périmètre de conservation. Pour la fidélité et la reprise, voir la [projection native](../03_NORMA_SDK/NORMA_SDK.md#noa) et les [contrats d’archive et de registre](../03_NORMA_SDK/NORMA_SDK.md#archives-noa-et-registre-détat).
+
+Lorsque le raccordement NOA réussit, le SDK ajoute aux archives de compression un état de session versionné, `state.json`. Le magasin générique offre aussi une variante en mémoire. Le chemin ARTEX examiné fournit un répertoire d’archives. Dans le magasin de transcriptions JSONL, un ajout vide le tampon applicatif. Une ligne JSON malformée peut faire échouer la lecture. La normalisation des blocs à la reprise couvre un problème différent. [État NOA][norma-noa-state] · [Repli local][norma-noa-overflow] · [Transcriptions][norma-transcript] · [Reprise Norma][norma-agentcore].
 
 Sources : [`knowledge/knowledge.go`][artex-knowledge-knowledge-go] · [`agent/knowledge_tool.go`][knowledge-tool] · [`agent/toolrag.go`][artex-agent-toolrag-go] · [`agent/assembly.go#L80-L91`][artex-agent-assembly-go-l80-l91] · [`agent/noa.go#L17-L64`][artex-agent-noa-go-l17-l64] · [`db/lessons.go`][lessons] · [`Norma/agentcore/agentcore.go`][norma-agentcore] · [`Norma/compaction/compaction.go`][norma-compaction-compaction-go]. Études : [KNOWLEDGE_AND_SKILLS.md][knowledge-and-skills-md], [MEMORY_AND_LESSONS.md][memory-and-lessons-md].
 
@@ -798,6 +810,8 @@ Sources : [`config/config.go#L91-L199`][artex-config-config-go-l91-l199] · [`co
 | Systemd local | Service `User=artex` / `Group=artex`, sans séparation d'identité serveur/exécuteur dans l'unité fournie. |
 | Développement / exécution native | Frontend éventuellement séparé ; protections dépendantes de la plateforme et des privilèges. |
 
+Les deux variantes Compose utilisent la famille PostgreSQL 16 Alpine. Les modes d’épinglage des images figurent dans le tableau. [Compose standard][compose] · [GHCR][compose-ghcr].
+
 Le Compose standard déclare explicitement un paramétrage SCRAM à l'initialisation ; le fichier GHCR ne le déclare pas de manière identique. Cela ne démontre pas l'absence de SCRAM effectif dans GHCR. Un tag distant mutable ne prouve pas une correspondance avec le commit étudié. L'overlay Desktop conserve ses volumes entre reconstructions et le volume de skills initialisé ne suit pas automatiquement toutes les évolutions de l'image.
 
 Sources : [`docker-compose.yml`][compose] · [`docker-compose.ghcr.yml`][compose-ghcr] · [`docker-compose.desktop.yml`][compose-desktop] · [`docker-compose.selinux.yml`][compose-selinux] · [`docker-compose.egress.yml`][compose-egress] · [`docker-compose.bench.yml`][compose-bench] · [`docs/examples/artex.service`][systemd] · [`docs/local-systemd-deployment.md#L111-L122`][artex-docs-local-systemd-deployment-md-l111-l122].
@@ -860,6 +874,8 @@ Sources : [Dockerfile][dockerfile], [docker-compose.yml][compose], [server/execp
 
 Les fonctionnalités présentes dans le code ne doivent pas être représentées comme simultanément actives sur une installation standard.
 
+L’usage du proxy d’enregistrement par les appels shell ou HTTP dépend du chemin et de la configuration. Les conditions d’initialisation du store et de capture figurent au [§8.2](#82-emplacements-structurants).
+
 Sources : [`server/manager.go#L274-L353`][artex-server-manager-go-l274-l353] · [`server/manager.go#L530-L560`][artex-server-manager-go-l530-l560] · [`db/tasks.go`][artex-db-tasks-go] · [`agent/toolrag.go`][artex-agent-toolrag-go] · [`agent/noa.go`][noa] · [`traffic/socks5.go`][artex-traffic-socks5-go] · [`traffic/transparent.go`][artex-traffic-transparent-go] · [`traffic/rewrite_hooks.go`][rewrite-hooks] · [`server/sharedbrowser.go`][browser] · [`hardening/README.md`][hardening-doc] · [`egress-guard/README.md`][egress-doc].
 
 ## 12. Frontières de confiance et garanties conditionnelles
@@ -884,6 +900,8 @@ flowchart LR
 ```
 
 **I —** Ce diagramme sépare accès opérateur, traitement des données, proposition du modèle, autorisation et confinement. Il ne démontre pas que tous les chemins traversent les mêmes contrôles, ni que tout résultat est capturé.
+
+L’application des protections dépend du rôle, des options, de la plateforme et du chemin traversé. Les tableaux suivants précisent la portée observée par frontière.
 
 ### 12.2. Permissions et rôles
 
@@ -917,7 +935,7 @@ Sources : [`agent/untrusted_boundary.go`][untrusted] · [`agent/untrusted_prompt
 
 | Frontière | Contrôle architectural (V) | Limite / garantie non démontrée |
 | --- | --- | --- |
-| Opérateur → API | JWT émis en HS256, sujet `ARTEX`, durée de sept jours, version du mot de passe, contrôles d'origine pour certaines requêtes mutantes par cookie. | RBAC/multi-tenancy non démontrés ; le vérificateur contrôle la famille HMAC, pas explicitement le seul algorithme HS256. Ne pas confondre émission et vérification. |
+| Opérateur → API | JWT émis en HS256, sujet `ARTEX`, durée de sept jours, version du mot de passe, contrôles d'origine pour certaines requêtes mutantes par cookie. | RBAC/multi-tenancy non démontrés. Le commentaire du vérificateur mentionne HS256. Son test explicite porte sur la famille HMAC (`SigningMethodHMAC`). |
 | Modèle → outils | Catalogue, permissions, hooks et contrôles propres aux rôles. | Couverture variable ; catalogue et prompts ne suffisent pas seuls. |
 | Serveur → processus exécutants | Séparation UID/GID lorsque applicable, préparation des répertoires, protections système et autotest de démarrage. | Pas de sandbox indépendante par agent démontrée ; même identité en mode systemd fourni. |
 | Exécuteur → fichiers | Confinement logique des chemins, contrôles API workspace et, sous Linux si configurée, identité filesystem restreinte sur thread système dédié pour certains outils internes (distincte des UID/GID des processus enfants). | Garantie conditionnelle au déploiement et au chemin ; pas une sandbox universelle. |
@@ -946,24 +964,24 @@ Le code épinglé prévaut lorsque les commentaires, exemples de configuration o
 
 | Source ou affirmation | Clarification retenue |
 | --- | --- |
-| Carte amont, `db` = toute la persistance | PostgreSQL est le store métier. SQLite contient aussi des corps et payloads en ligne. Les fichiers de trafic déportés, copies de preuve, transcriptions et archives ont leurs supports propres. |
-| Carte amont, `sidequestion` = sollicitation humaine suspendant l'intention | `SideQuestionService` effectue une réponse contextuelle LLM ; `ask_operator` porte l'intervention humaine. |
-| Carte amont, Worker revendique une intention | Le chemin examiné est `Engine.runWorkerStep` → claim → `runIntent` → rôle Worker. |
-| Carte amont, appels shell/HTTP via proxy d'enregistrement | Capture et proxy dépendent de la configuration et du chemin ; pas de couverture universelle démontrée. |
-| `.env.example`, budgets remis à zéro après redémarrage | Reconstitution de la consommation du registre à partir de catégories précises de `llm_usage` ; moyennes workers non restaurées. |
-| Commentaire de `verifyJWT`, vérification HS256 | L'émission est HS256 ; le test explicite du vérificateur porte sur `SigningMethodHMAC`. |
-| Carte initiale Argos, `report → evidence` | Ambiguïté de niveau de représentation, pas erreur factuelle certaine : le graphe historique décrivait des responsabilités et données. Pas d’import direct observé ; le serveur coordonne les exports. |
-| Registre précédent, 13 dépendances de développement frontend | 14 dépendances directes de développement dans le lockfile, pour 23 applicatives et 753 entrées hors racine. |
-| Diagrammes de démarrage | L’autotest applicable et la décision d’isolation précèdent le Manager et le serveur. La tentative de reprise dans `server.New` précède l’écoute HTTP. Voir §7.1. |
-| Diagramme de boucle métier | Les intents préexistants peuvent être traités sans premier tour Planner. |
-| Capture inactive = store absent | Store initialisé selon adresse du proxy et succès d’ouverture ; capture agentique et ingestion externe distinctes. |
-| Routes exemptées = accès anonyme | Certaines routes exemptées contrôlent elles-mêmes la session. |
-| Licence MIT du frontend = licence exclusive de toutes ses modifications | Non démontré. |
-| Graphe de confiance initial, contrôles uniformes | Les protections varient selon le rôle, l'option, la plateforme et le chemin. |
-| Références initiales vers BaaRai/ARTEX | Les 38 chemins ARTEX (sur 44 liens uniques tous périmètres) existent et correspondent au fork au SHA étudié. La normalisation vers le fork est un choix de traçabilité, pas la correction d'une divergence de code. |
-| Configuration Next : le site entier peut fonctionner en mock | Le client de démonstration exclut explicitement certaines opérations. [Configuration][next-config] · [Exclusions][web-mock-limits]. |
-| Commentaire Norma : `SessionID` est vide sans persistance | Le constructeur assigne toujours l’identifiant. Le writer dépend du magasin configuré. [Constructeur et commentaire][norma-session-id]. |
-| Commentaire du Compose GHCR : même service PostgreSQL que le Compose standard | Même famille PostgreSQL 16 Alpine. Le Compose standard fixe un digest. La variante GHCR conserve un tag de base et utilise `latest` par défaut pour ARTEX. Voir §11.2. [Compose standard][compose] · [GHCR][compose-ghcr]. |
+| Carte amont, `db` = toute la persistance | [§8.1 Autorités et supports de persistance](#81-registre-des-autorités). |
+| Carte amont, `sidequestion` = sollicitation humaine suspendant l'intention | [§10.1 Réponse latérale LLM et intervention humaine](#101-interfaces-principales). |
+| Carte amont, Worker revendique une intention | [§7.2 Autorité de l’Engine et rôle Worker](#72-deux-boucles-distinctes). |
+| Carte amont, appels shell/HTTP via proxy d'enregistrement | [§11.3 Portée observée du proxy et de la capture](#113-capacités-facultatives-et-valeurs-initiales). |
+| `.env.example`, budgets remis à zéro après redémarrage | [§8.3 Reconstruction partielle de la consommation](#83-budgets--registre-mémoire-et-consommation-persistée). |
+| Commentaire de `verifyJWT`, vérification HS256 | [§12.4 Émission et validation du jeton](#124-identité-processus-secrets-et-réseau). |
+| Carte initiale Argos, `report → evidence` | Écart de représentation. [§4.2 Flux de données et imports observés](#42-interprétation-et-relations-dassemblage). |
+| Registre précédent, 13 dépendances de développement frontend | [§5.3 Dépendances directes et population du lockfile](#53-deux-environnements-npm-distincts). |
+| Diagrammes de démarrage | [§7.1 Autotest, isolation, reprise et écoute HTTP](#71-démarrage-et-orchestration). |
+| Diagramme de boucle métier | [§7.2 Traitement d’intentions préexistantes](#72-deux-boucles-distinctes). |
+| Capture inactive = store absent | [§8.2 Initialisation du store, capture agentique et ingestion externe](#82-emplacements-structurants). |
+| Routes exemptées = accès anonyme | [§10.1 Exemptions et contrôles locaux de session](#101-interfaces-principales). |
+| Licence MIT du frontend = licence exclusive de toutes ses modifications | [§5.5 Attribution et portée de la licence frontend](#55-licences-et-attribution). |
+| Graphe de confiance initial, contrôles uniformes | [§12.1 Portée des contrôles par frontière](#121-vue-logique). |
+| Références initiales vers BaaRai/ARTEX | [§1 Correspondance des chemins et des arbres épinglés](#1-périmètre-méthode-et-niveau-de-preuve). |
+| Configuration Next : le site entier peut fonctionner en mock | [§3.4 Parcours couverts et opérations indisponibles en démonstration](#34-modes-frontend). [Configuration][next-config] · [Exclusions][web-mock-limits]. |
+| Commentaire Norma : `SessionID` est vide sans persistance | [§6.2 Identité de session et raccordement du writer](#62-répartition-des-responsabilités). [Constructeur et commentaire][norma-session-id]. |
+| Commentaire du Compose GHCR : même service PostgreSQL que le Compose standard | [§11.2 Famille PostgreSQL, digest et tags des images](#112-variantes-disponibles). [Compose standard][compose] · [GHCR][compose-ghcr]. |
 
 Sources principales : [`docs/ARCHITECTURE.md`][upstream-architecture] · [`.env.example#L53-L55`][artex-env-example-l53-l55] · [`server/engine_budget.go`][artex-server-engine-budget-go] · [`sidequestion/service.go`][side-service] · [`server/ask_operator.go`][ask-operator] · [`server/engine.go#L1178-L1240`][artex-server-engine-go-l1178-l1240] · [`server/manager.go#L530-L560`][artex-server-manager-go-l530-l560] · [`server/auth.go#L188-L218`][artex-server-auth-go-l188-l218] · [`web/package-lock.json`][web-lock] · [version initiale du document Argos][argos-original].
 
@@ -1000,14 +1018,14 @@ Les versions historiques [COMPONENTS_V0.md](https://github.com/JN13012/argos/blo
 | Étude | Périmètre à approfondir séparément |
 | --- | --- |
 | [COMPONENTS.md][components-md] | Inventaire détaillé et maturité. |
-| [NORMA_SDK.md][norma-sdk-md] | Architecture du SDK et fonctions effectivement activées. |
-| [AGENT_ARCHITECTURE.md][agent-architecture-md] | Rôles, coordination, cycle agentique. |
-| [DOUBLE_GRAPH.md][double-graph-md] | Modèle relationnel, graphes et couverture. |
+| [Étude 03][norma-sdk-md] · [Contrats natifs de F](../03_NORMA_SDK/NORMA_SDK.md#architecture-et-autorités), [intégration hôte](../03_NORMA_SDK/NORMA_SDK_INTEGRATION.md#assemblage) et [comparaison C/F/O/P](../03_NORMA_SDK/NORMA_SDK_DIFF.md#identités-et-filiation) | Le SDK définit les primitives. L’intégration établit leur montage et leurs autorités chez ARTEX. Le différentiel attribue les écarts à leurs révisions. |
+| [Étude 04][agent-architecture-md] · [Autorités hôtes](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#autorites), [supervision](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#supervision) et [restauration](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#archives) | Cycle de vie des tâches et des sessions, transitions durables et coordination. |
+| Étude 05 · [Double Graph][double-graph-md] et [REC-05-06](../../../synthesis/AUDIT_COVERAGE.md#rec-05-06) | Modèle relationnel, graphes et couverture. Le registre conserve les questions de réconciliation pour la reprise de l’étude suspendue. |
 | [TOOLS.md][tools-md] | Catalogue, intégrations, MCP et chaîne d'approvisionnement opérationnelle. |
 | [KNOWLEDGE_AND_SKILLS.md][knowledge-and-skills-md] | Sources, ressources, visibilité et procédures. |
 | [MEMORY_AND_LESSONS.md][memory-and-lessons-md] | Contexte, mémoire, compaction, RSI. |
 | [EXECUTION_AND_TRUST.md][execution-and-trust-md] | Autorisations, isolation, sécurité et interfaces. |
-| [OBSERVABILITY_LIFECYCLE.md][observability-lifecycle-md] | Activité, preuves, archives, cohérence et rétention. |
+| [Étude 10][observability-lifecycle-md] · [Persistance et intégrité des preuves](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#persistance-et-intégrité-des-preuves) et [archivage](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#archivage-compression-et-restauration) | Activité, preuves, archives, cohérence et rétention. Les comparaisons et qualifications Argos de cette référence concernent V1. |
 | [BENCHMARKS.md][benchmarks-md] | Tests, qualification et reproductibilité. |
 | [RECOMMENDATIONS.md][recommendations-md] | Propositions distinctes pour Argos V2, à valider séparément. |
 
