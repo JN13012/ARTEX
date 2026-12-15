@@ -14,6 +14,14 @@ dans l’[index ARTEX](../README.md#consultation-des-études-et-registres).
 | [RESEARCH_TRANSFERS](RESEARCH_TRANSFERS.csv) | Origine documentaire, transfert émis, disposition associée ou reprise. `etude` désigne l’émetteur historique. `source_ref,id_source` désignent l’enregistrement de cette disposition. `id_origine` désigne l’unité reprise lorsqu’elle est documentée. |
 | [RESEARCH_SOURCES](RESEARCH_SOURCES.csv) | Identité stable `source_ref`, propriétaire, rôle, origine, membre et empreintes, schéma de sélection, représentation et chemin courant relatif à ARTEX. `representation_sha256` porte sur le fichier reconstitué lorsque le registre est partitionné. |
 
+Pour une entrée `role=git`, le couple `historical_path` et `pinned_ref`
+définit l’identité binaire du document historique. Pour une représentation
+`exact`, les empreintes déclarées portent sur les octets de ce document
+épinglé. `current_ref` indique où consulter le document courant, sans
+garantie d’identité binaire avec la source historique. Une différence
+d’empreinte entre le canonique courant et la source historique ne démontre
+pas une corruption.
+
 Dans les deux index, `instantane_origine` est le SHA-256 du CSV d’origine et
 `rang_index_origine` son rang de données à partir de 1. `source_ref` remplace le
 localisateur machine et pointe vers le catalogue. Le sélecteur `rank` désigne un

@@ -25,7 +25,7 @@ périmètres, les preuves et les limites.
 | 02 | [COMPONENTS.md](02_COMPONENTS/COMPONENTS.md) | Clôturée | Cartographie transversale des composants et de leur maturité. |
 | 03 | [NORMA_SDK.md](03_NORMA_SDK/NORMA_SDK.md) · [NORMA_SDK_INTEGRATION.md](03_NORMA_SDK/NORMA_SDK_INTEGRATION.md) · [NORMA_SDK_DIFF.md](03_NORMA_SDK/NORMA_SDK_DIFF.md) | Clôturée | Contrats natifs de F v0.4.12. Contrats hôtes, autorités et frontières de confiance dans ARTEX épinglé. Filiation et écarts C/F/O/P de Norma, y compris les limites des oracles statiques. |
 | 04 | [AGENT_ARCHITECTURE.md](04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md) | Clôturée sur le plan documentaire | Rôles agentiques, Engine et séparation des responsabilités. |
-| 05 | [DOUBLE_GRAPH.md](05_DOUBLE_GRAPH/DOUBLE_GRAPH.md) | Prochaine étude | Asset Graph, Exploration Graph, couverture et persistance. |
+| 05 | [DOUBLE_GRAPH.md](05_DOUBLE_GRAPH/DOUBLE_GRAPH.md) | Prochaine étude — suspendue jusqu'à la clôture de R7 | Asset Graph, Exploration Graph, couverture et persistance. |
 | 06 | [TOOLS.md](06_TOOLS/TOOLS.md) | Validée pour publication à portée statique locale | Inventaire des outils, formats, catalogue, MCP et dépendances. |
 | 07 | [KNOWLEDGE_AND_SKILLS.md](07_KNOWLEDGE_AND_SKILLS/KNOWLEDGE_AND_SKILLS.md) | À auditer | Référentiels, consultation documentaire et skills. |
 | 08 | [MEMORY_AND_LESSONS.md](08_MEMORY_AND_LESSONS/MEMORY_AND_LESSONS.md) | À auditer | Sessions, mémoire, enseignements et limites du RSI. |
