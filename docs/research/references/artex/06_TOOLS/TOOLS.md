@@ -6,6 +6,8 @@
 - [Catalogue](#catalogue) · [66 fiches](#fiches) · [Contrats et effets partiels](#metier)
 - [Norma et cycle de vie](#norma) · [Ingestion](#ingestion) · [MCP et ressources](#mcp) · [Navigateur et Traffic](#traffic)
 - [Comparaison Argos V1 et questions V2](#argos-v2) · [Frontières](#frontieres) · [Clauses complémentaires](#clauses-complementaires)
+- [Arbitrages locaux](#arbitrages-locaux) · [Rattachements historiques](#frontieres-historiques) · [Branches complémentaires](#contrats-support)
+- [Oracles statiques](#oracles-fiches) · [Niveaux et dénominateurs](#couverture-technique)
 
 Le [registre](../README.md#archives-etude-06) contient les observations, les références primaires, les assertions et leur provenance. Les qualifications C, P, NE et NA s’appliquent à l’unité et au niveau de lecture indiqués. L5 est NE. Les populations de référence, les arbitrages et les limites de la décision de publication figurent dans les bilans et la validation terminale. [Archives de l’étude 06](../README.md#archives-etude-06)
 
@@ -44,6 +46,8 @@ L’image Linux amd64/arm64 assemble une sortie frontend, un binaire Go, des arc
 Go est déclaré en 1.26.11. Le module demandé sous `github.com/Autumn-27/norma` v0.4.11 est remplacé par BaaRai/Norma v0.4.12. `go.sum` fournit des sommes déclarées et Go, frontend, BBOT, paquets système et images reçoivent des degrés différents de verrouillage. Distinguer digest d’image, somme d’archive, commit et tag, résolution de build, métadonnée injectée et tampon Go. Le commit injecté peut primer sur le tampon de build. L’assertion où ce tampon est absent est un cas de fixture. Les workflows déclarent contrôles de version, SBOM ou attestation selon la recette. Aucun artefact exécuté n’est qualifié ici. La racine ARTEX déclare AGPL v3, Norma F déclare Apache-2.0. Les notices et déclarations de paquets restent attachées à leur producteur et à sa révision. La compatibilité de redistribution et les licences transitives demandent leur propre inventaire. [Manifeste Go ARTEX](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/go.mod) · [Intégration Norma](https://github.com/JN13012/argos/blob/9e2749947dcf4990be6775c7dd42f98ceeeab348/docs/research/references/artex/NORMA_SDK_INTEGRATION.md)
 
 Les recouvrements entre programmes, formats et ressources ont des coûts distincts de maintenance, de licence, de packaging et de validation. Les déclarations bornent les inventaires par recette. L’efficacité individuelle et comparative relève d’essais séparés.
+
+[Dépendances et provenance dans l’étude 01](../01_ARCHITECTURE/ARCHITECTURE.md#5-stack-technique-dépendances-et-provenance)
 
 <a id="inventaire-externe"></a>
 ### Inventaire des éléments et interfaces déclarés
@@ -161,7 +165,7 @@ Les corps de preuve peuvent être matérialisés avant la transaction qui écrit
 
 `update_finding_report` attend une identité de nœud malgré le nom du champ. Il contrôle la version de preuve fournie, enregistre le rapport, évalue la vérification y compris avec le niveau par défaut zéro, puis écrit le statut séparément. Un échec du second effet peut laisser le rapport enregistré. La fixture historique établit le cas d’un statut non vérifié au niveau zéro. Les oracles de version et de dégradation de lecture ont leur propre périmètre et la panne de la dernière écriture reste une branche établie par lecture de code. Les critères de niveau et de références littérales sont des prédicats locaux. Le retest écrit d’abord une conclusion dans sa conversation. Fin arrêtée, absence de conclusion et résultat concluant sont des branches distinctes. Le changement de triage vient d’un chemin de clôture distinct de l’accusé du handler de conclusion. Le polling Web projette le retest et peut cesser après une erreur. [Orchestration du rapport](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/orchestration.go#L490-L537) · [Assertion niveau zéro](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/finding_verification_test.go#L125-L162)
 
-`expand_digest` publie `id`. Son wrapper est classé écriture, tandis que le handler et `DigestMembers` font des lectures. Les membres de source directe sont annotés dans la projection. Une erreur de lecture peut donner une liste vide, et une erreur métier peut rester dans le résultat JSON ordinaire. Les propriétés globales d’identité, de lignée, de cardinalité et de compaction relèvent de 05. [Lecture du digest](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools_digest.go#L119-L165)
+`expand_digest` publie `id`. Son wrapper est classé écriture, tandis que le handler et `DigestMembers` font des lectures. Les membres de source directe sont annotés dans la projection. Une erreur de lecture peut donner une liste vide, et une erreur métier peut rester dans le résultat JSON ordinaire. La lecture locale relève de 06. Les identités, la lignée et la cardinalité du graphe restent à réconcilier en 05. La production des digests, la compaction et la supersession restent à étudier en 08. [Lecture du digest](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools_digest.go#L119-L165) · [Portée de la fiche](#outil-expand-digest) · [Réconciliation 05–06](../../../synthesis/AUDIT_COVERAGE.md#rec-05-06)
 
 ### Supervision, baux et contrôle du travail
 
@@ -1091,6 +1095,8 @@ Un nœud `digest` à l’état `active` passe à l’état `superseded` si une r
 
 La migration d’enveloppe et la réparation de schéma à la publication répondent à d’autres conditions. ScopeSentry importe des textes JSON de réponses MCP avec des mappers par dimension, pagination bornée, erreurs et avertissements séparés. La synchronisation peut écrire la portée de société issue d’un projet et utilise directement l’AssetStore. L’enrichissement applicatif utilise une file et des upserts best effort distincts de l’écriture d’origine de l’actif.
 
+[Bornes d’import et file d’indexation](#support-ingestion-contrats)
+
 <a id="mcp"></a>
 ## MCP et outils personnalisés — T08 et T09
 
@@ -1124,6 +1130,8 @@ Les échanges HTTP indexés, flux TCP bruts et datagrammes UDP bruts ont des rep
 
 La pagination de messages différencie le total qui inclut les pertes et le nombre d’événements. Un avertissement et une page vide peuvent coexister avec un total positif. La vue Web affiche et pagine des valeurs distinctes et invalide des réponses anciennes après changement de sélection. Le transport SSE relit le jeton et transmet le dernier ID connu à la reconnexion. Les statuts 401, 403 et 204 mettent fin au flux, avec traitement propre à 401. L’oracle utilise un transport simulé. La capture, le flux Web et le transcript ont chacun leur propre mécanisme de corrélation. Les dispositions de P2 permettent d’expliquer un résultat orphelin, un marqueur de perte, un état périmé maintenu à l’écran et un retard d’indexation sans les assimiler.
 
+[Identités d’appel dans le transcript](#clause-a-13555) · [Conservation et représentation Traffic](#support-traffic-contrats)
+
 <a id="argos-v2"></a>
 ## Enseignements pour Argos V2 — T11
 
@@ -1140,7 +1148,7 @@ Argos V1 distinguait cinq identifiants historiques, Nmap, Gobuster, ffuf, Hashca
 Ces questions complètent les décisions de conception ouvertes. Les choix architecturaux finaux relèvent de 12, après les études de frontière et de qualification.
 
 <a id="couverture-technique"></a>
-### Niveaux et principaux dénominateurs
+## Niveaux et principaux dénominateurs
 
 L1 établit l’inventaire et l’identité. L2 mesure la structure extraite dans le périmètre déclaré. L3 qualifie la lecture sémantique du contrat ou passage. L4 porte sur un **prédicat d’assertion effectivement examiné** dans sa fixture, avec ses conditions et branches hors oracle. L5 est la validation dynamique et reste NE. C signifie complet sur l’unité bornée, P partiel, NE non évalué et NA non applicable. Un transfert ne crée aucun crédit. Un contrat local peut être établi même si son fichier complet demeure partiellement lu.
 
@@ -1162,16 +1170,18 @@ Le repérage lexical des tests ARTEX sélectionne les suffixes _test.go, .test o
 <a id="frontieres"></a>
 ## Couverture et frontières inter-études
 
-| Étude | Contrat conservé en 06 | Responsabilité transférée |
+| Étude | Contrat documenté en 06 à sa portée locale | Responsabilité à réconcilier ou à étudier |
 | --- | --- | --- |
 | 05 DOUBLE_GRAPH | Paramètres et projections d’outils, écritures locales, clauses de provenance et unités de comptage observées. Ces contrats sont validés pour publication à leur portée statique locale. | Lignée directe et héritée, identités de nœud, cardinalité, provenance et dénominateurs du graphe. Les propositions dépendantes gardent leur portée locale tant que la réconciliation interétudes reste ouverte. Leur publication comme conclusions globales exige cette réconciliation. [REC-05-06](../../../synthesis/AUDIT_COVERAGE.md#rec-05-06) |
 | 07 KNOWLEDGE_AND_SKILLS | Disponibilité, CRUD, sérialisation, visibilité, chargement, références MCP et accès aux ressources. | Autorités du corpus, contenu des référentiels, politique de publication et exploitation des skills. |
-| 08 MEMORY_AND_LESSONS | Projection de sorties, trace d’appel d’accès différé, copie de contexte et consommation locale. | Fidélité de la mémoire, rétention, effets de compaction et règles d’usage des enseignements. |
+| 08 MEMORY_AND_LESSONS | Projection de sorties, trace d’appel d’accès différé, copie de contexte et consommation locale. | Fidélité de la mémoire, rétention, production et supersession des digests, effets de compaction et règles d’usage des enseignements. |
 | 09 EXECUTION_AND_TRUST | Conditions d’appel, refus observés, contrôles par voie et comportement local de fermeture ou de révocation. | Garanties indépendantes de sécurité, contrôle de flux et validation des frontières d’autorisation et d’isolation. |
 | 10 OBSERVABILITY_LIFECYCLE | Compteurs, callbacks, projections, journalisation, artefacts et comportement de fermeture d’un composant. | Corrélation inter-stores, durabilité, rétention, restauration et coordination globale. |
 | 11 BENCHMARKS | Formats, fixtures, conditions et assertions effectivement lues, limites de distribution et de fidélité. | Disponibilité effective, mesure, interopérabilité, charge, partage navigateur et validation dynamique reproductible. |
 
-Les études 01 à 03 restent les références de carte, de composants et du SDK. L’étude 04 porte les autorités du cycle agentique, notamment admission, règlement, échéances et supervision. Ses transferts repris dans 06 portent une clause locale et gardent leur provenance. La présence d’un chemin ou un résultat de projection peut étayer un contrat borné. Les preuves de garanties générales et les décisions de conception conservent leurs propres exigences.
+Les études 01, 02, 03 et 04 sont clôturées à leur portée documentaire. Les études 01 et 02 portent la carte des dépendances et l’[index des responsabilités](../02_COMPONENTS/COMPONENTS.md#index-responsabilites). En 03, les [contrats natifs du SDK](../03_NORMA_SDK/NORMA_SDK.md#autorites-outils), la [composition par l’hôte](../03_NORMA_SDK/NORMA_SDK_INTEGRATION.md#assemblage) et la [filiation des versions](../03_NORMA_SDK/NORMA_SDK_DIFF.md#identités-et-filiation) ont chacun leur référence. L’étude 04 porte les [autorités du cycle agentique](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#autorites), notamment admission, règlement, échéances et supervision. Ses transferts repris dans 06 portent une clause locale et gardent leur provenance. La présence d’un chemin ou un résultat de projection peut étayer un contrat borné. Les preuves de garanties générales et les décisions de conception conservent leurs propres exigences.
+
+Les contrats locaux de 06 sont validés pour publication à la portée statique de P4-FIX. Les responsabilités du tableau restent ouvertes à la portée indiquée. L’étude 05 est suspendue jusqu’à la clôture de R7 selon les [arbitrages documentaires](../../../methodology/R2_ARBITRAGES.md#décisions). Les études 07 à 11 restent à auditer selon l’[index des études](../README.md#index-des-études).
 
 <a id="arbitrages-locaux"></a>
 ## Arbitrages locaux de périmètre
@@ -1250,7 +1260,7 @@ Appuis : P2B-CHEMIN-0975.
 
 <a id="arbitrage-p2a-11501"></a>
 **H10 — Spill, cleanup et variantes de durabilité (6) — server/manager_delete_files_test.go.** Vérifie suppression du spill ciblé et conservation des chemins voisins; distingue workspace et spill.
-Portée de l’arbitrage. Ressource persistée distincte du workspace: oracle de suppression ciblée, mode/partage et lecture executor. syncDir Unix vs no-op hors Unix, sans promesse de durabilité globale. Archivage et rollback complet restent dans 10.
+Portée commune H10. La ressource persistée est distincte du workspace. La famille traite l’oracle de suppression ciblée, le mode, le partage et la lecture sous identité d’exécuteur. Sur Unix, `syncDir` appelle la synchronisation du répertoire. Hors Unix, la variante retourne sans synchroniser. La qualification de la durabilité globale, de l’archivage et du rollback complet relève de 10.
 Appuis : [P2A-13535](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/manager_delete_files_test.go#L126-L167).
 
 <a id="arbitrage-p2a-11528"></a>
@@ -1260,7 +1270,7 @@ Appuis : P2B-CHEMIN-1014.
 
 <a id="arbitrage-p2a-11567"></a>
 **H10 — Spill, cleanup et variantes de durabilité (6) — server/sync_dir_unix_test.go.** Répertoire existant attendu sans erreur, manquant attendu en erreur.
-Portée de l’arbitrage. Ressource persistée distincte du workspace: oracle de suppression ciblée, mode/partage et lecture executor. syncDir Unix vs no-op hors Unix, sans promesse de durabilité globale. Archivage et rollback complet restent dans 10.
+La [portée commune H10](#arbitrage-p2a-11501) situe cet oracle de synchronisation dans les limites documentées de la durabilité.
 Appuis : [P2A-13532](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/sync_dir_unix_test.go#L10-L18).
 
 <a id="arbitrage-p2a-11610"></a>
@@ -1280,7 +1290,7 @@ Appuis : P2B-CHEMIN-1283.
 
 <a id="arbitrage-p2a-11803"></a>
 **U07 — Vues findings, rapport, retest et graphe (9) — web/src/app/(main)/function/findings/detail/page.tsx.** L’interface de sélection et liaison emploie finding_id autonome et une sélection ou fenêtre de trafic propre. Les contrôles d’accès et la transaction sont ceux du store, indépendamment de l’accusé Web.
-Portée de l’arbitrage. Pages et onglets de findings, lineage, retests, report et graph: l’autorité de preuve, versions, projection d’ID et export sont traités aux interfaces API et composants spécialisés (viewer, panel, picker, retest). Rendu des listes, filtres, regroupements et navigation restent UI/04/05/10.
+Portée commune U07. Les interfaces API et les composants spécialisés (viewer, panel, picker, retest) portent les contrats d’autorité de preuve, de version, de projection d’identifiant et d’export pour les pages et onglets de constats, de lignée, de retest, de rapport et de graphe. Le rendu des listes, les filtres, les regroupements et la navigation relèvent de l’interface et des études 04, 05 et 10.
 Appuis : P2B-CHEMIN-1289.
 
 <a id="arbitrage-p2a-11808"></a>
@@ -1295,7 +1305,7 @@ Appuis : [P2B-P85](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd
 
 <a id="arbitrage-p2a-11816"></a>
 **U07 — Vues findings, rapport, retest et graphe (9) — web/src/app/(main)/function/tasks/detail/_tabs/retests-tab.tsx.** L’interface distingue lancement, suivi de la conversation et transition terminale observée. Le panneau peut arrêter son polling sur erreur. La transition dans la vue ne prouve pas la finalisation par le store.
-Portée de l’arbitrage. Pages et onglets de findings, lineage, retests, report et graph: l’autorité de preuve, versions, projection d’ID et export sont traités aux interfaces API et composants spécialisés (viewer, panel, picker, retest). Rendu des listes, filtres, regroupements et navigation restent UI/04/05/10.
+La [portée commune U07](#arbitrage-p2a-11803) situe le suivi du retest parmi les contrats de restitution.
 Appuis : P2B-CHEMIN-1302.
 
 <a id="arbitrage-p2a-11818"></a>
@@ -1851,7 +1861,7 @@ Provenances historiques : H04:X-06-F-R-F0054.
 Provenances historiques : H04:X-06-F-R-F0055.
 
 <a id="contrat-frontiere-096"></a>
-**Contrat local concordant.** Sur une déclaration de découverte visée, le justificatif est vérifié puis son fait est écrit avant l’entrée de couverture. Le store protège historique et ligne courante ensemble. Un refus ultérieur peut laisser le fait. Une autre voie peut enregistrer une lacune avec résultat normal.
+**Contrat local concordant.** La [clause du Coverage Ledger](#clause-039) restitue l’écriture du fait, le périmètre de la transaction et la branche distincte d’enregistrement d’une lacune.
 
 Provenances historiques : H04:X-06-F-R-F0056.
 
