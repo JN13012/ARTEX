@@ -183,7 +183,7 @@ Les paramètres ci-dessous décrivent l’interface et ses validations locales. 
 
 **Composition et portée.** Seed par rôle : mainagent, planner, auto. Instances directes pour mainagent, planner. Réinitialisation déclarée par seed métier. Évolution déclarée des liaisons ou du schéma par company_scope_rebind : ajout planner, retrait worker. La description demande une raison, le handler ne la rend pas obligatoire.
 
-**Assertions et limites.** Le store de société ne couvre pas toutes les erreurs après upsert. Appuis à leur portée : [B5-A005](#oracle-b5-a005).
+**Assertions et limites.** L’oracle du store `Checked` distingue notamment un refus de validation et une panne de store dans la fixture. Ce périmètre laisse ouverte la qualification des erreurs que le handler peut rencontrer après l’upsert. [B5-A005 · Qualification du store](#oracle-b5-a005)
 
 P2B-CAT-01 · [P2A-10125](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools_insert.go#L444-L491) · [B2-M01 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools_insert.go#L444-L491)
 
@@ -196,7 +196,7 @@ P2B-CAT-01 · [P2A-10125](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Le seed couvre mainagent et planner. La décomposition goals l’ajoute conditionnellement au store et à la tâche par montage direct. Réinitialisation déclarée par seed métier. Évolution déclarée des liaisons ou du schéma par description corrigée. Le test de gestion du scope et la frontière d’autorisation ont leur portée propre. Le résultat ne mesure pas l’activité sur les actifs.
 
-**Assertions et limites.** Les cas de scope et de présélection ne couvrent pas toutes les erreurs indexées du lot. Appuis à leur portée : [B2-A06](#oracle-b2-a06), [B5-A008](#oracle-b5-a008).
+**Assertions et limites.** La présélection et le rattachement au scope de société sont deux cas de fixture distincts. Les erreurs indexées du lot restent partiellement couvertes. L’autorisation d’invocation relève de ses propres contrôles. [B2-A06 · Présélection](#oracle-b2-a06) · [B5-A008 · Rattachement au scope de société](#oracle-b5-a008)
 
 P2B-CAT-05 · [P2A-10129](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools_insert.go#L501-L554) · [B2-M05 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools_insert.go#L501-L554)
 
@@ -256,7 +256,7 @@ P2B-CAT-23 · [P2A-10147](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Seed par rôle : mainagent, worker, auto, pentest. Instances directes pour mainagent, worker. Réinitialisation déclarée par seed métier. Évolution déclarée des liaisons ou du schéma par auto ; refresh schema. La fixture du lot vérifie la présence des actifs. Elle ne force pas l’échec des écritures auxiliaires ou du signal.
 
-**Assertions et limites.** Le faux enrichisseur vérifie l’admission en file. Il ne valide pas ses effets différés. Les erreurs de provenance après upsert sont distinctes. Appuis à leur portée : [A04-01](#oracle-a04-01), [B4-A020](#oracle-b4-a020), [B3-A18](#oracle-b3-a18).
+**Assertions et limites.** Le refus d’import sur panne du chargement des règles et les résultats d’upsert portent sur des cas de fixture. Le faux enrichisseur vérifie l’admission en file, avec les effets différés hors de son périmètre. Les erreurs de provenance après upsert restent un cas distinct. [A04-01 · Refus d’import en cas de panne](#oracle-a04-01) · [B4-A020 · Upserts et refus](#oracle-b4-a020) · [B3-A18 · Admission en file](#oracle-b3-a18)
 
 P2B-CAT-24 · [P2A-10148](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools_insert.go#L163-L437) · [B2-M24 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools_insert.go#L163-L437) · [A06-RV0124](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools_insert.go#L280-L442)
 
@@ -295,7 +295,7 @@ P2B-CAT-29 · [P2A-10153](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Seed mainagent et planner. Filtré de la base si couverture off. Une réinjection sans contexte exploitable est possible sous liaison active. Réinitialisation déclarée par seed métier. L’erreur de page est renvoyée même si le store a déjà calculé un total. L’absence d’ancre ne prouve pas une absence d’activité.
 
-**Assertions et limites.** Présélection et projection ont des oracles voisins. Aucun fait d’activité externe, de couverture effective ou d’absence de travail n’en découle. Appuis à leur portée : [B2-A06](#oracle-b2-a06), [B4-A059](#oracle-b4-a059).
+**Assertions et limites.** Les oracles portent sur la présélection et la projection du store en fixture. La vue décrit les données de couverture disponibles. L’activité externe, la couverture effective et l’absence de travail exigent d’autres appuis. [B2-A06 · Présélection](#oracle-b2-a06) · [B4-A059 · Projection du store](#oracle-b4-a059) · [Valeur probatoire d’une absence](#sens-probatoire)
 
 P2B-CAT-38 · [P2A-10162](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools_insert.go#L560-L597) · [B2-M38 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools_insert.go#L560-L597)
 
@@ -310,7 +310,7 @@ P2B-CAT-38 · [P2A-10162](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Seed et instances directes : mainagent. Réinitialisation déclarée par seed métier. Événement en mémoire et signal non bloquant. Il peut être drainé sans tour, et un résultat d’outil ne confirme pas sa consommation.
 
-**Assertions et limites.** L’assemblage conditionnel et le refus générique ne prouvent ni livraison du callback ni consommation par le planificateur. Appuis à leur portée : [B2-A07](#oracle-b2-a07), [A06-01](#oracle-a06-01).
+**Assertions et limites.** Les appuis portent sur l’assemblage avec résolveur substitué et sur un refus générique du wrapper. La livraison du callback et sa consommation par le planificateur restent hors de ces assertions. [B2-A07 · Assemblage conditionnel](#oracle-b2-a07) · [A06-01 · Refus du wrapper](#oracle-a06-01)
 
 P2B-CAT-02 · [P2A-10126](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools.go#L2370-L2428) · [B2-M02 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools.go#L2370-L2428) · [A06-RV0121](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools.go#L2370-L2430)
 
@@ -336,7 +336,7 @@ P2B-CAT-03 · [P2A-10127](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Fournisseur d’orchestration. Seed auto. Réinitialisation déclarée par auto. Évolution déclarée des liaisons ou du schéma par auto par seedAutoDefaultBindings ; refresh defaults. Le contrat de notification est local. Le règlement ou une branche sans tour peut empêcher sa consommation.
 
-**Assertions et limites.** Les fixtures de montage, de refus et de workflow de preuve ne démontrent pas toutes les mutations après délégation. Appuis à leur portée : [B2-A08](#oracle-b2-a08), [B2-A07](#oracle-b2-a07), [A06-01](#oracle-a06-01).
+**Assertions et limites.** Les fixtures d’assemblage, de refus du wrapper et de workflow de preuve portent sur des prédicats distincts. Elles laissent ouverte la qualification de l’ensemble des mutations après délégation. [B2-A08 · Workflow de preuve en fixture](#oracle-b2-a08) · [B2-A07 · Montage substitué](#oracle-b2-a07) · [A06-01 · Refus du wrapper](#oracle-a06-01)
 
 P2B-CAT-04 · [P2A-10128](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/orchestration.go#L419-L433) · [B2-M04 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/orchestration.go#L419-L433)
 
@@ -362,7 +362,7 @@ P2B-CAT-12 · [P2A-10136](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** PlannerTools construit l’instance. Le seed force agents=[] et une migration retire planner. Le catalogue peut la lier à nouveau. Réinitialisation déclarée par seed métier. Évolution déclarée des liaisons ou du schéma par unbindGoalMetDefault. La liste locale est bornée à 1 000. Le montage éventuel par binding et le traitement de la décision de clôture restent indépendants.
 
-**Assertions et limites.** Le garde de découverte exercé par fixture et le refus du wrapper ne qualifient ni tous les états du graphe ni l’arrêt du run. Appuis à leur portée : [B4-A051](#oracle-b4-a051), [A06-01](#oracle-a06-01).
+**Assertions et limites.** La garde de qualité est exercée avec des justificatifs de fixture et le refus du wrapper a son propre oracle. La qualification des états du graphe reste partielle et l’arrêt effectif du run reste hors de ces assertions. [B4-A051 · Garde en fixture](#oracle-b4-a051) · [A06-01 · Refus du wrapper](#oracle-a06-01)
 
 P2B-CAT-20 · [P2A-10144](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools.go#L1689-L1718) · [B2-M20 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools.go#L1689-L1718)
 
@@ -375,7 +375,7 @@ P2B-CAT-20 · [P2A-10144](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Seed et instances directes : mainagent, planner. Réinitialisation déclarée par seed métier. Total exploitable des constats distinct de la liste complète. Vue bornée.
 
-**Assertions et limites.** Les limites de projection et une provenance de fixture sont assertées. Aucun instantané global, cardinalité exhaustive ou invariant d’héritage n’est affirmé. Appuis à leur portée : [B4-A006](#oracle-b4-a006), [B5-A011](#oracle-b5-a011).
+**Assertions et limites.** La borne de projection et les marqueurs de provenance sont vérifiés sur des données de fixture. L’instantané global, la cardinalité exhaustive et les invariants d’héritage restent hors de ces assertions. [B4-A006 · Bornes de projection](#oracle-b4-a006) · [B5-A011 · Provenance en fixture](#oracle-b5-a011)
 
 P2B-CAT-21 · [P2A-10145](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools.go#L497-L510) · [B2-M21 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools.go#L497-L510)
 
@@ -427,7 +427,7 @@ P2B-CAT-41 · [P2A-10165](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Seed et instances directes : planner. Réinitialisation déclarée par seed métier. Le test distingue plusieurs causes de refus et des succès. Aucun des oracles relus ne force l’échec du lien ou de la transition après admission.
 
-**Assertions et limites.** Les sources et refus de fixture ont une portée locale. Aucun oracle cité ne force l’échec du lien ou de la transition après admission. Appuis à leur portée : [B3-A20](#oracle-b3-a20), [B4-A010](#oracle-b4-a010), [B5-A011](#oracle-b5-a011).
+**Assertions et limites.** Les refus et transitions observés sont bornés aux données de fixture. La visibilité d’un fait et son admissibilité comme preuve locale ont des prédicats distincts. Les échecs d’écriture du lien ou de la transition après admission restent hors des cas injectés. [B3-A20 · Visibilité et refus](#oracle-b3-a20) · [B4-A010 · Ledger en fixture](#oracle-b4-a010) · [B5-A011 · Provenance en fixture](#oracle-b5-a011)
 
 P2B-CAT-43 · [P2A-10167](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools.go#L1548-L1687) · [B2-M43 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools.go#L1548-L1687)
 
@@ -440,7 +440,7 @@ P2B-CAT-43 · [P2A-10167](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Seed et instances directes : planner. Réinitialisation déclarée par seed métier. L’indicateur est un critère de registre. L’échec des liens après création est établi par le code, sans oracle spécifique identifié.
 
-**Assertions et limites.** L’oracle distingue états et présence de justificatif. L’admissibilité locale ne qualifie pas la véracité d’une référence Traffic. Appuis à leur portée : [B4-A010](#oracle-b4-a010).
+**Assertions et limites.** L’oracle distingue les états et la présence de justificatif à partir d’une observation injectée. L’admissibilité locale relève du contrat du handler. La véracité d’une référence Traffic reste hors de ces assertions. [B4-A010 · Ledger avec observation injectée](#oracle-b4-a010)
 
 P2B-CAT-44 · [P2A-10168](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/capability.go#L72-L168) · [B2-M44 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/capability.go#L72-L168)
 
@@ -485,7 +485,7 @@ P2B-CAT-46 · [P2A-10170](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Le seed agrège mainagent, goals, auto sur un nom. Goals monte l’instance directement. Le registre de secours substitue un wrapper intertâches sous le même nom. Les instances de tâche préexistent au lookup de secours. Réinitialisation déclarée par seed métier. Évolution déclarée des liaisons ou du schéma par auto binding/schema. L’oracle inter-tâche vérifie la persistance dans la destination, sans couvrir l’application de la contrainte lors d’un appel ultérieur.
 
-**Assertions et limites.** Les appels directs avec destination de fixture ne testent pas toutes les voies du dispatch ni tous les lots partiellement refusés. Appuis à leur portée : [B3-A15](#oracle-b3-a15).
+**Assertions et limites.** L’oracle exerce les wrappers par appel direct avec une destination de fixture. La qualification de toutes les voies de dispatch et de tous les cas de lot partiellement refusé reste ouverte. [B3-A15 · Composition et appels directs en fixture](#oracle-b3-a15)
 
 P2B-CAT-52 · [P2A-10176](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools.go#L2299-L2367) · [B2-M52 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools.go#L2299-L2367)
 
@@ -524,7 +524,7 @@ P2B-CAT-56 · [P2A-10180](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Seed et instances directes : planner. Réinitialisation déclarée par seed métier. La portée de ce résultat est l’enregistrement de l’hypothèse. Les effets de l’admission ultérieure et les relations du graphe sont indépendants.
 
-**Assertions et limites.** Les cas de fermeture et réouverture et les refus de déclaration ne démontrent pas l’intégrité du graphe. Appuis à leur portée : [B4-A011](#oracle-b4-a011), [B4-A051](#oracle-b4-a051).
+**Assertions et limites.** La fermeture et la réouverture relèvent des cas de projection d’hypothèse en fixture. Les refus de déclaration relèvent de la garde de qualité en fixture. L’intégrité du graphe reste hors de ces assertions. [B4-A011 · Projection de l’hypothèse](#oracle-b4-a011) · [B4-A051 · Garde de qualité](#oracle-b4-a051)
 
 P2B-CAT-65 · [P2A-10189](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/hypothesis.go#L41-L136) · [B2-M65 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/hypothesis.go#L41-L136)
 
@@ -554,7 +554,7 @@ P2B-CAT-07 · [P2A-10131](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Seed dédié retester, fournisseur hôte de retest. La décision métier s’appuie sur la conversation associée. Réinitialisation non étudiée pour cette fiche. Évolution déclarée des liaisons ou du schéma par seedFindingRetester ; flag transactionnel. Qualification limitée à la disponibilité et au contrôle de rattachement des données.
 
-**Assertions et limites.** Lecture de snapshot et refus hors conversation portent sur la fixture. Le résultat ne mesure pas l’état de la cible. Appuis à leur portée : [B2-A09](#oracle-b2-a09), [B2-A11](#oracle-b2-a11).
+**Assertions et limites.** Les oracles portent sur la restitution du snapshot et le refus hors conversation dans leurs fixtures. Établir l’état de la cible exige une observation indépendante de cette restitution. [B2-A09 · Snapshot en fixture](#oracle-b2-a09) · [B2-A11 · Refus de contexte en fixture](#oracle-b2-a11) · [Portée probatoire](#sens-probatoire)
 
 P2B-CAT-13 · [P2A-10137](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/finding_retests.go#L142-L169) · [B2-M13 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/finding_retests.go#L142-L169)
 
@@ -595,7 +595,7 @@ P2B-CAT-31 · [P2A-10155](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Seed dédié retester, fournisseur hôte de retest. Le handler écrit une conclusion uniquement dans la conversation en cours, avant sa finalisation. Réinitialisation non étudiée pour cette fiche. Évolution déclarée des liaisons ou du schéma par seedFindingRetester ; flag transactionnel. L’oracle emploie un fournisseur substitué. Aucune qualification opérationnelle de la vérification.
 
-**Assertions et limites.** Les verdicts sont injectés. Le changement de triage après clôture est un effet de fixture, sans observation indépendante de la cible. Appuis à leur portée : [B2-A09](#oracle-b2-a09), [B2-A10](#oracle-b2-a10), [B2-A11](#oracle-b2-a11).
+**Assertions et limites.** Le fournisseur de fixture injecte les verdicts. L’oracle de triage porte sur un changement d’état après clôture dans cette fixture. Une observation indépendante de la cible reste hors qualification. [B2-A09 · Verdict simulé](#oracle-b2-a09) · [B2-A10 · Triage après clôture](#oracle-b2-a10) · [B2-A11 · Refus d’entrées et de contexte](#oracle-b2-a11)
 
 P2B-CAT-47 · [P2A-10171](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/finding_retests.go#L170-L189) · [B2-M47 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/finding_retests.go#L170-L189)
 
@@ -688,7 +688,7 @@ P2B-CAT-62 · [P2A-10186](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Seed worker et pentest. L’hôte de plateforme fournit le handler, dont la disponibilité dépend du contexte d’appel. Reset auto. Réinitialisation déclarée par auto. Évolution déclarée des liaisons ou du schéma par refresh defaults. La publication locale, l’affichage humain, l’acceptation d’une réponse et sa consommation correspondent à des étapes séparées. La fixture de contrôle couvre le retour d’échec de pause sans exercer leur combinaison.
 
-**Assertions et limites.** La forme de l’activité et du schéma est assertée. L’envoi physique, l’acquittement et la pause effective ont leurs propres chemins. Appuis à leur portée : [B4-A046](#oracle-b4-a046).
+**Assertions et limites.** L’oracle porte sur la forme de l’activité et du schéma dans la fixture. La vérification de la description se limite à la présence de chaînes. L’envoi physique, l’acquittement et la pause effective suivent leurs propres chemins de qualification. [B4-A046 · Projection de l’activité et description](#oracle-b4-a046)
 
 P2B-CAT-06 · [P2A-10130](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/ask_operator.go#L32-L93) · [B2-M06 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/ask_operator.go#L32-L93)
 
@@ -701,7 +701,7 @@ P2B-CAT-06 · [P2A-10130](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Fournisseur d’orchestration. Seed auto, avec ajout reporter à la création du reporter. Réinitialisation déclarée par auto. Évolution déclarée des liaisons ou du schéma par auto par seedAutoDefaultBindings ; refresh defaults ; reporter ajouté. Absence de tâche ou de store renvoyée avant projection. Vue sans instantané transactionnel démontré.
 
-**Assertions et limites.** La fixture d’agrégation et la liaison du Reporter ne qualifient pas la visibilité ou la lignée réelle du graphe intertâches. Appuis à leur portée : [B4-A006](#oracle-b4-a006), [B2-A08](#oracle-b2-a08).
+**Assertions et limites.** Les appuis se limitent à l’agrégation sur données de fixture et à la liaison du Reporter dans son scénario de fixture. La visibilité et la lignée effectives du graphe intertâches restent hors de ces assertions. [B4-A006 · Agrégation et bornes](#oracle-b4-a006) · [B2-A08 · Liaison du Reporter en fixture](#oracle-b2-a08)
 
 P2B-CAT-15 · [P2A-10139](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/orchestration.go#L404-L410) · [B2-M15 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/orchestration.go#L404-L410)
 
@@ -714,7 +714,7 @@ P2B-CAT-15 · [P2A-10139](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Fournisseur d’orchestration. Seed auto, avec ajout reporter à la création du reporter. Réinitialisation déclarée par auto. Évolution déclarée des liaisons ou du schéma par auto par seedAutoDefaultBindings ; refresh defaults ; reporter ajouté. Les erreurs de résolution et de lecture du wrapper et du handler local sont propagées.
 
-**Assertions et limites.** Les projections et refus d’appui sont ciblés. Ils ne qualifient pas tous les prédicats de délégation et d’accès au contenu. Appuis à leur portée : [B4-A059](#oracle-b4-a059), [A06-01](#oracle-a06-01), [B2-A08](#oracle-b2-a08).
+**Assertions et limites.** Les appuis couvrent des projections du store, un refus générique du wrapper et un scénario de preuve en fixture. La couverture des prédicats de délégation et d’accès au contenu reste partielle. [B4-A059 · Projection du store](#oracle-b4-a059) · [A06-01 · Refus du wrapper](#oracle-a06-01) · [B2-A08 · Scénario de preuve](#oracle-b2-a08)
 
 P2B-CAT-16 · [P2A-10140](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/orchestration.go#L464-L474) · [B2-M16 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/orchestration.go#L464-L474)
 
@@ -762,7 +762,7 @@ P2B-CAT-19 · [P2A-10143](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Seed et instances directes : planner. Réinitialisation déclarée par seed métier. Une erreur de lookup ou callback remonte. Intentions héritées non mutables à ce point d’appel.
 
-**Assertions et limites.** Le refus transversal de wrapper ne prouve pas la remise du signal ou l’arrêt du travail. Appuis à leur portée : [A06-01](#oracle-a06-01).
+**Assertions et limites.** L’appui couvre le refus transversal du wrapper. La remise du signal et l’arrêt effectif du travail exigent chacun un appui distinct. [A06-01 · Refus du wrapper](#oracle-a06-01)
 
 P2B-CAT-25 · [P2A-10149](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools.go#L2432-L2455) · [B2-M25 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools.go#L2432-L2455)
 
@@ -775,7 +775,7 @@ P2B-CAT-25 · [P2A-10149](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Seed et instances directes : planner, worker. Réinitialisation déclarée par seed métier. Le résultat vide peut décrire absence de lease, contexte non résolu ou garde désactivée. Le flag reste distinct de l’exposition du nom.
 
-**Assertions et limites.** Le statut affiché, le seed et le rafraîchissement du heartbeat ont des oracles séparés. Le seed ne fait aucune réservation. Appuis à leur portée : [B5-A001](#oracle-b5-a001), [B5-A002](#oracle-b5-a002), [B5-A012](#oracle-b5-a012).
+**Assertions et limites.** Les appuis sur le statut affiché, le seed et le rafraîchissement du heartbeat sont distincts. Le seed établit une déclaration et ne réserve aucun bail. Le test du rafraîchissement repose sur une horloge de fixture. [B5-A001 · Vue du statut](#oracle-b5-a001) · [B5-A002 · Déclaration au seed](#oracle-b5-a002) · [B5-A012 · Rafraîchissement en fixture](#oracle-b5-a012)
 
 P2B-CAT-27 · [P2A-10151](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools.go#L2820-L2858) · [B2-M27 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools.go#L2820-L2858)
 
@@ -788,7 +788,7 @@ P2B-CAT-27 · [P2A-10151](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Seed worker et pentest avec rattrapage des liaisons et réparation de schéma. Les deux compositions gardent l’exigence du store et du contexte. Visibilité et classement n’accordent pas de droit de lecture ni de garantie de déchiffrement. L’autorité de confiance et ses contrôles restent en 09.
 
-**Assertions et limites.** La réparation du schéma et la vue opérateur masquée n’assertent pas la confidentialité du résultat agent sur toutes les voies. Appuis à leur portée : [B2-A01](#oracle-b2-a01), [B2-A02](#oracle-b2-a02), [B2-A03](#oracle-b2-a03).
+**Assertions et limites.** La lecture du schéma, sa réparation et le masquage de la vue opérateur relèvent d’oracles distincts. La confidentialité de la projection agent sur l’ensemble de ses voies reste hors de ces assertions. [B2-A01 · Lecture du schéma](#oracle-b2-a01) · [B2-A02 · Réparation en fixture](#oracle-b2-a02) · [B2-A03 · Masquage de la vue opérateur](#oracle-b2-a03)
 
 P2B-CAT-34 · [P2A-10158](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools_creds.go#L63-L86) · [B2-M34 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools_creds.go#L63-L86)
 
@@ -853,7 +853,7 @@ P2B-CAT-39 · [P2A-10163](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Fournisseur d’orchestration. Seed auto. Réinitialisation déclarée par auto. Évolution déclarée des liaisons ou du schéma par auto par seedAutoDefaultBindings ; refresh defaults. L’assertion couvre le cycle de file et la barrière moteur, sans confirmer la fermeture de toutes les ressources.
 
-**Assertions et limites.** La sortie de file, la persistance et le mode de la tâche en file ne démontrent pas l’arrêt de toutes les ressources en cours. Appuis à leur portée : [P2B-O42](#oracle-p2b-o42).
+**Assertions et limites.** Sur une tâche en file de fixture, l’oracle porte sur la pause du moteur, la sortie de file, la persistance et la préservation du mode. L’arrêt de toutes les ressources en cours reste hors de ce périmètre. [P2B-O42 · Pause d’une tâche en file](#oracle-p2b-o42)
 
 P2B-CAT-42 · [P2A-10166](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/orchestration.go#L385-L401) · [B2-M42 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/orchestration.go#L385-L401)
 
@@ -866,7 +866,7 @@ P2B-CAT-42 · [P2A-10166](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Seed worker et pentest, dont le rattrapage de liaisons. Une composition de secours en chat peut exposer le nom sans apporter le store de tâche nécessaire. L’écriture et la projection masquée de l’API opérateur appartiennent à des points d’entrée séparés. Confidentialité et autorisation restent du ressort de 09.
 
-**Assertions et limites.** La persistance en fixture exerce un upsert direct du store. Elle ne qualifie ni tous les contextes du ToolSet ni la validité externe d’un compte. Appuis à leur portée : [B2-A03](#oracle-b2-a03).
+**Assertions et limites.** Pour la persistance côté agent, l’oracle exerce directement l’upsert du store en fixture. Les contextes du ToolSet ne sont pas tous couverts. La validité externe d’un compte reste hors de l’oracle. [B2-A03 · Persistance et routes en fixture](#oracle-b2-a03)
 
 P2B-CAT-49 · [P2A-10173](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools_creds.go#L17-L60) · [B2-M49 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools_creds.go#L17-L60)
 
@@ -946,7 +946,7 @@ P2B-CAT-66 · [P2A-10190](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Fournisseur de plateforme. Seed auto. Réinitialisation déclarée par auto. Évolution déclarée des liaisons ou du schéma par auto par platformToolKeys ; refresh defaults. Périmètre borné à l’inventaire et aux contrôles défensifs pour cette capacité.
 
-**Assertions et limites.** Les fixtures portent sur configuration, masque, stockage et visibilité. Elles n’exercent pas la réussite d’un handler déclenché depuis le catalogue. Appuis à leur portée : [B3-A14](#oracle-b3-a14), [B4-A007](#oracle-b4-a007), [B4-A009](#oracle-b4-a009).
+**Assertions et limites.** L’oracle de route porte sur le masque, celui du store sur la définition persistée et sa visibilité, et celui de l’enveloppe sur la protection et les refus en fixture. La réussite d’un handler déclenché depuis le catalogue reste hors de ces assertions. [B3-A14 · Masque](#oracle-b3-a14) · [B4-A007 · Stockage et visibilité](#oracle-b4-a007) · [B4-A009 · Enveloppe](#oracle-b4-a009)
 
 P2B-CAT-08 · [P2A-10132](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/platform_tools.go#L174-L237) · [B2-M08 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/platform_tools.go#L174-L237)
 
@@ -959,7 +959,7 @@ P2B-CAT-08 · [P2A-10132](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Fournisseur de plateforme. Seed auto. Réinitialisation déclarée par auto. Évolution déclarée des liaisons ou du schéma par auto par platformToolKeys ; refresh defaults. Périmètre borné à l’inventaire et aux contrôles défensifs pour cette capacité.
 
-**Assertions et limites.** La santé du store est assertée après opérations simulées. La création du serveur, la découverte et son montage live ne sont pas prouvés par cette fixture. Appuis à leur portée : [B3-A10](#oracle-b3-a10).
+**Assertions et limites.** L’oracle porte sur la santé mémorisée par le store après des opérations simulées. Le contrat de création, la découverte et le montage sur une connexion réelle restent hors de cette fixture. [B3-A10 · Santé persistée](#oracle-b3-a10)
 
 P2B-CAT-09 · [P2A-10133](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/platform_tools.go#L317-L379) · [B2-M09 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/platform_tools.go#L317-L379) · [A06-RV0136](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/platform_tools.go#L329-L395)
 
@@ -972,7 +972,7 @@ P2B-CAT-09 · [P2A-10133](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Fournisseur de plateforme, seed et réinitialisation Auto, refresh des clés de plateforme. L’assertion de gestion de ressources ne force pas l’échec du nettoyage et n’atteste aucun chargement immédiat.
 
-**Assertions et limites.** Le répertoire temporaire établit les effets de fichier et des refus choisis. Aucun chargement de skill ni échec du rollback best effort n’est forcé. Appuis à leur portée : [B4-A005](#oracle-b4-a005).
+**Assertions et limites.** L’oracle du handler sur répertoire temporaire porte sur les effets de fichier et certains refus. Le chargement de la skill et le cas d’échec du nettoyage best effort restent hors de ce scénario. [B4-A005 · Effets de fichier en fixture](#oracle-b4-a005)
 
 P2B-CAT-10 · [P2A-10134](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/platform_tools.go#L84-L128) · [B2-M10 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/platform_tools.go#L84-L128) · [A06-RV0132](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/platform_tools.go#L84-L128)
 
@@ -1022,7 +1022,7 @@ P2B-CAT-40 · [P2A-10164](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Fournisseur de plateforme. Seed auto. Réinitialisation déclarée par auto. Évolution déclarée des liaisons ou du schéma par auto par platformToolKeys ; refresh defaults. Périmètre borné à l’inventaire et aux contrôles défensifs pour cette capacité.
 
-**Assertions et limites.** Les prédicats de CRUD, de protection de l’enveloppe et de masquage demeurent distincts de l’exécution ultérieure. Appuis à leur portée : [B3-A14](#oracle-b3-a14), [B4-A007](#oracle-b4-a007), [B4-A009](#oracle-b4-a009).
+**Assertions et limites.** Les oracles portent séparément sur le masquage à la surface de route, la modification de la définition au store et la protection de l’enveloppe persistée. L’exécution ultérieure et les garanties globales de confidentialité ont leur propre périmètre de qualification. [B3-A14 · Masque](#oracle-b3-a14) · [B4-A007 · Modification au store](#oracle-b4-a007) · [B4-A009 · Enveloppe](#oracle-b4-a009)
 
 P2B-CAT-61 · [P2A-10185](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/platform_tools.go#L174-L264) · [B2-M61 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/platform_tools.go#L174-L264)
 
@@ -1035,7 +1035,7 @@ P2B-CAT-61 · [P2A-10185](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Fournisseur de plateforme. Seed auto. Réinitialisation déclarée par auto. Évolution déclarée des liaisons ou du schéma par auto par platformToolKeys ; refresh defaults. Périmètre borné à l’inventaire et aux contrôles défensifs pour cette capacité.
 
-**Assertions et limites.** La santé du store ne démontre ni renouvellement live ni modification d’une ligne lorsque l’identifiant est absent. Appuis à leur portée : [B3-A10](#oracle-b3-a10).
+**Assertions et limites.** L’oracle de santé concerne le store avec état simulé. Le renouvellement d’une connexion réelle et le cas d’un identifiant fourni sans ligne correspondante restent hors de cet oracle. [B3-A10 · Santé persistée](#oracle-b3-a10)
 
 P2B-CAT-63 · [P2A-10187](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/platform_tools.go#L317-L395) · [B2-M63 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/platform_tools.go#L317-L395) · [A06-RV0136](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/platform_tools.go#L329-L395)
 
@@ -1048,7 +1048,7 @@ P2B-CAT-63 · [P2A-10187](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Fournisseur de plateforme. Seed auto. Réinitialisation déclarée par auto. Évolution déclarée des liaisons ou du schéma par auto par platformToolKeys ; refresh defaults. La fixture de gestion jointe au dossier ne démontre ni ce scénario de panne précis ni le chargement immédiat.
 
-**Assertions et limites.** La fixture vérifie une écriture imbriquée et un refus de remontée. Elle n’asserte ni rollback des répertoires ni rechargement de la skill. Appuis à leur portée : [B4-A005](#oracle-b4-a005).
+**Assertions et limites.** En répertoire temporaire, l’oracle vérifie une écriture imbriquée et le refus d’un chemin remontant. Le rollback des répertoires et le rechargement de la skill restent hors de ces assertions. [B4-A005 · Écriture et refus en fixture](#oracle-b4-a005)
 
 P2B-CAT-64 · [P2A-10188](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/platform_tools.go#L130-L171) · [B2-M64 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/platform_tools.go#L130-L171) · [A06-RV0133](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/platform_tools.go#L130-L170)
 
