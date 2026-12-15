@@ -200,7 +200,7 @@ P2B-CAT-01 · [P2A-10125](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Le seed couvre mainagent et planner. La décomposition goals l’ajoute conditionnellement au store et à la tâche par montage direct. Réinitialisation déclarée par seed métier. Évolution déclarée des liaisons ou du schéma par description corrigée. Le test de gestion du scope et la frontière d’autorisation ont leur portée propre. Le résultat ne mesure pas l’activité sur les actifs.
 
-**Assertions et limites.** La présélection et le rattachement au scope de société sont deux cas de fixture distincts. Les erreurs indexées du lot restent partiellement couvertes. L’autorisation d’invocation relève de ses propres contrôles. [B2-A06 · Présélection](#oracle-b2-a06) · [B5-A008 · Rattachement au scope de société](#oracle-b5-a008)
+**Assertions et limites.** La présélection et le rattachement au scope de société sont deux cas de fixture distincts. Les erreurs indexées du lot sont décrites par lecture statique du handler et restent hors des assertions citées. L’autorisation d’invocation relève de ses propres contrôles. [B2-A06 · Présélection](#oracle-b2-a06) · [B5-A008 · Rattachement au scope de société](#oracle-b5-a008)
 
 P2B-CAT-05 · [P2A-10129](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools_insert.go#L501-L554) · [B2-M05 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools_insert.go#L501-L554)
 
@@ -349,7 +349,7 @@ P2B-CAT-04 · [P2A-10128](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Entrée.** Champ publié `id`.
 
-**Lecture du digest et de ses membres.** Le handler et `DigestMembers` effectuent des lectures malgré le classement du wrapper en écriture. La projection rend l’état, `body` et la liste des membres, avec `inherited` et `source_task_id` dans le cas de source directe. Une erreur de lecture des membres peut laisser une liste vide. Les refus peuvent être signalés par le champ JSON `error` du résultat ordinaire. Le dépliage ne matérialise pas la mutation attribuée historiquement par B2-M12.
+**Lecture du digest et de ses membres.** Le handler et `DigestMembers` effectuent des lectures malgré le classement du wrapper en écriture. La projection rend l’état, `body` et la liste des membres, avec `inherited` et `source_task_id` dans le cas de source directe. Une erreur de lecture des membres peut laisser une liste vide. Si le digest demandé est introuvable, le handler renvoie le champ JSON `error` dans le résultat ordinaire sans positionner `IsError`. Le dépliage ne matérialise pas la mutation attribuée historiquement par B2-M12.
 
 **Composition et portée.** Seed et instances directes pour mainagent et planner. Réinitialisation déclarée par seed métier. Cette vue borne la lecture locale. Les propriétés globales d’identité, de lignée et de cardinalité du graphe restent à réconcilier en 05. La production des digests, la compaction et la supersession relèvent du périmètre à étudier en 08. La restitution ne qualifie pas la conservation de tout le contexte. [Rattachement H02](#contrat-frontiere-014) · [Rattachement H04 à la production](#contrat-frontiere-092) · [Rattachement H04 aux erreurs](#contrat-frontiere-127)
 
@@ -366,7 +366,7 @@ P2B-CAT-12 · [P2A-10136](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** PlannerTools construit l’instance. Le seed force agents=[] et une migration retire planner. Le catalogue peut la lier à nouveau. Réinitialisation déclarée par seed métier. Évolution déclarée des liaisons ou du schéma par unbindGoalMetDefault. La liste locale est bornée à 1 000. Le montage éventuel par binding et le traitement de la décision de clôture restent indépendants.
 
-**Assertions et limites.** La garde de qualité est exercée avec des justificatifs de fixture et le refus du wrapper a son propre oracle. La qualification des états du graphe reste partielle et l’arrêt effectif du run reste hors de ces assertions. [B4-A051 · Garde en fixture](#oracle-b4-a051) · [A06-01 · Refus du wrapper](#oracle-a06-01)
+**Assertions et limites.** L’oracle de la garde de découverte porte sur les cas de justificatifs de fixture. Le refus générique du wrapper a son propre oracle. Les transitions d’état du graphe et l’arrêt effectif du run restent hors de ces assertions. [B4-A051 · Garde en fixture](#oracle-b4-a051) · [A06-01 · Refus du wrapper](#oracle-a06-01)
 
 P2B-CAT-20 · [P2A-10144](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools.go#L1689-L1718) · [B2-M20 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/agent/tools.go#L1689-L1718)
 
@@ -718,7 +718,7 @@ P2B-CAT-15 · [P2A-10139](https://github.com/JN13012/ARTEX/blob/becc47a58fa88592
 
 **Composition et portée.** Fournisseur d’orchestration. Seed auto, avec ajout reporter à la création du reporter. Réinitialisation déclarée par auto. Évolution déclarée des liaisons ou du schéma par auto par seedAutoDefaultBindings ; refresh defaults ; reporter ajouté. Les erreurs de résolution et de lecture du wrapper et du handler local sont propagées.
 
-**Assertions et limites.** Les appuis couvrent des projections du store, un refus générique du wrapper et un scénario de preuve en fixture. La couverture des prédicats de délégation et d’accès au contenu reste partielle. [B4-A059 · Projection du store](#oracle-b4-a059) · [A06-01 · Refus du wrapper](#oracle-a06-01) · [B2-A08 · Scénario de preuve](#oracle-b2-a08)
+**Assertions et limites.** Les appuis couvrent des projections du store, un refus générique du wrapper et un scénario de preuve en fixture. Les conditions propres à cette voie de délégation et d’accès au contenu sont établies par lecture statique et restent hors des assertions citées. [B4-A059 · Projection du store](#oracle-b4-a059) · [A06-01 · Refus du wrapper](#oracle-a06-01) · [B2-A08 · Scénario de preuve](#oracle-b2-a08)
 
 P2B-CAT-16 · [P2A-10140](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/orchestration.go#L464-L474) · [B2-M16 — passage de contrat](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/orchestration.go#L464-L474)
 
