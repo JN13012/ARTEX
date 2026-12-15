@@ -34,6 +34,11 @@ Les états C, P, NE et NA, les dénominateurs et les portées L1–L5 relèvent 
 unités d’origine. Une preuve, une observation, une assertion et un résultat
 exécuté portent des qualifications distinctes.
 
+Interpréter les relations historiques du maître avec les dispositions
+correctives et le canonique propriétaire. L’[extrait V10](../06_TOOLS/traceability/V10.csv)
+conserve ainsi les relations invalidées et leurs dispositions à côté des
+appuis de la [clause corrigée](../06_TOOLS/TOOLS.md#clause-024).
+
 ## Consultation et intégrité
 
 Commencer avec le catalogue, le manifeste ou le canonique propriétaire. Utiliser
@@ -42,13 +47,25 @@ CSV de données**, en excluant l’en-tête. Une cellule multiligne occupe plusi
 lignes physiques. Une recherche par ID peut parcourir plusieurs partitions.
 Les manifestes donnent l’ordre, les empreintes, le schéma et les plages.
 
+Le pilote a validé les [neuf parcours Browser de R5.4-C](../../../methodology/R5_4_CAS_BROWSER.md)
+sur la révision publiée. Un traitement programmatique distant peut parcourir
+toutes les partitions d’un registre épinglé, si l’accès à leur contenu est
+disponible. Restituer seulement les enregistrements et les comptes utiles au
+contexte conversationnel. Une recherche GitHub indexée sans résultat ne
+démontre pas l’absence d’un identifiant. Pour établir une absence, vérifier
+le sélecteur exact sur toutes les partitions pertinentes et indiquer celles
+qui restent inaccessibles ou non lues.
+
+La commande locale `lookup` donne un aperçu borné à 300 caractères par
+champ. Pour restituer un champ complet, lire l’enregistrement CSV à sa
+coordonnée source.
+
 Chaque partition répète l’en-tête d’origine. La reconstruction garde le premier
 en-tête, enlève celui des partitions suivantes et conserve leurs octets dans
 l’ordre. Les registres de plus de 8 000 000 octets visent des partitions de
-6 000 000 octets. La dernière peut être plus courte. Le partitionnement
-préserve les enregistrements et garde les frontières des partitions fermées
-lors d’un ajout en fin d’index. L’accessibilité de ces tailles via Browser reste
-à mesurer en R5.4-C. Voir les [cas de consultation](../../../methodology/R5_4_CAS_BROWSER.md).
+6 000 000 octets. La dernière peut être plus courte. Le partitionnement validé
+conserve les enregistrements complets, sans troncature. Lors d’un ajout en fin
+d’index, les frontières des partitions fermées sont conservées.
 
 Les références portables `work:`, `historical-downloads:` et
 `fixture-checkout:` identifient les racines locales des copies sources.
