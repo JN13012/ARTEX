@@ -1,0 +1,4 @@
+ref_maitre,rang_maitre,id,type,relation,source,cible,id_origine,registre_origine,rang_origine,sha256_piece_origine,commit,chemin,blob,ligne_debut,ligne_fin,passage_historique,url_historique,qualification_origine,qualification_effective,disposition_corrective,repere_correctif
+04-maitre,4916,P-R-E069,PREUVE,,,,,,,,becc47a58fa8859274a9fcd5cd9e599173f5445b,server/task_archives.go,daca52f9ab35f36a9707af3e040961f02d2cfe3b,439,463,9a65efec2529671693d72b81,https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/task_archives.go#L439-L463,,P,,
+04-maitre,12047,R-E069,PROVENANCE,,,,R-E069,RECONCILIATION_A.csv,,,,server/task_archives.go,daca52f9ab35f36a9707af3e040961f02d2cfe3b,439,463,,https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/task_archives.go#L439-L463,,,,
+04-maitre,46227,L-db37a4ebd8a558f7e329b7c7,LIEN,DESTINATION,R-E069,P-R-E069,,,,,,,,,,,,,,,

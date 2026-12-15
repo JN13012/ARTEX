@@ -40,6 +40,8 @@ Vérifier l’état du dépôt et le périmètre du jalon avant toute modificati
 
 Les études externes éclairent la conception. Les décisions validées pour Argos figurent dans les documents principaux.
 
+Suivre la [politique de consultation sélective ARTEX](docs/research/references/artex/README.md#consultation-des-études-et-registres) selon le mandat. Limiter les lectures de registres volumineux aux entrées utiles et garder les sorties programmatiques bornées.
+
 Toute consultation d’un dépôt externe pour la recherche passe exclusivement
 par l’intégration GitHub distante en lecture seule. Le clonage, le
 téléchargement et l’extraction locale de sources, l’installation d’outillage

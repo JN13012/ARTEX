@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "registry": "RESEARCH_FILES",
+  "owner": "artex",
+  "source_ref": "index-files",
+  "reference_sha256": "e8085242dbceba43985ab79455e0a01fb452fd7a931e6eb57425fec871fc92ae",
+  "representation": "index dérivé",
+  "delimiter": ",",
+  "transformations": [],
+  "encoding": "utf-8",
+  "schema": [
+    "etude",
+    "source_ref",
+    "id_source",
+    "unite",
+    "depot",
+    "corpus_source",
+    "commit",
+    "chemin",
+    "blob",
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "responsabilite",
+    "passage",
+    "preuve",
+    "perimetre",
+    "limite",
+    "qualification",
+    "rang_index_origine",
+    "instantane_origine",
+    "repere_actuel",
+    "acces_preuve"
+  ],
+  "representation_sha256": "13bb0d8a61c487fc6750c329a41be68648821f28c7ed67c742360f1605257ea1",
+  "bytes": 16042985,
+  "coordinates": "1-based CSV data records; physical lines differ for multiline cells",
+  "header_policy": "repeat_verbatim",
+  "reconstruction": "Keep the first header verbatim. Strip exactly the first CSV record from subsequent partitions and concatenate in manifest order.",
+  "target_bytes": 6000000,
+  "partitions": [
+    {
+      "file": "part-0001.csv",
+      "first_record": 1,
+      "last_record": 11120,
+      "records": 11120,
+      "bytes": 5998858,
+      "sha256": "9245f91e2db4641ca19063d0750be845961389f17cbe66248b03cacc8e28b621"
+    },
+    {
+      "file": "part-0002.csv",
+      "first_record": 11121,
+      "last_record": 17615,
+      "records": 6495,
+      "bytes": 5999896,
+      "sha256": "77253db5459d7512bc336e90c3e7bc8780bb392b269e11d8298591198528e553"
+    },
+    {
+      "file": "part-0003.csv",
+      "first_record": 17616,
+      "last_record": 25488,
+      "records": 7873,
+      "bytes": 4044659,
+      "sha256": "3fb8db1958b8c24bece3c4ac2b72dc45ece39b7cab930d3c636da74b05112642"
+    }
+  ],
+  "records": 25488
+}

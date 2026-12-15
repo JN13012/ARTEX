@@ -34,15 +34,32 @@ périmètres, les preuves et les limites.
 | 11 | [BENCHMARKS.md](11_BENCHMARKS/BENCHMARKS.md) | À auditer | Tests, corpus d’évaluation, métriques et limites de qualification. |
 | 12 | [RECOMMENDATIONS.md](12_RECOMMENDATIONS/RECOMMENDATIONS.md) | À consolider après ARTEX_DIFF | Synthèse des enseignements et décisions proposées pour Argos V2. |
 
-<a id="archives-etude-06"></a>
-### Accès aux archives de l’étude 06
+## Consultation des études et registres
 
-La remise terminale est conservée hors Git dans
-`/home/cyber/work/argos-research/06_TOOLS/terminale/P4-FIX.zip`
+- **Développement.** Partir des spécifications, décisions, contrats et de l’[architecture cible Argos](../../../ARCHITECTURE.md).
+- **Conception.** Ouvrir les canoniques des études qui portent les responsabilités concernées.
+- **Recherche.** Consulter les canoniques, sources épinglées et [registres cumulatifs](registers/README.md) selon le mandat et l’étape de recherche.
+- **Audit.** Suivre les sélecteurs vers le registre propriétaire, les validations et les pièces de `traceability/`.
+
+Chercher un identifiant, une population ou une plage avant d’ouvrir un grand registre. Le traitement CSV peut lire toutes les entrées, avec une sortie bornée. Le contexte conversationnel reçoit les seuls enregistrements nécessaires. Le [catalogue](registers/RESEARCH_SOURCES.csv) indique l’origine, la portée et la représentation de chaque source.
+
+| Étude | Accès aux pièces de traçabilité |
+|---|---|
+| 01 | Annexes du [canonique](01_ARCHITECTURE/ARCHITECTURE.md). |
+| 02 | [Matrices et registre des composants](02_COMPONENTS/traceability/registers/). |
+| 03 | [Registres propriétaires](03_NORMA_SDK/traceability/registers/) et [validation C4](03_NORMA_SDK/traceability/VALIDATION_C4.md). |
+| 04 | [Maître partitionné](04_AGENT_ARCHITECTURE/traceability/registers/RECONCILIATION_CONSOLIDATED/MANIFEST.json), [validation différentielle](04_AGENT_ARCHITECTURE/traceability/VALIDATION_DIFFERENTIELLE.md) et [extrait VAL-04-026](04_AGENT_ARCHITECTURE/traceability/VAL-04-026.csv). |
+| 06 | [Maître partitionné](06_TOOLS/traceability/registers/RECONCILIATION_CONSOLIDATED/MANIFEST.json), [validation terminale](06_TOOLS/traceability/VALIDATION_TERMINALE.md) et [extrait V10](06_TOOLS/traceability/V10.csv). |
+
+<a id="archives-etude-06"></a>
+### Accès au registre et à la remise d’origine de 06
+
+La remise terminale originale est conservée localement sous
+`argos-research/06_TOOLS/terminale/P4-FIX.zip`
 (SHA-256 `1079bcfa84af727ca868937bbfcdc8e2c7b65502f3962ab868bc41d76596aecf`).
 Elle contient `P4-FIX/RECONCILIATION_CONSOLIDATED.csv`, le registre des preuves et
 assertions, et `P4-FIX/BILAN_P3.md`, le bilan des populations et arbitrages.
-Les validations sont conservées dans `06_TOOLS/validations/`.
+La [copie du bilan](06_TOOLS/traceability/BILAN_P3.md) et le [bilan correctif](06_TOOLS/traceability/BILAN_P4_FIX.md) accompagnent la validation terminale. Le manifeste du maître versionné décrit les transformations de coordonnées locales.
 
 Le SHA-256 du TOOLS original validé et conservé dans le ZIP est
 `33493f45b679c29c32da1980e119f520b5427adf0fb0a3722259c262a5d97b62`.
