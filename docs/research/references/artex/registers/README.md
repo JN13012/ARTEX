@@ -112,7 +112,7 @@ logique `RESEARCH_FILES` ou `RESEARCH_TRANSFERS`. La colonne historique
 préserve les lignes historiques, vérifie les jointures et ajoute les
 observations inédites en fin d’index. Une remise brute de schéma nouveau
 demande un adaptateur validé. La revue de l’export s’effectue avant
-l’intégration de la clôture, selon la méthode P5. R7 en précisera les modalités.
+l’intégration de la clôture, selon la [phase P5 de la méthode](../../../methodology/METHODOLOGIE_P0_P5.md#9-p5--publication-maintenance-et-clôture).
 
 Comparer le bilan différentiel, contrôler les références, puis intégrer
 seulement les fichiers revus de la sortie dans leur emplacement ARTEX.

@@ -25,12 +25,33 @@ d’ARTEX et de Norma sont définitivement révoquées.
 Les agents ne peuvent accorder aucune exception. La maintenance d’Argos et
 la consultation des documents historiques assainis restent autorisées.
 
-1. Cadrer les objectifs, les révisions, les périmètres et les preuves attendues.
-2. Mener deux investigations indépendantes.
-3. Réaliser deux audits croisés.
-4. Consolider les résultats, conditions, exceptions, invariants, limites et preuves.
-5. Soumettre les points déterminants à une validation indépendante ciblée.
-6. Publier les résultats validés.
+1. **P0 — Cadrage.** Définir les familles de responsabilités, la profondeur
+   attendue, les populations à couvrir, les révisions, les preuves et les
+   critères de passage.
+2. **P1 — Investigations.** Mener deux investigations indépendantes et
+   complémentaires sur le même périmètre significatif, puis geler les remises.
+3. **P2 — Audits croisés.** Mener deux audits réciproques des remises gelées,
+   vérifier les rapprochements aux preuves d’origine et arbitrer les écarts
+   significatifs avant P3.
+4. **P3 — Consolidation.** Construire le document canonique et vérifier la
+   conservation des connaissances significatives, notamment des conditions,
+   exceptions, invariants, limites et preuves.
+5. **P4 — Validation indépendante.** En **P4-I**, reconstruire des contrats
+   représentatifs à partir du canonique dans une nouvelle session indépendante
+   de la consolidation, puis geler le jugement. En **P4-II**, confronter le
+   canonique et le jugement gelé aux preuves ciblées, puis revalider les
+   corrections et leurs dépendances affectées.
+6. **P5 — Publication et clôture.** Préparer le canonique validé, les registres
+   et les index, vérifier la remise et obtenir l’autorisation Git avant
+   publication.
+
+Voir la [méthode P0–P5](methodology/METHODOLOGIE_P0_P5.md), les
+[modèles de mandats et de remises](methodology/MODELES_MANDATS_ET_REMISES.md)
+ainsi que la [décision R6.4](methodology/R6_4_DECISION_VALIDEE.md) et son
+[verdict argumenté](methodology/R6_4_VERDICT_PROPOSE.md), le
+[bilan R7.1](methodology/R7_1_CLOTURE.md) et les décisions
+[R7.2](methodology/R7_2_DECISIONS_VALIDEES.md) et
+[R7.4](methodology/R7_4_DECISION_VALIDEE.md).
 
 Les étapes documentaires intermédiaires se justifient par un besoin démontré.
 Une insuffisance significative peut donner lieu à des corrections
