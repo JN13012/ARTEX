@@ -1,0 +1,85 @@
+{
+  "entries": [
+    {
+      "ref": "05-maitre",
+      "kind": "register",
+      "owner": "05_DOUBLE_GRAPH",
+      "path": "argos-research/05_DOUBLE_GRAPH/terminale/ATROX_05_DOUBLE_GRAPH_CANDIDATE_GELE.zip",
+      "member": "RECONCILIATION_CONSOLIDATED.csv",
+      "sha256": "59e1c41b1e2025c973343a6f96275f80e727f414803dc1572896bcdf638f91ef",
+      "name": "RECONCILIATION_CONSOLIDATED",
+      "selector": "id",
+      "bytes": 7057159,
+      "schema": [
+        "id",
+        "type",
+        "axes",
+        "responsabilite",
+        "ancre_tools",
+        "registre",
+        "fichier",
+        "sha256_fichier",
+        "rang",
+        "id_origine",
+        "donnees_source_json",
+        "depot",
+        "commit",
+        "chemin",
+        "blob",
+        "symbole",
+        "ligne_debut",
+        "ligne_fin",
+        "passage",
+        "url",
+        "mode_lecture",
+        "relation",
+        "source_id",
+        "cible_id",
+        "qualification_origine",
+        "qualification_effective",
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5",
+        "disposition",
+        "motif",
+        "limite",
+        "destination",
+        "conditions",
+        "constat",
+        "oracle",
+        "niveau",
+        "univers",
+        "unite",
+        "denominateur",
+        "c",
+        "p",
+        "ne",
+        "na"
+      ],
+      "records": 9693
+    }
+  ],
+  "containers": {
+    "argos-research/05_DOUBLE_GRAPH/terminale/ATROX_05_DOUBLE_GRAPH_CANDIDATE_GELE.zip": "6a2085f91c36954ffb9dbfa952760f5a0452fa334597db8a31ae52fab709cc4c"
+  },
+  "index_additions": [
+    {
+      "ref": "05-research_files",
+      "registry": "RESEARCH_FILES",
+      "path": "argos/docs/research/references/artex/05_DOUBLE_GRAPH/traceability/RESEARCH_FILES_05.csv",
+      "sha256": "5b5b1354b440118433ef0f6ea4962f83e99c61c64f72bcacc020d22ca9771a59",
+      "bytes": 178802,
+      "records": 361
+    },
+    {
+      "ref": "05-research_transfers",
+      "registry": "RESEARCH_TRANSFERS",
+      "path": "argos/docs/research/references/artex/05_DOUBLE_GRAPH/traceability/RESEARCH_TRANSFERS_05.csv",
+      "sha256": "da299a4c233c25310cbf6a2da4213cb69a09fbd99a933d4ea23097ec9d878225",
+      "bytes": 278325,
+      "records": 319
+    }
+  ]
+}

@@ -236,16 +236,16 @@ Ordre de travail retenu pour la campagne, ajustable selon les découvertes. Les 
 | 02 | [COMPONENTS.md][components] | Clôturé sur le plan documentaire — étude statique ([publication][publication-components]) | Inventaire transversal, responsabilités, contrats et maturité. |
 | 03 | [NORMA_SDK.md][sdk], [NORMA_SDK_INTEGRATION.md][sdk-integration] et [NORMA_SDK_DIFF.md][sdk-diff] | Clôturé sur le plan documentaire — étude statique ([publication][publication-sdk]) | SDK natif, intégration ARTEX, différences de révisions et limites de preuve. |
 | 04 | [AGENT_ARCHITECTURE.md][agents] | Clôturé sur le plan documentaire — étude statique | Responsabilités agentiques, interfaces et cycle de vie. |
-| 05 | [DOUBLE_GRAPH.md][graph] | Prochaine étude | Modèle relationnel, intégrité des relations et couverture. |
+| 05 | [DOUBLE_GRAPH.md][graph] | Clôturée à portée documentaire statique | Modèle relationnel, intégrité des relations et couverture. |
 | 06 | [TOOLS.md][tools] | Validée pour publication à portée statique locale | Interfaces, métadonnées, formats, provenance et intégrations. |
-| 07 | [KNOWLEDGE_AND_SKILLS.md][knowledge] | À auditer | Référentiels, consultation, formats et ressources documentaires. |
+| 07 | [KNOWLEDGE_AND_SKILLS.md][knowledge] | Prochaine étude | Référentiels, consultation, formats et ressources documentaires. |
 | 08 | [MEMORY_AND_LESSONS.md][memory] | À auditer | Contexte, mémoire, persistance, compaction et enseignements. |
 | 09 | [EXECUTION_AND_TRUST.md][trust] | À auditer | Autorisation, isolation, confidentialité et frontières de confiance. |
 | 10 | [OBSERVABILITY_LIFECYCLE.md][obs] | À auditer | Activité, preuves, archives, cohérence et rétention. |
 | 11 | [BENCHMARKS.md][bench] | À auditer | Tests, assertions, protocoles et limites des résultats. |
 | 12 | [RECOMMENDATIONS.md][reco] | À consolider après ARTEX_DIFF | Enseignements pour Argos V2, décisions proposées et limites. |
 
-**Avancement des études techniquement clôturées : 5/12 (41,7 %).**
+**Avancement des études techniquement clôturées : 6/12 (50 %).**
 [ARTEX_DIFF][artex-diff] est prévu entre les études 11 et 12, hors numérotation.
 La consolidation finale des index est une opération distincte, également hors décompte.
 La [copie historique COMPONENTS_V0.md][components-v0] et la
@@ -272,7 +272,7 @@ L1 = C pour l'inventaire global des arbres épinglés. Dans les lignes thématiq
 | COV-003 | Assemblage et configuration : A `cmd/`, `config/`, `server/` | P | P | P | NE | NE | [§7.1][a7], [§11][a11] : responsabilités, démarrage et configuration. | COMPONENTS, AGENT_ARCHITECTURE | [AB-02](../references/artex/02_COMPONENTS/COMPONENTS.md#ab-02) et [AB-03.02](../references/artex/02_COMPONENTS/COMPONENTS.md#ab-03-02) — assemblage, runtime et admission. [Compositions hôtes][sdk-integration] — montage par rôle et conditions de configuration. |
 | COV-004 | SDK et frontière hôte : N packages SDK, exemples ; A `agent/`, `server/` | P | P | P | P | NE | [§6][a6] : onze imports directs, répartition des responsabilités, activation conditionnelle. | NORMA_SDK, COMPONENTS | [AB-06](../references/artex/02_COMPONENTS/COMPONENTS.md#ab-06) et [AB-09](../references/artex/02_COMPONENTS/COMPONENTS.md#ab-09) — rôles de l’hôte et primitives du SDK. [Référence native][sdk], [distinction hôte/SDK][sdk-nx] et [oracles par révision][sdk-oracles]. |
 | COV-005 | Sessions, services agentiques et modèles : A `agent/`, `server/`, `llmpool/`, `sidequestion/` ; N `agentcore/`, `harness/`, `llm/` | P | P | P | P | NE | [§6][a6], [§7][a7], [§10][a10] : séparation des responsabilités et interfaces. | AGENT_ARCHITECTURE, NORMA_SDK | [AB-03](../references/artex/02_COMPONENTS/COMPONENTS.md#ab-03), [AB-06](../references/artex/02_COMPONENTS/COMPONENTS.md#ab-06) et [AB-09](../references/artex/02_COMPONENTS/COMPONENTS.md#ab-09) — cycle des engagements, services opérateur, sessions et fournisseurs. [Session native et terminaison][sdk-session] et [Side Questions et terminal][sdk-terminal] — assertions ciblées et conditions par format. |
-| COV-006 | État métier et couverture : A `db/`, `server/`, `agent/`, `enrich/` | P | P | P | NE | NE | [§8][a8] : autorités, tables représentatives et 19 migrations examinées. | DOUBLE_GRAPH | [AB-04](../references/artex/02_COMPONENTS/COMPONENTS.md#ab-04), [AX-LEDGER](../references/artex/02_COMPONENTS/COMPONENTS.md#ax-ledger) et [AX-TASK-OUTCOME](../references/artex/02_COMPONENTS/COMPONENTS.md#ax-task-outcome) — populations, provenance, mesure et politique d’accès. [Objets métier et supervision][sdk-metier] — autorités hôtes et limites des voies lues. |
+| COV-006 | État métier et couverture : A `db/`, `server/`, `agent/`, `enrich/` | P | P | P | P | NE | [§8][a8] : autorités, tables représentatives et 19 migrations examinées. [Oracles du 05](../references/artex/05_DOUBLE_GRAPH/DOUBLE_GRAPH.md#81-garanties-établies-statiquement-et-limites-de-leur-portée-dg-11) : assertions L4 ciblées. | DOUBLE_GRAPH | [AB-04](../references/artex/02_COMPONENTS/COMPONENTS.md#ab-04), [AX-LEDGER](../references/artex/02_COMPONENTS/COMPONENTS.md#ax-ledger) et [AX-TASK-OUTCOME](../references/artex/02_COMPONENTS/COMPONENTS.md#ax-task-outcome) — populations, provenance, mesure et politique d’accès. [Objets métier et supervision][sdk-metier] — autorités hôtes et limites des voies lues. |
 | COV-007 | Interfaces d'outils, ressources et MCP : A `agent/`, `server/`, `mcphttp/`, manifestes ; N `tool/`, `mcp/` | P | P | P | P | NE | [§5][a5], [§6][a6], [§10][a10] : contrats génériques et intégrations identifiés. | TOOLS, NORMA_SDK | [AB-06.02](../references/artex/02_COMPONENTS/COMPONENTS.md#ab-06-02) et [AB-09](../references/artex/02_COMPONENTS/COMPONENTS.md#ab-09) — interfaces hôtes, catalogue et primitives du SDK. [Registre et dispatch natifs][sdk-registre] et [ressources et MCP hôtes][sdk-mcp] — assertions ciblées de cycle de vie, conditions de montage et de transport. |
 | COV-008 | Connaissances et skills : A `knowledge/`, `skills/`, fichiers associés dans `agent/`, `server/`, `db/`, `scripts/` ; N `skill/` | P | P | P | NE | NE | [§9][a9] : référentiels, mécanismes de consultation et provenance. | KNOWLEDGE_AND_SKILLS | [AX-KNOW](../references/artex/02_COMPONENTS/COMPONENTS.md#ax-know), [AX-LESSONS](../references/artex/02_COMPONENTS/COMPONENTS.md#ax-lessons) et [AB-09](../references/artex/02_COMPONENTS/COMPONENTS.md#ab-09) — référentiels, enseignements et primitives de consultation. [Skills et ressources hôtes][sdk-mcp] — provenance, visibilité et activation conditionnelle. |
 | COV-009 | Contexte, mémoire, transcripts et enseignements : A `agent/`, `db/`, `server/` ; N `memory/`, `transcript/`, `compaction/`, `noa/`, `noaadapter/` | P | P | P | P | NE | [§6][a6], [§8][a8], [§9][a9] : mécanismes distincts, stockage et limites. | MEMORY_AND_LESSONS, NORMA_SDK | [AX-CONTEXT](../references/artex/02_COMPONENTS/COMPONENTS.md#ax-context), [AB-09](../references/artex/02_COMPONENTS/COMPONENTS.md#ab-09), [AB-10](../references/artex/02_COMPONENTS/COMPONENTS.md#ab-10) et [AX-LESSONS](../references/artex/02_COMPONENTS/COMPONENTS.md#ax-lessons) — contexte, mémoire, transcripts et reprise. [Transcripts et reconstruction][sdk-reprise] et [oracles par révision][sdk-oracles] — fidélité conditionnelle et réserves NOA. |
@@ -312,12 +312,13 @@ Cette liste est ouverte. Une lacune non identifiée n'est pas une garantie satis
 <a id="rec-05-06"></a>
 ### REC-05-06 — Continuité du graphe métier et des outils
 
-**État ouvert.** À réconcilier lors de la clôture de DOUBLE_GRAPH. Le §5 de
-`VALIDATION_TERMINALE.md`, conservé dans les [archives 06][archives-06],
-valide la portée statique locale de TOOLS. Les conclusions globales ci-dessous
-restent bornées jusque-là.
+**Rapprochement documentaire publié.** Les dispositions des six familles
+figurent dans le [canonique 05, §8.2](../references/artex/05_DOUBLE_GRAPH/DOUBLE_GRAPH.md#82-réconciliation-rec-05-06-et-cov-006).
+Le §5 de `VALIDATION_TERMINALE.md`, conservé dans les [archives 06][archives-06],
+établit la portée statique locale de TOOLS. Les limites globales du tableau
+restent applicables.
 
-| Responsabilité commune | Clause 06 et appui | Limite à réconcilier en 05 |
+| Responsabilité commune | Clause 06 et appui | Limite maintenue |
 | --- | --- | --- |
 | Identités d’actifs, scopes et backlog | [add_task_scope](../references/artex/06_TOOLS/TOOLS.md#outil-add-task-scope), P2A-10129 et B2-M05. [Liens task-assets](../references/artex/06_TOOLS/TOOLS.md#clause-146), [voie opérateur](../references/artex/06_TOOLS/TOOLS.md#clause-308), B4-C051. | L’écriture locale ou la sélection d’actifs ne qualifie pas le scope global ni le backlog hérité. |
 | Lignée locale, directe et héritée | [Attribution des liens](../references/artex/06_TOOLS/TOOLS.md#clause-146), [agrégat avec sources](../references/artex/06_TOOLS/TOOLS.md#clause-322) et [projections DTO](../references/artex/06_TOOLS/TOOLS.md#clause-a-13514), P2A-13514. | Vérifier les identités et sources des liens, leur cardinalité et la sémantique de l’héritage. |
@@ -326,11 +327,14 @@ restent bornées jusque-là.
 | Coverage Ledger et dénominateurs | [record_coverage](../references/artex/06_TOOLS/TOOLS.md#outil-record-coverage), P2A-10169 et B2-M45. [Agrégat et lecture des non-testés](../references/artex/06_TOOLS/TOOLS.md#clause-322), B4-C071. | Réconcilier les dénominateurs de tâche, d’actifs hérités et du graphe. Un résultat local ou une lacune de preuve ne démontre pas l’exhaustivité. |
 | Digests, migration de provenance et reconstruction | [expand_digest](../references/artex/06_TOOLS/TOOLS.md#outil-expand-digest), P2A-10136 et B2-M12. [Migration de provenance](../references/artex/06_TOOLS/TOOLS.md#clause-147), P2B-UNITE-A-A06-K170. | La lecture bornée et la dégradation de provenance ne reconstruisent pas les preuves manquantes. Vérifier la fidélité des identités et relations après synthèse. |
 
-La clôture de 05 doit documenter pour chaque famille la correspondance entre
-clauses locales et invariants du graphe, les contradictions établies et la
-portée des preuves. Les contrats locaux de 06 restent acquis sauf contradiction
-significative. La publication de TOOLS à sa portée statique locale peut précéder
-ce contrôle.
+Le [registre maître 05](../references/artex/05_DOUBLE_GRAPH/traceability/registers/RECONCILIATION_CONSOLIDATED.csv)
+conserve les 311 dispositions à leur grain d’origine. Elles préservent les
+contrats locaux de 06 et les réserves associées. La publication du 05 a été
+autorisée sans revue indépendante complète des apports A/B.
+
+COV-006 était P/P/P/NE/NE avant l’intégration du 05. L4 passe à P pour les
+assertions statiques effectivement étudiées. Les populations A et B conservent
+leurs dénominateurs propres. L5 reste NE.
 
 ### 6.2. Mise à jour après chaque étude validée
 

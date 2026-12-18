@@ -91,9 +91,10 @@ répertoire de préparation. `verify` compare le lot recalculé au dépôt par
 défaut. Les sorties de consultation sont bornées.
 
 ```bash
-python3 -B scripts/research/research_registers.py build --workspace <espace> --dry-run
-python3 -B scripts/research/research_registers.py build --workspace <espace> --output <sortie> --report <bilan.json>
-python3 -B scripts/research/research_registers.py verify --workspace <espace>
+additions=docs/research/references/artex/05_DOUBLE_GRAPH/traceability/REGISTER_ADDITIONS.json
+python3 -B scripts/research/research_registers.py build --workspace <espace> --additions "$additions" --dry-run
+python3 -B scripts/research/research_registers.py build --workspace <espace> --additions "$additions" --output <sortie> --report <bilan.json>
+python3 -B scripts/research/research_registers.py verify --workspace <espace> --additions "$additions"
 python3 -B scripts/research/research_registers.py reconstruct docs/research/references/artex/registers/RESEARCH_FILES
 python3 -B scripts/research/research_registers.py lookup docs/research/references/artex/registers/RESEARCH_TRANSFERS.csv --destination 05 --fields id_source,destination,statut_destination --limit 4
 python3 -B -m unittest discover -s scripts/research
@@ -113,6 +114,9 @@ préserve les lignes historiques, vérifie les jointures et ajoute les
 observations inédites en fin d’index. Une remise brute de schéma nouveau
 demande un adaptateur validé. La revue de l’export s’effectue avant
 l’intégration de la clôture, selon la [phase P5 de la méthode](../../../methodology/METHODOLOGIE_P0_P5.md#9-p5--publication-maintenance-et-clôture).
+
+Le lot courant inclut le [registre et les contributions du 05](../05_DOUBLE_GRAPH/traceability/README.md).
+Le descripteur du 05 est requis pour comparer le lot courant au dépôt.
 
 Comparer le bilan différentiel, contrôler les références, puis intégrer
 seulement les fichiers revus de la sortie dans leur emplacement ARTEX.

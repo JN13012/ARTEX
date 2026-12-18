@@ -648,7 +648,7 @@ Le serveur résout une connexion MCP configurée, consulte les ressources ScopeS
 
 Trois modèles de couverture et d’état coexistent. Le graphe d’exploration porte nœuds, faits et digests. Le graphe de couverture projette le catalogue et les affiliations. Le Coverage Ledger conserve déclarations courantes, historique et lacunes par surface et classe. Les connaissances embarquées et la capitalisation ont leurs propres dépôts et entrées.
 
-Les fiches ci-dessous conservent les interactions locales de ces représentations. Le [dossier préparatoire 05](../05_DOUBLE_GRAPH/DOUBLE_GRAPH.md#2-architecture-générale) borne la modélisation métier prévue. [REC-05-06](../../../synthesis/AUDIT_COVERAGE.md#rec-05-06) identifie les questions d’identité, de lignée, de provenance et de population à réconcilier lors de la reprise de 05, suspendue jusqu’à la clôture de R7.
+Les fiches ci-dessous conservent les interactions locales de ces représentations. Le [canonique 05](../05_DOUBLE_GRAPH/DOUBLE_GRAPH.md#2-architecture-générale) décrit les contrats métier observés. [REC-05-06](../../../synthesis/AUDIT_COVERAGE.md#rec-05-06) relie les clauses d’identité, de lignée, de provenance et de population à leurs dispositions statiques.
 
 [ARTEX `db/task_scope.go` L538–575][SRC-167] · [ARTEX `db/coverage_ledger.go` L207–259][SRC-168] · [ARTEX `db/digest.go` L122–151][SRC-169] · [ARTEX `db/coverage_ledger.go` L151–188][SRC-170]
 
@@ -2311,7 +2311,7 @@ Comment les chemins de provenance, la capitalisation et la qualité des mesures 
 
 **État** · Cartographié localement, réconciliation métier ouverte. Graphes, ledger, faits et connaissances séparés. Représentativité, actualité, sémantique métier et fidélité ouvertes.
 
-**Repères** · [AB-04.03](#ab-04-03), [AX-LEDGER](#ax-ledger) et [AX-TASK-OUTCOME](#ax-task-outcome) décrivent leurs unités respectives. [REC-05-06](../../../synthesis/AUDIT_COVERAGE.md#rec-05-06) garde la réconciliation pour la [reprise de 05](../05_DOUBLE_GRAPH/DOUBLE_GRAPH.md#5-coverage-ledger). L’[étude 07](../07_KNOWLEDGE_AND_SKILLS/KNOWLEDGE_AND_SKILLS.md#2-séparation-des-responsabilités) prépare la séparation des autorités du corpus.
+**Repères** · [AB-04.03](#ab-04-03), [AX-LEDGER](#ax-ledger) et [AX-TASK-OUTCOME](#ax-task-outcome) décrivent leurs unités respectives. [REC-05-06](../../../synthesis/AUDIT_COVERAGE.md#rec-05-06) renvoie aux dénominateurs et aux limites explicités dans [Coverage Ledger](../05_DOUBLE_GRAPH/DOUBLE_GRAPH.md#5-coverage-ledger). L’[étude 07](../07_KNOWLEDGE_AND_SKILLS/KNOWLEDGE_AND_SKILLS.md#2-séparation-des-responsabilités) prépare la séparation des autorités du corpus.
 
 **Reprise spécialisée** · DOUBLE_GRAPH, KNOWLEDGE_AND_SKILLS. Réconcilier populations du scope, ancres, provenance, ledger, complétude, digests et TaskOutcome. Les compteurs et déclarations n’attestent pas à eux seuls l’activité observée ou la validité d’un résultat.
 

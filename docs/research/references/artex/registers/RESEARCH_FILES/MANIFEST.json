@@ -34,8 +34,8 @@
     "repere_actuel",
     "acces_preuve"
   ],
-  "representation_sha256": "13bb0d8a61c487fc6750c329a41be68648821f28c7ed67c742360f1605257ea1",
-  "bytes": 16042985,
+  "representation_sha256": "ef0a1b23329195c63ce5dec5f9eccf13a11f99fa68f49a3faaf901f23a287083",
+  "bytes": 16283612,
   "coordinates": "1-based CSV data records; physical lines differ for multiline cells",
   "header_policy": "repeat_verbatim",
   "reconstruction": "Keep the first header verbatim. Strip exactly the first CSV record from subsequent partitions and concatenate in manifest order.",
@@ -60,11 +60,11 @@
     {
       "file": "part-0003.csv",
       "first_record": 17616,
-      "last_record": 25488,
-      "records": 7873,
-      "bytes": 4044659,
-      "sha256": "3fb8db1958b8c24bece3c4ac2b72dc45ece39b7cab930d3c636da74b05112642"
+      "last_record": 25849,
+      "records": 8234,
+      "bytes": 4285286,
+      "sha256": "a032e936ea24f8f90d6065ad366b8ca673f76b6f20b4128cb2b34bfb358597e3"
     }
   ],
-  "records": 25488
+  "records": 25849
 }

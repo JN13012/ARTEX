@@ -15,7 +15,7 @@ Le [go.mod d’ARTEX](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9
 
 ## Index des études
 
-**5 études techniques clôturées sur 12 (41,7 %).** Voir le
+**6 études techniques clôturées sur 12 (50 %).** Voir le
 [registre de couverture](../../synthesis/AUDIT_COVERAGE.md) pour les
 périmètres, les preuves et les limites.
 
@@ -25,9 +25,9 @@ périmètres, les preuves et les limites.
 | 02 | [COMPONENTS.md](02_COMPONENTS/COMPONENTS.md) | Clôturée | Cartographie transversale des composants et de leur maturité. |
 | 03 | [NORMA_SDK.md](03_NORMA_SDK/NORMA_SDK.md) · [NORMA_SDK_INTEGRATION.md](03_NORMA_SDK/NORMA_SDK_INTEGRATION.md) · [NORMA_SDK_DIFF.md](03_NORMA_SDK/NORMA_SDK_DIFF.md) | Clôturée | Contrats natifs de F v0.4.12. Contrats hôtes, autorités et frontières de confiance dans ARTEX épinglé. Filiation et écarts C/F/O/P de Norma, y compris les limites des oracles statiques. |
 | 04 | [AGENT_ARCHITECTURE.md](04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md) | Clôturée sur le plan documentaire | Rôles agentiques, Engine et séparation des responsabilités. |
-| 05 | [DOUBLE_GRAPH.md](05_DOUBLE_GRAPH/DOUBLE_GRAPH.md) | Prochaine étude — P0 non ouvert, sous la responsabilité d’un nouveau pilote après la clôture documentaire R6/R7 | Asset Graph, Exploration Graph, couverture et persistance. |
+| 05 | [DOUBLE_GRAPH.md](05_DOUBLE_GRAPH/DOUBLE_GRAPH.md) | Clôturée à portée documentaire statique | Asset Graph, Exploration Graph, couverture et persistance. |
 | 06 | [TOOLS.md](06_TOOLS/TOOLS.md) | Validée pour publication à portée statique locale | Inventaire des outils, formats, catalogue, MCP et dépendances. |
-| 07 | [KNOWLEDGE_AND_SKILLS.md](07_KNOWLEDGE_AND_SKILLS/KNOWLEDGE_AND_SKILLS.md) | À auditer | Référentiels, consultation documentaire et skills. |
+| 07 | [KNOWLEDGE_AND_SKILLS.md](07_KNOWLEDGE_AND_SKILLS/KNOWLEDGE_AND_SKILLS.md) | Prochaine étude | Référentiels, consultation documentaire et skills. |
 | 08 | [MEMORY_AND_LESSONS.md](08_MEMORY_AND_LESSONS/MEMORY_AND_LESSONS.md) | À auditer | Sessions, mémoire, enseignements et limites du RSI. |
 | 09 | [EXECUTION_AND_TRUST.md](09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md) | À auditer | Contrats d’exécution, autorisation, isolation et frontières de confiance. |
 | 10 | [OBSERVABILITY_LIFECYCLE.md](10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md) | À auditer | Observabilité, preuves, archives et cycle de vie. |
@@ -49,6 +49,7 @@ Chercher un identifiant, une population ou une plage avant d’ouvrir un grand r
 | 02 | [Matrices et registre des composants](02_COMPONENTS/traceability/registers/). |
 | 03 | [Registres propriétaires](03_NORMA_SDK/traceability/registers/) et [validation C4](03_NORMA_SDK/traceability/VALIDATION_C4.md). |
 | 04 | [Maître partitionné](04_AGENT_ARCHITECTURE/traceability/registers/RECONCILIATION_CONSOLIDATED/MANIFEST.json), [validation différentielle](04_AGENT_ARCHITECTURE/traceability/VALIDATION_DIFFERENTIELLE.md) et [extrait VAL-04-026](04_AGENT_ARCHITECTURE/traceability/VAL-04-026.csv). |
+| 05 | [Registre maître, remise et contrôles](05_DOUBLE_GRAPH/traceability/README.md). |
 | 06 | [Maître partitionné](06_TOOLS/traceability/registers/RECONCILIATION_CONSOLIDATED/MANIFEST.json), [validation terminale](06_TOOLS/traceability/VALIDATION_TERMINALE.md) et [extrait V10](06_TOOLS/traceability/V10.csv). |
 
 <a id="archives-etude-06"></a>

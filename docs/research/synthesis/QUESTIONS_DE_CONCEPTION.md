@@ -40,7 +40,7 @@ comparaison avec les frameworks Python à leurs versions épinglées.
 | Acquis de l’étude TOOLS | Question ouverte pour Argos V2 |
 | --- | --- |
 | Le [catalogue](../references/artex/06_TOOLS/TOOLS.md#catalogue) et les [autorités de montage](../references/artex/06_TOOLS/TOOLS.md#autorites-montage-norma) séparent présence, exposition et contrôle d’appel. | Quels états et contrôles doivent être explicites entre catalogue, assemblage et exécution ? |
-| Les [contrats métier](../references/artex/06_TOOLS/TOOLS.md#metier) et l’[ingestion](../references/artex/06_TOOLS/TOOLS.md#ingestion) distinguent écritures partielles, reprises et provenance. | Comment restituer une écriture acquise malgré l’échec d’une étape ultérieure, et quelles identités conserver pour rapprocher les preuves lors de 05 ? |
+| Les [contrats métier](../references/artex/06_TOOLS/TOOLS.md#metier) et l’[ingestion](../references/artex/06_TOOLS/TOOLS.md#ingestion) distinguent écritures partielles, reprises et provenance. | Comment restituer une écriture acquise malgré l’échec d’une étape ultérieure, et quelles identités Argos doit-il conserver pour rapprocher les preuves selon les distinctions documentées dans le 05 ? |
 | Les [intégrations MCP](../references/artex/06_TOOLS/TOOLS.md#mcp) distinguent découverte, montage, transport et confidentialité. | Quels états et preuves permettent de qualifier séparément l’exposition d’une capacité, le contrôle d’appel et la confidentialité des données transmises ? |
 
 Les questions qui dépendent du graphe sont suivies dans [REC-05-06](AUDIT_COVERAGE.md#rec-05-06).
