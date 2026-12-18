@@ -9,14 +9,14 @@
 
 Ce registre suit les investigations réalisées dans les corpus ARTEX et Norma pour la recherche Argos V2. Il complète l'[index des études][index] et la [cartographie architecturale][architecture], sans les remplacer. Il permet de retrouver les résultats antérieurs, leurs preuves, leurs limites et les questions restant à examiner.
 
-### Indépendance des audits
+### Périmètre et usage du registre
 
 **Ce registre est une aide à la recherche et à la traçabilité, non un cahier des charges ni un filtre d'investigation. La complétude, la précision et la profondeur des études priment sur l'évitement des redondances et la maintenance du registre.**
 
 - Chaque étude définit indépendamment son périmètre à partir de ses objectifs et des sources primaires. Elle peut approfondir, élargir, recouper et réexaminer tous les sujets pertinents dans le cadre du corpus étudié.
 - Aucun fichier, composant, symbole, mécanisme ou sujet ne doit être exclu au motif qu'il est absent du registre ou qu'il a déjà été étudié. Une couverture complète ne vaut que pour la méthode, la révision et le périmètre explicitement documentés.
 - Les conclusions antérieures restent révisables ; en cas de divergence, les sources primaires priment. Les lacunes inconnues doivent pouvoir être découvertes, y compris au-delà des thèmes déjà recensés.
-- Réduire les répétitions dans la documentation, jamais la profondeur des investigations ni les vérifications croisées nécessaires.
+- Adapter la profondeur au contrat étudié et vérifier la non-régression des passages versionnés concernés.
 - Les catégories, niveaux et regroupements servent au suivi ; ils ne constituent pas une taxonomie définitive. Ajouter, scinder, fusionner ou réorganiser les entrées si cela améliore la compréhension, en préservant la traçabilité utile.
 - Distinguer les faits vérifiés statiquement, les interprétations, les résultats rapportés et les garanties non démontrées. Une référence ou un nom de fichier ne prouve pas une lecture sémantique.
 

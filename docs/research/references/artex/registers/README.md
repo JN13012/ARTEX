@@ -55,7 +55,7 @@ CSV de données**, en excluant l’en-tête. Une cellule multiligne occupe plusi
 lignes physiques. Une recherche par ID peut parcourir plusieurs partitions.
 Les manifestes donnent l’ordre, les empreintes, le schéma et les plages.
 
-Le pilote a validé les [neuf parcours Browser de R5.4-C](../../../methodology/R5_4_CAS_BROWSER.md)
+Le pilote a validé les [neuf parcours Browser de R5.4-C](https://github.com/JN13012/argos/blob/64fc7fdf54e9a2c6b7eec73d2e068ce96f44e05d/docs/research/methodology/R5_4_CAS_BROWSER.md)
 sur la révision publiée. Un traitement programmatique distant peut parcourir
 toutes les partitions d’un registre épinglé, si l’accès à leur contenu est
 disponible. Restituer seulement les enregistrements et les comptes utiles au
@@ -113,7 +113,7 @@ logique `RESEARCH_FILES` ou `RESEARCH_TRANSFERS`. La colonne historique
 préserve les lignes historiques, vérifie les jointures et ajoute les
 observations inédites en fin d’index. Une remise brute de schéma nouveau
 demande un adaptateur validé. La revue de l’export s’effectue avant
-l’intégration de la clôture, selon la [phase P5 de la méthode](../../../methodology/METHODOLOGIE_P0_P5.md#9-p5--publication-maintenance-et-clôture).
+l’intégration de la clôture, selon les [contrôles de publication](../../../README.md#publier-et-clôturer).
 
 Le lot courant inclut le [registre et les contributions du 05](../05_DOUBLE_GRAPH/traceability/README.md).
 Le descripteur du 05 est requis pour comparer le lot courant au dépôt.

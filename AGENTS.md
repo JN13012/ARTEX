@@ -52,10 +52,9 @@ aucune exception. La maintenance d’Argos et la consultation des documents
 historiques assainis restent autorisées. Voir la
 [méthodologie de recherche](docs/research/README.md#méthodologie-des-études-externes).
 
-Après sa publication autorisée, appliquer la [méthode P0–P5](docs/research/methodology/METHODOLOGIE_P0_P5.md)
-et utiliser les [modèles de mandats et de remises](docs/research/methodology/MODELES_MANDATS_ET_REMISES.md).
-Pour une mission de recherche, le mandat de phase borne les entrées autorisées
-et préserve l’indépendance des voies en P1 et de la validation intrinsèque en P4-I.
+Mener un audit par étude, consigner les preuves dans le canonique et vérifier
+la non-régression avec les documents versionnés avant publication. Le mandat
+fixe le périmètre, les sources et les actions Git autorisées.
 
 Garder la documentation concise et synchronisée avec le code. Examiner le diff
 et vérifier les modifications avant chaque commit. Faire des commits atomiques

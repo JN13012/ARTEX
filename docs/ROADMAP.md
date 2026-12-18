@@ -54,7 +54,7 @@ index constitue une opération distincte.
 
 - **Prérequis.** Vision produit et corpus de recherche identifiés.
 - **Livrable.** [Index de recherche](research/README.md), études et questions de conception.
-- **Validation.** L’audit indépendant examine la traçabilité des sources et la distinction entre observations, résultats rapportés et décisions Argos.
+- **Validation.** Le [contrôle de non-régression](research/README.md#vérifier-la-non-régression) porte sur les documents versionnés concernés. Chaque audit justifie sa couverture, sa profondeur et la distinction entre observations, résultats rapportés et décisions Argos.
 
 ### M2
 

@@ -25,47 +25,64 @@ d’ARTEX et de Norma sont définitivement révoquées.
 Les agents ne peuvent accorder aucune exception. La maintenance d’Argos et
 la consultation des documents historiques assainis restent autorisées.
 
-1. **P0 — Cadrage.** Définir les familles de responsabilités, la profondeur
-   attendue, les populations à couvrir, les révisions, les preuves et les
-   critères de passage.
-2. **P1 — Investigations.** Mener deux investigations indépendantes et
-   complémentaires sur le même périmètre significatif, puis geler les remises.
-3. **P2 — Audits croisés.** Mener deux audits réciproques des remises gelées,
-   vérifier les rapprochements aux preuves d’origine et arbitrer les écarts
-   significatifs avant P3.
-4. **P3 — Consolidation.** Construire le document canonique et vérifier la
-   conservation des connaissances significatives, notamment des conditions,
-   exceptions, invariants, limites et preuves.
-5. **P4 — Validation indépendante.** En **P4-I**, reconstruire des contrats
-   représentatifs à partir du canonique dans une nouvelle session indépendante
-   de la consolidation, puis geler le jugement. En **P4-II**, confronter le
-   canonique et le jugement gelé aux preuves ciblées, puis revalider les
-   corrections et leurs dépendances affectées.
-6. **P5 — Publication et clôture.** Préparer le canonique validé, les registres
-   et les index, vérifier la remise et obtenir l’autorisation Git avant
-   publication.
+Chaque étude suit un audit unique. Le document canonique, les mises à jour
+utiles des registres existants et un bref bilan des écarts et réserves
+constituent la remise.
 
-Voir la [méthode P0–P5](methodology/METHODOLOGIE_P0_P5.md), les
-[modèles de mandats et de remises](methodology/MODELES_MANDATS_ET_REMISES.md)
-ainsi que la [décision R6.4](methodology/R6_4_DECISION_VALIDEE.md) et son
-[verdict argumenté](methodology/R6_4_VERDICT_PROPOSE.md), le
-[bilan R7.1](methodology/R7_1_CLOTURE.md) et les décisions
-[R7.2](methodology/R7_2_DECISIONS_VALIDEES.md) et
-[R7.4](methodology/R7_4_DECISION_VALIDEE.md).
+### Cadrer
 
-Les étapes documentaires intermédiaires se justifient par un besoin démontré.
-Une insuffisance significative peut donner lieu à des corrections
-supplémentaires. La concision éditoriale préserve la profondeur technique
-et les connaissances significatives. Le [registre de couverture](synthesis/AUDIT_COVERAGE.md)
-sert à retrouver les preuves et les limites sans restreindre les investigations.
+Fixer en quelques lignes la question, les commits des sources et la révision
+documentaire Argos servant de référence. Définir les responsabilités, le
+périmètre, les populations, les unités de couverture et la profondeur attendue.
+Les études et registres existants aident à retrouver les preuves et les
+transferts utiles. Les objectifs et les sources primaires guident le périmètre.
 
-En P2, après les investigations indépendantes, consulter les [registres
-cumulatifs](references/artex/registers/README.md) pour confronter les
-résultats aux lectures qualifiées et aux transferts antérieurs. Vérifier les
-rapprochements dans les registres et preuves d’origine. En P5, actualiser les
-deux index à partir des remises validées en conservant les unités de couverture,
-les destinations, les limites et les empreintes des sources. Suivre la
-[procédure de maintenance](references/artex/registers/README.md#maintenance) à la clôture.
+### Auditer et rédiger
+
+Examiner chaque responsabilité du périmètre et rédiger directement le canonique
+avec ses preuves épinglées. Pour chaque contrat central, préciser les
+responsabilités, conditions, états, invariants, exceptions, erreurs, effets
+partiels et limites pertinents. Pour les dépendances périphériques, préciser
+le rôle, l’interface et la portée des observations.
+
+La couverture décrit les populations effectivement examinées, leur dénominateur
+et leurs lacunes. La profondeur décrit les contrats que le document permet de
+comprendre et de reconstruire. Réutiliser les conventions L et M existantes
+selon le besoin. Chaque responsabilité doit aboutir à une conclusion étayée
+ou à une question ouverte avec sa limite. Distinguer vérifications statiques,
+interprétations, résultats rapportés et propositions pour Argos. Le niveau L5
+reste NE pour les études externes statiques.
+
+### Vérifier la non-régression
+
+Comparer le diff au canonique versionné et aux passages concernés des autres
+études. Vérifier la conservation des contrats, conditions, exceptions,
+limites, preuves et décisions applicables. Pour chaque correction de fond,
+indiquer le passage, l’écart et la preuve qui justifie la modification.
+Vérifier aussi les liens, ancres et références de registre touchés. En cas
+d’écart, corriger la partie en cause et revérifier ses dépendances.
+
+### Publier et clôturer
+
+Mettre à jour les statuts, questions ouvertes et registres concernés.
+Suivre la [procédure de maintenance](references/artex/registers/README.md#maintenance)
+pour préserver la provenance, les qualifications et les crédits existants.
+Vérifier le diff, les liens, les ancres et, selon les fichiers modifiés, les
+identifiants, jointures et manifestes. Le bilan consigne les contrôles
+effectués, leur portée et les réserves.
+
+Si les contrôles passent et que les contrats centraux sont établis dans le
+périmètre annoncé, effectuer un commit atomique et publier sur la branche
+autorisée. Le mandat peut autoriser dès le départ le commit et le push pour
+ce périmètre et cette branche. Vérifier le SHA distant après publication.
+
+### Transition
+
+Le 05 — Double Graph est clôturé à la portée consignée dans sa
+[traçabilité](references/artex/05_DOUBLE_GRAPH/traceability/README.md). Le 07 — Knowledge and Skills
+est la première étude menée entièrement selon la méthode ci-dessus.
+La méthode P0–P5, ses modèles et les décisions R6/R7 restent consultables
+dans l’[historique Git](https://github.com/JN13012/argos/tree/64fc7fdf54e9a2c6b7eec73d2e068ce96f44e05d/docs/research/methodology).
 
 ## Études historiques V1
 
