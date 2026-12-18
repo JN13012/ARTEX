@@ -46,8 +46,8 @@ Poser le point de départ d’Argos V2 et définir sa vision, ses domaines, son 
 
 Rassembler les études historiques et les compléments V2 utiles à la conception, avec leurs sources et leurs limites.
 
-Les études 01 à 06 sont techniquement clôturées, soit **6/12 (50 %)**. La référence 06 est validée pour publication à sa portée statique locale.
-La clôture documentaire de [05 — DOUBLE_GRAPH](research/references/artex/05_DOUBLE_GRAPH/DOUBLE_GRAPH.md) couvre les contrats statiques et les rapprochements consignés dans [REC-05-06](research/synthesis/AUDIT_COVERAGE.md#rec-05-06). La prochaine étude est [07 — KNOWLEDGE_AND_SKILLS](research/references/artex/07_KNOWLEDGE_AND_SKILLS/KNOWLEDGE_AND_SKILLS.md).
+Les études 01 à 07 sont techniquement clôturées, soit **7/12**. La référence 06 est validée pour publication à sa portée statique locale.
+La clôture documentaire de [05 — DOUBLE_GRAPH](research/references/artex/05_DOUBLE_GRAPH/DOUBLE_GRAPH.md) couvre les contrats statiques et les rapprochements consignés dans [REC-05-06](research/synthesis/AUDIT_COVERAGE.md#rec-05-06). [07 — Knowledge & Skills](research/references/artex/07_KNOWLEDGE_AND_SKILLS/KNOWLEDGE_AND_SKILLS.md#9-maturité-et-limites-de-létude) est clôturée à portée documentaire statique. La prochaine étude est [08 — Memory & Lessons](research/references/artex/08_MEMORY_AND_LESSONS/MEMORY_AND_LESSONS.md).
 [ARTEX_DIFF](research/references/artex/README.md#artex_diff) est prévu après
 11 — BENCHMARKS et avant 12 — RECOMMENDATIONS. La consolidation finale des
 index constitue une opération distincte.

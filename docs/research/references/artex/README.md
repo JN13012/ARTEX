@@ -15,7 +15,7 @@ Le [go.mod d’ARTEX](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9
 
 ## Index des études
 
-**6 études techniques clôturées sur 12 (50 %).** Voir le
+**7 études techniques clôturées sur 12.** Voir le
 [registre de couverture](../../synthesis/AUDIT_COVERAGE.md) pour les
 périmètres, les preuves et les limites.
 
@@ -27,8 +27,8 @@ périmètres, les preuves et les limites.
 | 04 | [AGENT_ARCHITECTURE.md](04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md) | Clôturée sur le plan documentaire | Rôles agentiques, Engine et séparation des responsabilités. |
 | 05 | [DOUBLE_GRAPH.md](05_DOUBLE_GRAPH/DOUBLE_GRAPH.md) | Clôturée à portée documentaire statique | Asset Graph, Exploration Graph, couverture et persistance. |
 | 06 | [TOOLS.md](06_TOOLS/TOOLS.md) | Validée pour publication à portée statique locale | Inventaire des outils, formats, catalogue, MCP et dépendances. |
-| 07 | [KNOWLEDGE_AND_SKILLS.md](07_KNOWLEDGE_AND_SKILLS/KNOWLEDGE_AND_SKILLS.md) | Prochaine étude | Référentiels, consultation documentaire et skills. |
-| 08 | [MEMORY_AND_LESSONS.md](08_MEMORY_AND_LESSONS/MEMORY_AND_LESSONS.md) | À auditer | Sessions, mémoire, enseignements et limites du RSI. |
+| 07 | [KNOWLEDGE_AND_SKILLS.md](07_KNOWLEDGE_AND_SKILLS/KNOWLEDGE_AND_SKILLS.md) | Clôturée à portée documentaire statique | Référentiels, consultation documentaire et skills. |
+| 08 | [MEMORY_AND_LESSONS.md](08_MEMORY_AND_LESSONS/MEMORY_AND_LESSONS.md) | Prochaine étude | Sessions, mémoire, enseignements et limites du RSI. |
 | 09 | [EXECUTION_AND_TRUST.md](09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md) | À auditer | Contrats d’exécution, autorisation, isolation et frontières de confiance. |
 | 10 | [OBSERVABILITY_LIFECYCLE.md](10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md) | À auditer | Observabilité, preuves, archives et cycle de vie. |
 | 11 | [BENCHMARKS.md](11_BENCHMARKS/BENCHMARKS.md) | À auditer | Tests, corpus d’évaluation, métriques et limites de qualification. |

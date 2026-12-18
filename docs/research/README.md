@@ -80,7 +80,7 @@ ce périmètre et cette branche. Vérifier le SHA distant après publication.
 
 Le 05 — Double Graph est clôturé à la portée consignée dans sa
 [traçabilité](references/artex/05_DOUBLE_GRAPH/traceability/README.md). Le 07 — Knowledge and Skills
-est la première étude menée entièrement selon la méthode ci-dessus.
+est la première étude menée entièrement selon la méthode ci-dessus et est clôturée à portée documentaire statique.
 La méthode P0–P5, ses modèles et les décisions R6/R7 restent consultables
 dans l’[historique Git](https://github.com/JN13012/argos/tree/64fc7fdf54e9a2c6b7eec73d2e068ce96f44e05d/docs/research/methodology).
 
@@ -103,7 +103,7 @@ et les synthèses de V1 renvoient à la révision archivée `e28b135aeecbfc5b948
 
 ## Études complémentaires V2
 
-- [ARTEX et Norma](references/artex/README.md) · 6 études techniques sur 12 clôturées (50 %). [05 — DOUBLE_GRAPH](references/artex/05_DOUBLE_GRAPH/DOUBLE_GRAPH.md) est clôturée à portée documentaire statique. La prochaine étude est [07 — KNOWLEDGE_AND_SKILLS](references/artex/07_KNOWLEDGE_AND_SKILLS/KNOWLEDGE_AND_SKILLS.md). [TOOLS](references/artex/06_TOOLS/TOOLS.md) est validé pour publication à sa portée statique locale. Voir sa [validation terminale](references/artex/06_TOOLS/traceability/VALIDATION_TERMINALE.md).
+- [ARTEX et Norma](references/artex/README.md) · 7 études techniques sur 12 clôturées. [05 — DOUBLE_GRAPH](references/artex/05_DOUBLE_GRAPH/DOUBLE_GRAPH.md) est clôturée à portée documentaire statique. [07 — Knowledge & Skills](references/artex/07_KNOWLEDGE_AND_SKILLS/KNOWLEDGE_AND_SKILLS.md#9-maturité-et-limites-de-létude) est clôturée à portée documentaire statique. La prochaine étude est [08 — Memory & Lessons](references/artex/08_MEMORY_AND_LESSONS/MEMORY_AND_LESSONS.md). [TOOLS](references/artex/06_TOOLS/TOOLS.md) est validé pour publication à sa portée statique locale. Voir sa [validation terminale](references/artex/06_TOOLS/traceability/VALIDATION_TERMINALE.md).
 - Étude 03 · [SDK natif F](references/artex/03_NORMA_SDK/NORMA_SDK.md), [intégration dans ARTEX](references/artex/03_NORMA_SDK/NORMA_SDK_INTEGRATION.md) et [filiation et écarts C/F/O/P](references/artex/03_NORMA_SDK/NORMA_SDK_DIFF.md).
 - [ARTEX_DIFF](references/artex/README.md#artex_diff) · comparaison prévue entre les études 11 — BENCHMARKS et 12 — RECOMMENDATIONS, en amont de la consolidation finale des index.
 - [Recommandations issues de l’étude ARTEX](references/artex/12_RECOMMENDATIONS/RECOMMENDATIONS.md) · synthèse existante à consolider lors de l’étude 12.
