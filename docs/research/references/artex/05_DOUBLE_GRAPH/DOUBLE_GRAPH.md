@@ -1,20 +1,26 @@
 # ARTEX — DOUBLE_GRAPH & Coverage
 
-**Étude 05 — canonique consolidé A / P1-B / P2-B pour ATROX — 18 décembre 2026**
+Cette référence décrit comment ARTEX représente les actifs et les travaux dans deux graphes métier, consigne la couverture et conserve les preuves et leur provenance jusqu’à l’archivage et à la reprise.
 
-**Étude documentaire statique clôturée.** Les remises cumulatives A, P1-B et P2-B sont intégrées ; les transferts historiques disposent de dispositions individuelles à leur grain (fichier, provenance, contrat, réserve ou frontière). Le document est une description technique statique des mécanismes observés, non une architecture ATROX validée, ni une validation dynamique d’ARTEX. Le pilote a autorisé l’intégration avec les limites précisées dans la [traçabilité de l’étude](traceability/README.md).
+**Étude 05 · Clôture documentaire statique · 18 décembre 2026.** L5 reste NE.
 
-Révisions de référence : ARTEX `becc47a58fa8859274a9fcd5cd9e599173f5445b`, Norma F `6f8b270a424f028cd4657b6a91dd92277b13163b`, Argos documentaire `64fc7fdf54e9a2c6b7eec73d2e068ce96f44e05d`. Les identifiants `05-A-K…`, `05-C-K…`, `05-B-C-…`, `05-D-K…`, `05-B-P2-K…` et `05-E-K…` renvoient aux connaissances du registre joint ; les relations APPUI donnent les passages épinglés. Les identifiants B originaux et leurs qualifications sont conservés sans renumérotation. Les relations E relient les apports P2-B au corps consolidé ; les précisions de portée ci-dessous priment sur les formulations natives trop générales, sans effacer ces dernières du registre. Les relations RAPPROCHEMENT relient des contrats compatibles ou des compléments, sans être des appuis primaires supplémentaires. Les identifiants `…-A…` désignent des assertions statiques, pas des résultats PASS. **Fait** = constat statique borné ; **inférence** = conséquence logique ou risque à valider ; **proposition** = choix à arbitrer pour ATROX. ND = non déterminé ; L5 NE partout.
+**Révisions.** ARTEX `becc47a58fa8859274a9fcd5cd9e599173f5445b`, Norma F `6f8b270a424f028cd4657b6a91dd92277b13163b`, Argos documentaire `64fc7fdf54e9a2c6b7eec73d2e068ce96f44e05d`.
 
 ## 1. Objet
 
 Le problème traité est la représentation d'un engagement dans le temps : disposer d'un inventaire réutilisable des objets connus, conserver les décisions et observations relatives à un travail, coordonner plusieurs agents, mesurer ce qui a été documenté, relier les conclusions aux justificatifs et garantir que ces données restent interprétables après évolution, pause, reprise et archivage. Les deux graphes ne sont ni deux moteurs d'exécution ni deux graphes de workflow. Ils représentent des objets métier distincts ; les agents en sont les consommateurs et producteurs, sous les contraintes de l'hôte.
 
-Le document est organisé par responsabilités, pas par historique d'investigation. Les précisions contractuelles en fin de document sont classées par famille DG, avec leurs identifiants conservés, afin que les mécanismes du corps principal puissent être réutilisés sans relire le dépôt à chaque question. Le registre est la source de traçabilité, pas un deuxième canonique concurrent.
+- [Autorités et frontières](#21-autorités-et-frontières-dg-01) · [Actifs et périmètre](#3-asset-graph) · [Exploration, lignée et faits](#4-exploration-graph)
+- [Coverage Ledger](#5-coverage-ledger) · [Constats et preuves](#61-finding-triage-rapport-et-retest-dg-07) · [Sessions](#64-sessions-et-raccordement-norma-dg-10)
+- [Digests et projections](#71-briefs-overview-dto-et-consommateurs-dg-08) · [Archivage et restauration](#74-archivage-restauration-collisions-et-remapping) · [Portée des garanties](#81-garanties-établies-statiquement-et-limites-de-leur-portée-dg-11)
+
+Les sections par mécanisme renvoient aux contrats détaillés et aux assertions lues dans les tests. En cas d’écart, les précisions de portée étayées du canonique priment. Le registre conserve les formulations d’origine et leur provenance. [Conventions de preuve](#provenance-et-conventions-de-preuve)
 
 ## 2. Architecture générale
 
 ### 2.1 Autorités et frontières (DG-01)
+
+[Contrats · Autorités par objet](#111-dg-01--architecture-et-autorités)
 
 | Objet | Autorité persistante | Identité / portée | Ce qu'il ne garantit pas |
 |---|---|---|---|
@@ -86,6 +92,8 @@ Appuis structurants : `05-A-K0001`, `0002`, `0059`, `0060`, `0101`, `0198`, `021
 
 ### 3.1 Identité naturelle, normalisation et upserts (DG-02)
 
+[Contrats · Identité et affiliation des actifs](#112-dg-02--actifs-normalisation-et-affiliations) · [Assertions de tests](#122-dg-02--actifs-normalisation-et-affiliations)
+
 Une ligne d'actif porte un discriminant de type, un ID durable, des colonnes spécialisées et des métadonnées. Le catalogue est enrichi par les opérateurs, agents et imports ; la topologie domaine/réseau/service est principalement une projection. Les index uniques partiels servent de contrat de convergence des écritures, pas d'algorithme de résolution universelle des entités. La même réalité peut avoir plusieurs représentations (service, endpoint, hôte, IP). La clé naturelle ne comprend pas la tâche ni la société.
 
 | Type | Clé d'unicité | Fusion observée | Effets / limites |
@@ -135,6 +143,8 @@ Appuis : `05-A-K0003–0008`, `0048–0050`, `0061–0063`, `0102–0105`, `0151
 ## 4. Exploration Graph
 
 ### 4.1 Modèle de données et lignée (DG-03)
+
+[Contrats · Identités et lignée de l’exploration](#113-dg-03--exploration-et-lignée) · [Assertions de tests](#123-dg-03--exploration-et-lignée)
 
 L'exploration porte un ID, une description, un but et un état ; les nœuds sont partitionnés logiquement par exploration. Le nœud stocke kind, payload JSON, priorité, état, origine, owner, motif de blocage/suppression, timestamps, version de contenu, stamp de refroidissement et, pour les intents, données de claim. Les états valides sont contraints par type, non par une machine de transitions globale.
 
@@ -191,6 +201,8 @@ FactOnlyIntents est une projection locale au grain intent terminal (done/blocked
 
 ### 4.4 Héritage direct, organisations, tâche et backlog (DG-04)
 
+[Contrats · Tâches, périmètres et héritage](#114-dg-04--tâches-scopes-et-backlog) · [Assertions de tests](#124-dg-04--tâches-scopes-et-backlog)
+
 Les relations entre tâches sont des références ; elles ne copient ni le graphe ni les activités. Les sources directes vivantes sont résolues à chaque lecture, sans récursion. Les nodes et activités hérités portent `source_task_id` et `inherited` ; les writers restent liés à l'exploration locale. L'intent d'une source n'entre pas dans la frontier locale. Les helpers de traces héritées filtrent les états terminaux et les catégories d'activité ; les variantes paginées et listes n'ont pas toutes le même filtre. Un changement d'état de la source peut modifier la visibilité à la lecture. Ne pas conclure à une fuite à partir du seul helper générique si son appelant se limite à un type sûr. L'héritage d'une information ne donne pas une permission de la modifier, ni de clore un goal local avec une preuve héritée brute.
 
 Les contrats des lecteurs spécialisés d'intents hérités prennent les états done, blocked, exhausted, stopped ; cela n'est pas le prédicat de toutes les requêtes. Le helper générique paginé utilisé pour certains facts ne comporte pas ce filtre. La résolution par ID commence par le store local. La relation task_relations est unique pour le couple source/tâche avec refus d’auto-référence ; ni cette contrainte ni le filtre de sources directes n’impliquent un DAG global. L’oracle BlackBoard attend qu’une dérivation depuis un fact hérité crée un intent local, mais qu’un record_fact visant directement un intent hérité soit refusé sans persistance du fait ; source directe visible, grand-parent absent. L’oracle HTTP distingue activité planner héritée masquée et worker terminal visible, puis vérifie la disparition du lien dans le DTO après suppression de la source. Ces cas éclairent les contrats de lecture sans qualifier toutes les routes. Appuis `05-B-C-DG04-02`, `05-A-K0225` et §12.12.
@@ -200,6 +212,8 @@ Les scopes d'une tâche sont typés (société, domaine racine, sous-domaine, IP
 **Création et métadonnées.** Le contrat de création étudié limite à huit sources directes et trente-deux sociétés. La transaction exige les sources distinctes et vivantes et crée exploration, fait racine fact/origin, tâche et relations ; le snapshot d’actifs déjà attribués aux sociétés ajoute des liens de provenance company. Il ne fige pas les futures populations de scope. La catégorie d’une tâche est une métadonnée : renommer valide l’unicité normalisée, supprimer la catégorie rend la référence NULL, affecter exige une tâche vivante et une catégorie existante (ou NULL). Le preset porte un patch par présence de champ : omission ≠ effacement explicite. Les colonnes non concernées conservent leur valeur. Ni catégorie ni preset ne vaut admission de tâche ; le code consommateur et l’autorité d’exécution sont chez 04. L’oracle de patches disjoints vérifie que description et goal survivent à deux mises à jour distinctes, pas que les conflits sur un même champ sont résolus. Appuis `05-B-C-DG04-03`, `05-D-K0004`, historiques M-R-CTR-02 et Q-RB-R-PRESET.
 
 ### 4.5 Faits, hypothèses, capacités et buts (DG-05)
+
+[Contrats · Faits, hypothèses et buts](#115-dg-05--faits-capacités-hypothèses-et-buts) · [Assertions de tests](#125-dg-05--faits-capacités-hypothèses-et-buts)
 
 **Observation, provenance et conclusion.** Un fact ordinaire porte résumé, détail optionnel, evidence, confiance, source déclarée, provenance déterminée par le serveur, éventuellement ID d'activité corroborante, origine du rédacteur et ancres. La forme publiée exige un lot de faits ; la compatibilité unitaire et le défaut historique d'intent sont acceptés par le parseur. La validation structurelle complète précède certaines écritures, mais les éléments valides du lot sont enregistrés séparément et un échec métier est rendu par index. La présence d'un résumé confirmé dans le graphe ne signifie pas que son contenu a été observé. Les alias d'IDs d'actifs testés doivent être cohérents lorsqu'ils coexistent ; l'ancre doit viser un actif existant.
 
@@ -248,6 +262,8 @@ La couverture du code mesure les parties du logiciel exercées par les tests. La
 
 ### 5.1 Quatre univers à distinguer (DG-06)
 
+[Contrats · Populations et portée du registre](#116-dg-06--couverture-et-populations) · [Assertions de tests](#126-dg-06--couverture-et-populations)
+
 Définissons T comme la tâche courante, H(T) comme T et ses sources directes vivantes, S(T) comme les actifs correspondant aux règles admissibles de T, F(T) comme les IDs d'actifs ancrés à des nodes kind=fact de son exploration. Un fact d'origine ou un fact spécialisé peut entrer dans cette dernière population ; la requête ne teste pas la véracité ni l'issue de l'activité.
 
 | Mesure / vue | Population cible | Condition de décompte | Limite |
@@ -285,6 +301,8 @@ Appuis : `05-A-K0018`, `0020`, `0027–0031`, `0068`, `0074–0076`, `0080`, `01
 ## 6. Preuves, sessions et persistance
 
 ### 6.1 Finding, triage, rapport et retest (DG-07)
+
+[Contrats · Constats et provenance des preuves](#117-dg-07--constats-preuves-et-traffic) · [Assertions de tests](#127-dg-07--constats-preuves-et-traffic)
 
 La création coordonnée d'un constat valide la correspondance task/exploration et l'intent local, écrit un nœud finding de priorité 9 et ses ancres, la relation yields si applicable, la ligne autonome `findings`, puis ses bindings dans une transaction. Les références d'actifs sont aussi conservées en JSON dans le finding. Une notification peut être enregistrée dans la transaction via un savepoint ; une défaillance de notification est isolée et ne garantit pas l'absence de notification perdue. Un finding sans Traffic peut exister et rester affiché. L'ID de ligne autonome, l'ID de nœud et l'ID de binding sont des espaces différents, avec des conversions explicites dans les DTO. Le triage consultatif et les empreintes de rapprochement proposent des candidats selon des champs et populations bornés (y compris sources directes et actifs communs) ; ils n'imposent pas une unicité de constat universelle. La déduplication consultative, la validation de qualité et le contrôle de version sont distincts.
 
@@ -379,6 +397,8 @@ L'export recharge bindings, versions et rapport sous le verrou evidence et, si d
 
 ### 6.4 Sessions et raccordement Norma (DG-10)
 
+[Contrats · Raccordement des sessions et des interfaces](#1110-dg-10--interfaces-runtime-et-composants) · [Assertions de tests](#1210-dg-10--interfaces-runtime-et-composants)
+
 ARTEX monte les outils de domaine dans les ToolSets de ses rôles. Norma fournit l'identité de session, le dispatch du registre et des hooks, les résultats structurés, la boucle du modèle, la persistance du transcript et la compaction conversationnelle. Le manifeste ARTEX déclare la substitution du module Norma vers BaaRai v0.4.12 ; la référence F est le pin retenu. La résolution Git du tag annoté BaaRai/Norma `v0.4.12` (objet `3211ccc39b107c515c5e63757ccf71dad0b3d385`) confirme sa cible `6f8b270a424f028cd4657b6a91dd92277b13163b` (`05-E-K0004`). Aucun build n'a été exécuté pour qualifier le graphe de dépendances effectif. Les autres variantes de Norma n'apportent pas automatiquement leurs garanties au pin F.
 
 L'Engine prépare le contexte, l'identité task/exploration/intent et les services de l'hôte ; le Planner construit un ToolSet local, les outils disponibles (filtre coverage notamment), le recorder de findings, le checker Traffic et les hooks. Il compose le contexte de situation, les objectifs, les contraintes, les triggers, les todos et le ledger avant de transmettre les options à Norma. La session SDK appelle les handlers ; une réponse de type erreur métier et une erreur de transport/dispatch ne sont pas la même chose. La classification read-only d'un outil n'est pas une preuve d'absence de tous les effets, ni une règle d'autorisation. Les schémas annoncés et compatibilités réelles du handler peuvent diverger. Le SDK ne crée pas les tables métier de DOUBLE_GRAPH et ne peut pas inférer les invariants d'une mutation simplement parce qu'il valide du JSON.
@@ -396,6 +416,8 @@ Deux écritures de compatibilité sont distinctes des 19 migrations SQL : le ref
 ## 7. Stockage et exploitation
 
 ### 7.1 Briefs, overview, DTO et consommateurs (DG-08)
+
+[Contrats · Briefs, digests et projections](#118-dg-08--briefs-digests-et-projections) · [Assertions de tests](#128-dg-08--briefs-digests-et-projections)
 
 TaskBrief est une vue de coordination locale, pas une source de vérité : buts non met (lecture 50), intents open/running/paused (lecture 100), lease statuses sous condition de garde et identité de tâche, hypothèses ouvertes et capacités détenues/requises, cinq derniers facts ordinaires et findings. Les facts spécialisés sont exclus de la liste récente mais restent présents dans leurs sections. Les résumés sont tronqués à 160 ; les différentes lectures peuvent échouer séparément et donner des sections vides. L'enveloppe de données encadre les résumés dérivés ; elle ne constitue pas une attestation de provenance. Le précontrôle de lease sur nouvel intent mutating est une heuristique de texte/hôtes, ignore les leases stale et peut admettre une demande d'attente explicite. Il ne réserve pas de lease pour le futur worker et n'est pas la garde runtime.
 
@@ -426,6 +448,8 @@ La compaction de graphe, le résumé de contexte Norma, la mémoire NOA et l'ext
 Le compactor est monté sur l’instance de Planner par tâche (`agentsForTask`), avec le runtime de routage du Planner comme fournisseur de synthèse. Son verrou en mémoire est par exploration **dans cette instance** ; il ne constitue pas un verrou de génération durable dans toute la base. La ronde actualise les estampilles avant la synthèse, qui peut continuer hors ronde, avec relecture d’éligibilité. Une génération contrôlée en base sous clé d’exploration, compare-and-swap de signature/membres et invalidation avant publication serait une option ATROX pour réduire les courses entre instances, au prix d’un coût supplémentaire de coordination et de conservation. Aucune concurrence inter-instance effective ni fidélité sémantique globale n’a été démontrée. Appui `05-B-P2-K-VIEW-04` ; `server/task_llm.go` 797–840.
 
 ### 7.3 Migrations, transactions et récupération (DG-09)
+
+[Contrats · Persistance et récupération](#119-dg-09--persistance-concurrence-archive-et-restauration) · [Assertions de tests](#129-dg-09--persistance-concurrence-archive-et-restauration)
 
 Les deux graphes et le ledger résident dans PostgreSQL ; les captures, blobs, transcripts et archives sont des supports distincts. Les 19 migrations numérotées ont été étudiées dans A et ne sont pas relues artificiellement ici. Le moteur valide l'ordre, les identités et checksums SHA-256 des migrations déjà appliquées, refuse les anomalies et coordonne les migrations avec les opérations d'archive. Le bootstrap idempotent et certaines réparations du schéma persistent aussi des évolutions ; le journal des 19 fichiers ne représente donc pas chaque changement de structure. La réparation de provenance des faits legacy et invalidation des digests est importante : elle ne reconstruit pas les preuves manquantes ni ne confère une nouvelle autorité à un historique non corroboré. Voir fiches `05-A-K0132–0150` et `0082`, `0089`, `0128` ; le commentaire historique « 0016 » dans le chemin de restauration ne doit pas remplacer l'identité du fichier observé `0017_legacy_fact_capture_provenance.sql`.
 
@@ -584,6 +608,18 @@ Pour Argos V2, les usages à servir incluent la consultation d’un inventaire f
 Maîtrise évaluée de façon ciblée : M4 sur la modélisation et les mécanismes locaux, M5 sur certains raisonnements de population, preuve/version et digest. Pas de certification M4 globale par famille : confrontation P1-B/P2-B effectuée au grain des connaissances, 311 dispositions historiques comparées individuellement à leur grain, mais validation indépendante, exhaustivité de certains chemins et recovery global non démontrés. La validation indépendante P4 n’a pas été menée. Le passage à la préparation de publication P5 a été décidé par le pilote pour cette étude, avec cette limite.
 
 ## 10. Sources vérifiables
+
+### Provenance et conventions de preuve
+
+Les remises cumulatives A, P1-B et P2-B sont intégrées dans le canonique consolidé pour ATROX. Les transferts historiques disposent de dispositions individuelles au grain du fichier, de la provenance, du contrat, de la réserve ou de la frontière. Le pilote a autorisé l’intégration dans les limites de la [traçabilité de l’étude](traceability/README.md). Les conclusions portent sur les mécanismes observés statiquement. L’architecture ATROX reste soumise à validation et l’exécution d’ARTEX reste à qualifier.
+
+Les identifiants `05-A-K…`, `05-C-K…`, `05-B-C-…`, `05-D-K…`, `05-B-P2-K…` et `05-E-K…` renvoient aux connaissances du registre joint. Les relations APPUI donnent les passages épinglés. Les identifiants B d’origine et leurs qualifications sont conservés sans renumérotation.
+
+Les relations E relient les apports P2-B au corps consolidé. Les précisions de portée du canonique priment sur les formulations natives trop générales, conservées dans le registre. Les relations RAPPROCHEMENT relient des contrats compatibles ou des compléments d’analyse, sans augmenter le nombre d’appuis primaires.
+
+Un **fait** est un constat statique borné. Une **inférence** est une conséquence logique ou un risque à valider. Une **proposition** est un choix à arbitrer pour ATROX. ND signifie « non déterminé ». Les identifiants `…-A…` désignent des assertions dont la portée dépend de la fixture. Leur résultat d’exécution reste non évalué.
+
+### Sources primaires et références associées
 
 Les liens ci-dessous conservent les repères historiques et complètent les passages du registre joint. Toutes les sources primaires sont épinglées ; les numéros de ligne et blobs de chaque preuve sont dans [`RECONCILIATION_CONSOLIDATED.csv`](traceability/registers/RECONCILIATION_CONSOLIDATED.csv). Les études historiques ne constituent pas un appui primaire de substitution.
 

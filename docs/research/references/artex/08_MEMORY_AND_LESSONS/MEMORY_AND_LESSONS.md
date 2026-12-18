@@ -1,5 +1,7 @@
 # ARTEX — Memory & Lessons
 
+Cette référence décrit la gestion du contexte et de la mémoire dans ARTEX et Norma, la reprise des sessions et le cycle de vie des leçons qu’ARTEX conserve entre les tâches.
+
 Étude clôturée à portée documentaire statique. Référence d’[ARTEX](https://github.com/JN13012/ARTEX/tree/becc47a58fa8859274a9fcd5cd9e599173f5445b) et de [Norma F v0.4.12](https://github.com/BaaRai/Norma/tree/6f8b270a424f028cd4657b6a91dd92277b13163b). Le manifeste d’ARTEX remplace la dépendance Norma déclarée par cette version. [Remplacement](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/go.mod#L83)
 
 ## 1. Responsabilités et supports
