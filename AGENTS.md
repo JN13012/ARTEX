@@ -5,6 +5,8 @@ défensifs en cybersécurité. La cible est un monolithe modulaire Go en monorep
 avec un SDK agentique généraliste interne et PostgreSQL comme persistance
 principale. Suivre la [roadmap](docs/ROADMAP.md) pour le périmètre et les
 prérequis du jalon autorisé.
+Pour intervenir dans le module SDK, suivre aussi ses
+[consignes spécifiques](sdk/AGENTS.md).
 
 ## Utilisation de la doc
 
