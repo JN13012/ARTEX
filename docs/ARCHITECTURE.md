@@ -1,7 +1,7 @@
 # ARGOS — Architecture
 
 **Version :** V2 — M2 Architecture Design  
-**Statut :** architecture logique soumise à validation. Qualification technique à réaliser en M3 après satisfaction de ses prérequis.
+**Statut :** orientations architecturales validées par le pilote à la clôture de M2. Vérifications techniques intégrées aux incréments.
 
 Ce document définit les responsabilités, les dépendances et les principes d'organisation d'Argos. Il décrit une cible de développement, et non des fonctionnalités déjà implémentées.
 
@@ -46,7 +46,7 @@ Les domaines INTEL, ATTACK, DEFEND et GOVERN partagent le même socle. Ils repr�
 | Tests et qualité | pytest, Ruff | Vérifications automatisées |
 | Intégration continue | GitHub Actions | Qualification des modifications |
 
-Python, LangChain, LangGraph, PostgreSQL, le monolithe modulaire et React constituent les choix structurants retenus. Les bibliothèques d'intégration et les versions exactes seront confirmées en M3. L’adoption des composants facultatifs suit un besoin et une qualification. Norma sert de référence d’étude. LangChain et LangGraph fournissent les primitives candidates du socle Python.
+Python, LangChain, LangGraph, PostgreSQL, le monolithe modulaire et React constituent les choix structurants retenus. Les incréments qui introduisent les bibliothèques d’intégration confirment leur compatibilité et les versions exactes. L’adoption des composants facultatifs suit un besoin et une qualification. Norma sert de référence d’étude. LangChain et LangGraph fournissent les primitives candidates du socle Python.
 
 ## 3. Architecture logique
 
@@ -173,7 +173,7 @@ L’application fait autorité sur les transitions visibles, y compris si plusie
 | Mémoire intersession | Informations conservées pour être réutilisées dans une autre session autorisée |
 | Historique métier | Travaux documentés, observations et constats conservés par l'application dans l'Exploration Graph |
 
-L’application résout le thread à partir d’une session autorisée. Un identifiant de thread ne confère aucun accès. Le transcript est la source de l’historique présenté à l’utilisateur, avec un support unique à choisir à partir de M3. Si la persistance native permet de conserver et restituer cet historique avec les garanties requises, elle peut servir de support. Le checkpoint est l’autorité de reprise technique et le contexte compacté est une projection. La compaction préserve l’accès autorisé aux échanges originaux et aux références de preuve. En cas d’échec de synthèse ou de fenêtre insuffisante, le traitement reste borné et rend la limite visible.
+L’application résout le thread à partir d’une session autorisée. Un identifiant de thread ne confère aucun accès. Le transcript est la source de l’historique présenté à l’utilisateur, avec un support unique à valider dans l’incrément qui introduit sa persistance. Si la persistance native permet de conserver et restituer cet historique avec les garanties requises, elle peut servir de support. Le checkpoint est l’autorité de reprise technique et le contexte compacté est une projection. La compaction préserve l’accès autorisé aux échanges originaux et aux références de preuve. En cas d’échec de synthèse ou de fenêtre insuffisante, le traitement reste borné et rend la limite visible.
 
 La mémoire intersession est facultative et l’agent initial fonctionne sans elle. Si elle est introduite, elle conserve la provenance des informations et respecte leur confidentialité et leur périmètre d'accès, y compris après reprise. Argos prévoit leur correction, leur suppression et une durée de conservation définie. L’application décide de l’admissibilité et de la portée de chaque entrée. Les index et copies consultables reflètent les corrections, retraits et restrictions. Une information mémorisée ne confère aucune autorisation. La résistance au Memory Poisoning fait partie de la qualification.
 
@@ -378,18 +378,19 @@ Un LLM Judge peut compléter l'évaluation des critères qualitatifs, avec un mo
 
 Selon l'évaluation, consigner le commit Argos, les versions des dépendances, les modèles et leurs configurations, les versions du corpus et du protocole, l'environnement matériel et logiciel, les résultats, les erreurs et les limites. La collecte, la conservation et le partage des données et des résultats respectent les exigences de confidentialité.
 
-### Qualification technologique initiale
+### Qualification intégrée
 
-Le [plan de qualification M3 du dossier de revue](M2_ARCHITECTURE_REVIEW.md#m25--préparation-de-m3)
-donne les questions, expériences, résultats attendus et conséquences d’échec.
-M3 qualifie les primitives nécessaires au premier parcours local. Les essais
-conditionnels suivent le besoin de l’incrément concerné. Les versions, les modèles
-et les adaptateurs du socle restent ouverts jusqu’aux résultats. Aucune garantie
-opérationnelle ne découle de la disponibilité d’une primitive dans le SDK.
+Les [contrôles transférés lors de la clôture de M2](M2_ARCHITECTURE_REVIEW.md#vérifications-intégrées-aux-incréments)
+précisent les critères, les résultats attendus et les conséquences d’échec.
+Chaque incrément vérifie ses primitives, ses intégrations et ses garanties
+avant de déclarer la capacité correspondante disponible. Les versions, les
+modèles et les adaptateurs sont confirmés par les incréments qui les utilisent.
+La disponibilité d’une primitive dans le SDK ne démontre aucune garantie
+opérationnelle.
 
 ### Conception fonctionnelle ultérieure
 
-Les résultats de M3 éclaireront les décisions suivantes, à prendre lorsque les besoins des incréments concernés seront établis.
+Les décisions suivantes sont prises lorsque les besoins des incréments concernés et les résultats de leurs vérifications sont établis.
 
 | Sujet | Décisions ouvertes |
 | --- | --- |

@@ -7,9 +7,9 @@ Les jalons suivent la [vision produit](VISION.md) et les responsabilités de l�
 | [M0](#m0) | V1 Archive | Clôturé |
 | [M1](#m1) | Clean Start & Product Vision | Clôturé |
 | [M1.1](#m11) | Documentation & Research | Clôturé à portée documentaire statique |
-| [M2](#m2) | Architecture Design | Candidat soumis au pilote et à validation indépendante |
-| [M3](#m3) | Technology Qualification | Prochain jalon, sous réserve de ses prérequis |
-| [M4](#m4) | Technical Planning | Planifié |
+| [M2](#m2) | Architecture Design | Clôturé, orientations validées par le pilote |
+| [M3](#m3) | Technology Qualification | Retiré, contrôles transférés aux incréments |
+| [M4](#m4) | Technical Planning | Prochaine étape de préparation |
 | [M5](#m5) | Core & Agentic Infrastructure | Planifié |
 | [M6](#m6) | Business State & Evidence | Planifié |
 | [M7](#m7) | Tools & Interoperability | Planifié |
@@ -46,7 +46,7 @@ Poser le point de départ d’Argos V2 et définir sa vision, ses domaines, son 
 
 ### M1.1
 
-Les études ont préparé la conception d’Argos V2. Le corpus ARTEX actif comprend les études 01 à 11, clôturées sur le plan documentaire statique selon les réserves de chaque étude. L’[index de recherche](research/README.md) donne accès aux canoniques, aux limites des études et aux pièces de traçabilité. Les qualifications du socle relèvent de M3.
+Les études ont préparé la conception d’Argos V2. Le corpus ARTEX actif comprend les études 01 à 11, clôturées sur le plan documentaire statique selon les réserves de chaque étude. L’[index de recherche](research/README.md) donne accès aux canoniques, aux limites des études et aux pièces de traçabilité. Les contrôles techniques du socle sont intégrés aux incréments qui l’introduisent.
 
 ### M2
 
@@ -54,22 +54,17 @@ Définir l’architecture logique, la stack, les responsabilités, les autorité
 
 - **Prérequis.** Vision et résultats de recherche disponibles pour la revue.
 - **Livrables.** Architecture cible, exigences de sécurité, conventions de développement, roadmap et [dossier de revue M2](M2_ARCHITECTURE_REVIEW.md).
-- **Validation.** L’audit indépendant examine la cohérence du dossier, les garanties indépendantes du modèle et la traçabilité des décisions ouvertes.
+- **Clôture.** Le pilote valide les orientations. La revue documentaire vérifie la cohérence du dossier, la conservation des garanties et l’affectation des contrôles aux incréments.
 
 ### M3
 
-Qualifier les choix technologiques sur des données synthétiques, des documents locaux et des fonctions sans effets externes.
-
-- **Prérequis.** Décision du pilote sur le dossier M2 et conclusions de la validation indépendante pertinentes pour le périmètre des essais.
-- **Livrable.** Bilan reproductible des versions, des modèles locaux et des primitives éprouvées, avec résultats et limites.
-- **Validation.** Exécuter les essais de socle et appliquer les conséquences décrites dans le [dossier M2](M2_ARCHITECTURE_REVIEW.md#m25--préparation-de-m3). Les essais conditionnels ou ultérieurs ne bloquent que les capacités qui en dépendent.
-- **Décisions ouvertes.** Versions compatibles, choix des modèles, mécanismes natifs adaptés et intégrations facultatives à examiner selon les besoins.
+La qualification préalable en campagne autonome est retirée. Les [contrôles transférés](M2_ARCHITECTURE_REVIEW.md#vérifications-intégrées-aux-incréments) font partie de la validation des capacités concernées.
 
 ### M4
 
-Traduire l’architecture et les résultats de M3 en un plan de réalisation par incréments, avec leurs dépendances et leurs critères de validation.
+Traduire l’architecture validée en plan de réalisation par incréments, avec leurs dépendances et leurs critères de validation. Définir les contrats utiles à C01, premier incrément du socle M5.
 
-- **Prérequis.** Résultats et limites de M3 documentés.
+- **Prérequis.** Orientations M2 validées et contrôles transférés aux incréments.
 - **Livrable.** Plan technique et contrats nécessaires aux premiers incréments.
 - **Validation.** Chaque incrément a un périmètre utile, des prérequis identifiés et des critères vérifiables. Les contrats des incréments ultérieurs restent à préciser au moment utile.
 
@@ -77,9 +72,9 @@ Traduire l’architecture et les résultats de M3 en un plan de réalisation par
 
 Mettre en place le socle Python, le CLI initial, la configuration et l’infrastructure agentique native de LangChain et LangGraph.
 
-- **Prérequis.** Socle qualifié en M3 et contrats nécessaires définis en M4.
+- **Prérequis.** Contrats nécessaires définis en M4.
 - **Livrable.** Depuis le CLI, poser une question sur un document local approuvé et recevoir une réponse structurée avec référence de source, via un modèle local et une fonction de lecture contrôlée. Retrouver la session et reprendre un traitement admissible après interruption.
-- **Validation.** Vérifier le parcours complet, la citation, le respect du périmètre documentaire, la séparation des sessions, l’arrêt, la reprise et la confidentialité. Vérifier les erreurs et limites visibles depuis le CLI.
+- **Validation.** Vérifier le parcours complet, la citation, le respect du périmètre documentaire, la séparation des sessions, l’arrêt, la reprise et la confidentialité. Vérifier les erreurs et limites visibles depuis le CLI. Appliquer les contrôles transférés à mesure que le socle introduit les capacités correspondantes, dès C01 pour celles de son périmètre.
 - **Décisions ouvertes.** Support des transcripts et modalités de persistance des sessions selon la qualification.
 
 ### M6
@@ -96,7 +91,7 @@ Définir les interfaces et l’inventaire des outils, ainsi que l’import struc
 
 - **Prérequis.** Contrats d’autorisation, d’entrée et de données applicables aux intégrations retenues.
 - **Livrable.** Inventaire initial, import supervisé pour les formats retenus et intégration MCP uniquement si le besoin et sa qualification le justifient.
-- **Validation.** Les résultats importés conservent leur provenance. Les autorisations, l’isolation, la révocation et les flux de données sont vérifiés sur les interfaces concernées.
+- **Validation.** Les résultats importés conservent leur provenance. Vérifier les autorisations, l’isolation, la révocation et les flux sur les interfaces concernées, ainsi que les erreurs et déconnexions si MCP est retenu.
 - **Décisions ouvertes.** Catalogue définitif des logiciels et formats, après l’étude comparative prévue dans l’architecture.
 
 ### M8
@@ -114,7 +109,7 @@ Définir les rôles et les workflows utiles aux parcours documentaires, défensi
 
 - **Prérequis.** Socle M5 et contrats des services retenus parmi M6 à M8.
 - **Livrable.** Parcours supervisés avec rôles, limites et mécanismes de reprise documentés.
-- **Validation.** Les scénarios contrôlés vérifient la qualité des résultats, les limites d’accès et la maîtrise des opérations par l’utilisateur.
+- **Validation.** Les scénarios contrôlés vérifient la qualité des résultats, les limites d’accès et la maîtrise des opérations par l’utilisateur. Si une délégation est retenue, vérifier le gain, le budget, le cloisonnement du contexte et l’arrêt effectif.
 - **Décisions ouvertes.** Répartition des rôles et adoption éventuelle de Deep Agents selon un besoin démontré.
 
 ### M10

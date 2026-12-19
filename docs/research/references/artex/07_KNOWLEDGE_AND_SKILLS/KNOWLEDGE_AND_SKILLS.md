@@ -150,7 +150,7 @@ Sans arrêter de nouvelle architecture, cette étude conduit à distinguer les b
 - Vérification des licences et de la provenance des corpus.
 - Tests de pertinence, de fidélité des citations et de résistance aux instructions non fiables sur des documents contrôlés.
 
-Les choix définitifs seront consolidés dans `RECOMMENDATIONS.md`. L’ajout de nouveaux référentiels doit répondre à un besoin documentaire identifié ; un Top 10 ne doit pas être présenté comme une classification exhaustive.
+Les orientations figurent dans le [dossier M2](../../../../M2_ARCHITECTURE_REVIEW.md). La [roadmap](../../../../ROADMAP.md#m8) situe les choix et vérifications des référentiels et skills. L’ajout de nouveaux référentiels doit répondre à un besoin documentaire identifié ; un Top 10 ne doit pas être présenté comme une classification exhaustive.
 
 ## 9. Maturité et limites de l’étude
 

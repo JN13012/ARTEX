@@ -17,7 +17,7 @@ La stack retenue repose sur un monolithe modulaire Python avec LangChain et Lang
 
 ## État du projet
 
-Les études de M1.1 sont clôturées. Le chantier de construction commence par la [qualification technologique M3](docs/ROADMAP.md#m3), selon ses prérequis. L’architecture M2 reste soumise à validation indépendante. M4 transforme les résultats de qualification en plan de réalisation et M5 implémente le premier socle agentique et le CLI.
+Les études de M1.1 et la conception M2 sont clôturées. La [planification technique M4](docs/ROADMAP.md#m4) prépare le premier incrément C01 du socle agentique M5. Les vérifications techniques et de sécurité font partie de chaque incrément concerné.
 
 ## Documentation
 

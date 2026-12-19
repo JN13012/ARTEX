@@ -76,7 +76,7 @@ La simplicité concerne l'organisation des composants et l'expérience utilisate
 
 ## 8. Qualification
 
-Avant de déclarer une garantie opérationnelle, vérifier son efficacité sur un périmètre identifié. M3 utilise des données synthétiques, des documents de test et des fonctions locales sans effets externes.
+Avant de déclarer une garantie opérationnelle, vérifier son efficacité sur un périmètre identifié. Vérifier les contrôles dans chaque incrément qui introduit ou modifie la capacité ou sa frontière de confiance. Pour les vérifications du socle, utiliser des données synthétiques, des documents locaux et des fonctions sans effets externes.
 
 Les contrôles couvrent notamment les prompt injections, les accès non autorisés, l'isolation, la révocation, la confidentialité, la séparation des sessions, l'intégrité des preuves, la cohérence de la reprise et la journalisation. Tous les contrôles obligatoires du périmètre annoncé doivent réussir. Une vérification absente ou non concluante reste explicitement non validée.
 

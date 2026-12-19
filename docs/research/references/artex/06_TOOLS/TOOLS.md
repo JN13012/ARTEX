@@ -1145,7 +1145,7 @@ Argos V1 distinguait cinq identifiants historiques, Nmap, Gobuster, ffuf, Hashca
 | MCP et navigateur | Poser les transports et surfaces nécessaires, les propriétaires de fermeture, la portée des sessions et la minimisation des données. Comparer les primitives disponibles avec le coût d’un cache, d’une projection ou d’un relais spécifique. |
 | Rôle de la preuve | Décider quelle donnée établit disponibilité, exposition, invocation, autorisation, réussite et preuve durable. Tester les branches de refus et les succès partiels avec des attentes indépendantes. |
 
-Ces questions complètent les décisions de conception ouvertes. Les choix architecturaux finaux relèvent de 12, après les études de frontière et de qualification.
+Ces questions éclairent les choix suivis dans le [dossier M2](../../../../M2_ARCHITECTURE_REVIEW.md). La [roadmap](../../../../ROADMAP.md#m7) situe les décisions et vérifications propres aux intégrations.
 
 <a id="couverture-technique"></a>
 ## Niveaux et principaux dénominateurs

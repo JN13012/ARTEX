@@ -1,7 +1,7 @@
 # ARGOS — Development
 
 **Version :** V2 — M2 Architecture Design  
-**Statut :** conventions de développement du dossier M2 soumis à validation. Outillage à qualifier en M3.
+**Statut :** conventions de développement du dossier M2 clôturé. Outillage à vérifier dans les incréments qui l’introduisent.
 
 Ce document définit la méthode de développement d'Argos. Il complète l'[architecture](ARCHITECTURE.md), les [exigences de sécurité](SECURITY.md) et les [consignes de contribution](../AGENTS.md). Les priorités et les livrables sont définis dans la [roadmap](ROADMAP.md).
 
@@ -30,7 +30,7 @@ Le niveau de formalisation, de documentation et de tests doit rester proportionn
 | Frontend | React, TypeScript et Vite |
 | Configuration | TOML, variables d'environnement, Pydantic Settings |
 
-La version Python, les versions compatibles des bibliothèques et les commandes d'installation seront confirmées en M3. Les commandes de ce guide décrivent l'outillage cible, pas une installation déjà opérationnelle.
+Confirmer la version Python, les versions compatibles des bibliothèques et les commandes d’installation dans les incréments qui introduisent ces dépendances. Les commandes de ce guide décrivent l'outillage cible, pas une installation déjà opérationnelle.
 
 Privilégier un environnement local reproductible. Les chemins propres à une machine, les secrets et les données de travail restent hors du dépôt. Les configurations d'exemple ne contiennent aucune donnée privée. Le mode de distribution et le gestionnaire de paquets frontend seront définis lorsqu'ils seront nécessaires.
 
@@ -42,7 +42,7 @@ Privilégier un environnement local reproductible. Les chemins propres à une ma
 - Annoter les interfaces publiques et les structures de données significatives. Utiliser Pydantic pour les contrats qui nécessitent une validation.
 - Préférer des fonctions et modules cohérents à une multiplication de classes, de wrappers et de couches intermédiaires.
 - Traiter les erreurs explicitement. Ne pas masquer les exceptions ni présenter une opération incomplète comme réussie.
-- Utiliser Ruff pour le linting et le formatage. Évaluer le besoin d'un vérificateur de types statique en M3.
+- Utiliser Ruff pour le linting et le formatage. Évaluer le besoin d’un vérificateur de types statique avec le socle Python.
 
 ### Frontend
 
@@ -74,7 +74,7 @@ Utiliser pytest pour les tests Python. Introduire les tests avec les fonctionnal
 | Sécurité | Vérifier les garanties applicables définies dans SECURITY.md. |
 | Performance | Mesurer les coûts et les régressions lorsque le besoin le justifie. |
 
-Les tests courants doivent être reproductibles, indépendants des fournisseurs cloud et fondés sur des données synthétiques ou expurgées. Les essais M3 utilisent des documents locaux, des données synthétiques et des fonctions sans effets externes. Le [dossier M2](M2_ARCHITECTURE_REVIEW.md#m25--préparation-de-m3) fixe les questions et témoins initiaux. Pour chaque essai, préparer avant exécution un résultat attendu indépendant, les limites d’environnement, les critères d’acceptation et la conséquence d’un échec. Conserver les versions, la configuration expurgée et les résultats effectivement observés. Distinguer une primitive absente, un essai non exécuté, un résultat inconclusif et un échec.
+Les tests courants doivent être reproductibles, indépendants des fournisseurs cloud et fondés sur des données synthétiques ou expurgées. Les vérifications des primitives du socle utilisent des documents locaux, des données synthétiques et des fonctions sans effets externes. Le [dossier M2](M2_ARCHITECTURE_REVIEW.md#vérifications-intégrées-aux-incréments) indique les contrôles à intégrer aux incréments concernés. Pour chaque essai, préparer avant exécution un résultat attendu indépendant, les limites d’environnement, les critères d’acceptation et la conséquence d’un échec. Conserver les versions, la configuration expurgée et les résultats effectivement observés. Distinguer une primitive absente, un essai non exécuté, un résultat inconclusif et un échec.
 
 Les essais avec un modèle réel sont séparés des tests déterministes ; leurs conditions et leurs limites sont documentées.
 
@@ -86,8 +86,7 @@ La [stratégie d'évaluation de l'architecture](ARCHITECTURE.md#8-qualification-
 
 | Étape | Vérification |
 | --- | --- |
-| M3 | Qualifier les choix technologiques initiaux et documenter les limites observées. |
-| Développement | Ajouter ou adapter les tests associés à la fonctionnalité et à ses garanties. |
+| Incrément de développement | Ajouter ou adapter les tests associés à la capacité. Vérifier ses choix technologiques et ses garanties, puis consigner les résultats et les limites. |
 | CI | Exécuter les vérifications automatisées pertinentes et détecter les régressions. |
 | Évaluations périodiques | Réévaluer la qualité des analyses et les performances sur un périmètre documenté. |
 | Releases | Valider l'ensemble des capacités annoncées sur la version à publier et consigner les limites connues. |
