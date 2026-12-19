@@ -1,5 +1,9 @@
 # Argos V2 — Revue d’architecture M2
 
+> Archive de la conception du socle Python antérieur à la réinitialisation Go.
+> Les jalons et arbitrages ci-dessous décrivent ce chantier historique.
+> Voir le [cadrage en vigueur](ARCHITECTURE.md).
+
 Base examinée : `main`, `ca90f98051ad1545e8cc56d1d2dc6e135329d4c2`. M2 clôturé sur décision du pilote. Les orientations sont validées et les contrôles d’implémentation sont rattachés aux incréments. Périmètre : moteur local générique, consultation documentaire, usages défensifs et revue supervisée de résultats fournis.
 
 ## M2.1 — Diagnostic initial
@@ -53,7 +57,7 @@ PostgreSQL, le monolithe modulaire et un frontend React différé sont des orien
 1. **Socle local natif.** Conserver le monolithe Python et LangChain sur LangGraph, avec inférence locale prioritaire et PostgreSQL comme cible structurée. Les études 01–04 situent les responsabilités du SDK et de l’hôte. La composition Python réutilise la boucle native. Les versions et garanties de la composition restent à éprouver.
 2. **Autorités et reprise.** Attribuer session, transcript, décisions et état visible à l’application, checkpoints à LangGraph, constats aux services métier, pièces originales à Evidence, rapports à Reports et cohérence des archives à Storage. Les études 03, 05, 08 et 10 décrivent des supports et frontières de commit dont les états peuvent diverger. La conception explicite la publication, la restauration, les droits à la lecture et le rapprochement après interruption.
 3. **Sécurité et limites de confiance.** Garder les contrôles d’accès et d’environnement indépendants des propositions du modèle. La supervision ouvre ou ferme les opérations du parcours. Les études 04, 06 et 09 justifient la distinction entre fonctionnalité présente, exposition, droit effectif et arrêt confirmé. Les études 07, 08 et 10 justifient le suivi de provenance, le retrait des copies consultables et le cloisonnement des captures.
-4. **Incréments utiles.** M5 valide un parcours générique de consultation d’un document local depuis le CLI. M6 ajoute le dossier métier et ses preuves. M7 et M8 enrichissent selon les contrats utilisés. M9 assemble les services nécessaires à chaque parcours supervisé. M10 restitue les preuves et limites. M11 et M12 suivent les contrats des services exposés. M13 consolide les mesures conduites au fil des incréments. [Roadmap](ROADMAP.md)
+4. **Incréments utiles.** M5 valide un parcours générique de consultation d’un document local depuis le CLI. M6 ajoute le dossier métier et ses preuves. M7 et M8 enrichissent selon les contrats utilisés. M9 assemble les services nécessaires à chaque parcours supervisé. M10 restitue les preuves et limites. M11 et M12 suivent les contrats des services exposés. M13 consolide les mesures conduites au fil des incréments. [Roadmap historique](https://github.com/JN13012/argos/blob/8a0670c1634810f726172fc17c284e9286621a70/docs/ROADMAP.md)
 5. **Évaluation proportionnée.** L’étude 11 distingue les règles déclarées, le calcul effectif et la preuve d’exécution. Le socle reçoit des oracles indépendants et des témoins d’échec. La couverture métier, la couverture logicielle, la qualité des analyses et le respect des garanties gardent leurs propres populations et résultats.
 
 ### Décisions et arbitrages
