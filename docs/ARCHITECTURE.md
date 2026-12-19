@@ -46,7 +46,7 @@ Les domaines INTEL, ATTACK, DEFEND et GOVERN partagent le même socle. Ils repr�
 | Tests et qualité | pytest, Ruff | Vérifications automatisées |
 | Intégration continue | GitHub Actions | Qualification des modifications |
 
-Python, LangChain, LangGraph, PostgreSQL, le monolithe modulaire et React constituent les choix structurants retenus. Les bibliothèques d'intégration et les versions exactes seront confirmées en M3. Les composants facultatifs ne sont pas des dépendances obligatoires.
+Python, LangChain, LangGraph, PostgreSQL, le monolithe modulaire et React constituent les choix structurants retenus. Les bibliothèques d'intégration et les versions exactes seront confirmées en M3. L’adoption des composants facultatifs suit un besoin et une qualification. Norma sert de référence d’étude. LangChain et LangGraph fournissent les primitives candidates du socle Python.
 
 ## 3. Architecture logique
 
@@ -71,7 +71,7 @@ flowchart TD
         LG["LangGraph"]
         LLM["LLM Providers<br/>Ollama · fournisseurs cloud facultatifs"]
         AGENT --> LC
-        LC --> LG
+        LC -->|Agent assemblé sur| LG
         LC --> LLM
     end
 
@@ -128,6 +128,8 @@ La couche Application expose au CLI et à l'API les services communs aux domaine
 
 Le CLI est prioritaire et peut appeler les services Python directement. Le frontend React utilise FastAPI ; REST sert aux requêtes et SSE à la restitution progressive des événements. Les deux interfaces appliquent les mêmes garanties d'accès aux données.
 
+Les interfaces soumettent les commandes et les lectures aux services applicatifs avec l’identité de l’opérateur. Ces services vérifient les droits et répondent avec des résultats et états applicatifs. Le frontend présente ces réponses. Le flux SSE projette les événements autorisés. Après une coupure, le client retrouve l’état courant auprès de l’application et signale toute lacune d’historique.
+
 L'expérience utilisateur est unifiée, sans modes Pro et Guidé distincts. Les informations techniques et les réglages avancés sont accessibles progressivement, en fonction des besoins et permissions de l'utilisateur.
 
 ### Agent Core
@@ -149,6 +151,17 @@ Les middlewares permettent d'intervenir dans la préparation du contexte, les ap
 
 Ollama est le fournisseur local privilégié. L'accès aux fournisseurs cloud demeure facultatif et soumis à une configuration explicite des flux de données. Le choix des modèles, leur compatibilité et le comportement de la télémétrie seront qualifiés.
 
+### Objectifs, décisions et cycle de vie
+
+L’application admet une demande associée à un opérateur, à une session et à des ressources autorisées. Elle conserve l’objectif approuvé et sa portée. L’Agent Core reçoit le contexte et les fonctions locales autorisées pour produire une réponse ou une proposition structurée. Les plans et hypothèses du modèle restent des propositions. L’opérateur ou une règle applicative explicite décide de leur disposition selon le parcours. L’application consigne la décision, son auteur et les références utilisées.
+
+1. À l’admission, l’application rattache l’exécution à la session, vérifie les droits et fixe les limites applicables. Le runtime assure le suivi du traitement.
+2. En exécution, LangGraph fait progresser l’état technique. L’application valide les résultats et écrit les mutations métier par ses services. Les parcours initiaux utilisent des documents locaux et des fonctions contrôlées. Les analyses de sécurité portent sur des documents ou résultats fournis et sont supervisées.
+3. En attente de décision, en interruption ou en erreur, l’application expose le motif et les éléments durables. Une demande d’arrêt, un budget atteint et un arrêt confirmé sont observables séparément. Après révocation ou arrêt, les résultats tardifs ne publient aucune mutation ou divulgation devenue interdite.
+4. À la reprise, l’application revalide les droits et les limites, puis rapproche le checkpoint du dernier état durable. Un résultat déjà acquis est réutilisé à partir de sa référence. Une écriture incertaine exige un rapprochement avant nouvelle tentative. En clôture, l’application publie le résultat vérifié, le résultat partiel avec ses limites ou la raison de l’échec.
+
+L’application fait autorité sur les transitions visibles, y compris si plusieurs interfaces demandent une reprise. La coordination des écritures et la prévention des transitions concurrentes contradictoires sont des contrats à qualifier puis à concevoir. Le premier parcours se réalise avec un agent. Toute délégation documentaire ou défensive ultérieure nécessite un bénéfice démontré, une portée de lecture propre, un budget borné et une supervision conservant la maîtrise de l’arrêt et de la publication.
+
 ### Context, Session, State et Memory
 
 | Concept | Définition |
@@ -160,9 +173,9 @@ Ollama est le fournisseur local privilégié. L'accès aux fournisseurs cloud de
 | Mémoire intersession | Informations conservées pour être réutilisées dans une autre session autorisée |
 | Historique métier | Travaux documentés, observations et constats conservés par l'application dans l'Exploration Graph |
 
-Argos privilégie les mécanismes natifs de LangChain et LangGraph pour le contexte, la persistance des sessions et, si nécessaire, la mémoire intersession. La compaction résume ou réduit le contexte pour maîtriser sa taille. Elle ne remplace ni les données originales ni les preuves. La reprise d'un checkpoint ne prouve pas qu'un effet externe a été annulé ou achevé. Un état incertain doit rester explicite.
+L’application résout le thread à partir d’une session autorisée. Un identifiant de thread ne confère aucun accès. Le transcript est la source de l’historique présenté à l’utilisateur, avec un support unique à choisir à partir de M3. Si la persistance native permet de conserver et restituer cet historique avec les garanties requises, elle peut servir de support. Le checkpoint est l’autorité de reprise technique et le contexte compacté est une projection. La compaction préserve l’accès autorisé aux échanges originaux et aux références de preuve. En cas d’échec de synthèse ou de fenêtre insuffisante, le traitement reste borné et rend la limite visible.
 
-La mémoire intersession conserve la provenance des informations et respecte leur confidentialité et leur périmètre d'accès, y compris après reprise. Argos prévoit leur correction, leur suppression et une durée de conservation définie. Une information mémorisée ne confère aucune autorisation. La résistance au Memory Poisoning fait partie de la qualification.
+La mémoire intersession est facultative et l’agent initial fonctionne sans elle. Si elle est introduite, elle conserve la provenance des informations et respecte leur confidentialité et leur périmètre d'accès, y compris après reprise. Argos prévoit leur correction, leur suppression et une durée de conservation définie. L’application décide de l’admissibilité et de la portée de chaque entrée. Les index et copies consultables reflètent les corrections, retraits et restrictions. Une information mémorisée ne confère aucune autorisation. La résistance au Memory Poisoning fait partie de la qualification.
 
 Lessons, la conservation d'enseignements issus des travaux, reste un sujet de recherche. Le RSI et l'évolution automatisée du harness sont reportés. Un Memory Engine ou un Learning Engine propriétaire nécessiterait un besoin démontré.
 
@@ -175,7 +188,9 @@ Argos reprend le principe du double graphe d'ARTEX pour structurer les données 
 - L'**Asset Graph** représente les actifs connus et leurs relations. La présence d'un actif dans l'inventaire ne confère aucune autorisation. Les règles de Policy déterminent le périmètre autorisé.
 - L'**Exploration Graph** représente les travaux documentés, les observations et les constats associés aux actifs concernés.
 
-Le **Coverage Ledger** est un registre documentaire qui consigne l'étendue, les résultats et les limites des analyses réalisées sur un périmètre déclaré.
+Les services métier contrôlent l’identité et les relations des actifs et des travaux. Ils distinguent ce qui a été fourni, observé, proposé ou vérifié. Chaque assertion conserve son origine et ses liens vers les éléments justificatifs disponibles.
+
+Le **Coverage Ledger** consigne les travaux sur un périmètre déclaré et versionné. Chaque entrée identifie l’unité évaluée, le statut, sa justification et les preuves ou limites associées. Les unités non évaluées, exclues et inconclusives restent explicites. Un changement de périmètre préserve la lecture historique du dénominateur.
 
 - La **couverture logicielle** indique les parties du code exercées par les tests.
 - La **couverture fonctionnelle** indique les fonctionnalités validées sur le périmètre annoncé.
@@ -245,7 +260,7 @@ Le runtime et son environnement assurent les contrôles indépendants nécessair
 | Metrics | Mesure la latence, la consommation de tokens, les coûts et les erreurs. |
 | Reports | Le module `reports/` restitue les analyses et les preuves associées. Il distingue les observations, les hypothèses, les constats vérifiés et les limites de l'évaluation. |
 
-Les constats référencent les preuves qui les étayent. Les rapports indiquent les versions des constats et des preuves utilisées et préservent les sources originales. Un rapport reste consultable comme restitution historique et est signalé comme obsolète lorsqu'un constat ou une preuve de référence a été révisé ou invalidé. Une référence introuvable est signalée comme non vérifiable. Une empreinte seule ne démontre ni l'authenticité d'une source ni la validité d'un constat. Les traces techniques du framework ne sont pas automatiquement des preuves métier.
+Evidence vérifie la disponibilité, l’intégrité et le rattachement de la pièce à son contexte. Le service métier décide si elle étaye le constat selon les critères du parcours. Seules les pièces publiées et vérifiées sont admissibles comme preuves disponibles. Le rapprochement des métadonnées et fichiers doit rendre visibles les états incomplets et protéger les écritures acquises lors d’un nouvel essai. Les constats référencent les preuves qui les étayent. Les rapports indiquent les versions des constats et des preuves utilisées et préservent les sources originales. Un rapport reste consultable comme restitution historique et est signalé comme obsolète lorsqu'un constat ou une preuve de référence a été révisé ou invalidé. Une référence introuvable est signalée comme non vérifiable. Une empreinte seule ne démontre ni l'authenticité d'une source ni la validité d'un constat. Les traces techniques du framework ne sont pas automatiquement des preuves métier.
 
 L'observabilité privilégie les mécanismes natifs de Python et des frameworks utilisés. Les métriques techniques sont collectées indépendamment des captures détaillées, qui peuvent contenir des données sensibles et dont l'activation est explicite. Les journaux, traces et captures sont soumis aux règles de confidentialité. La télémétrie externe est désactivée par défaut. LangSmith et OpenTelemetry restent des options à étudier.
 
@@ -256,9 +271,11 @@ PostgreSQL fournit la persistance structurée et transactionnelle. Le système d
 | Données | Support cible | Autorité logique |
 | --- | --- | --- |
 | Sessions et rattachement utilisateur | PostgreSQL | Application |
+| Objectifs admis, décisions et état visible des traitements | PostgreSQL | Application |
+| Droits et règles applicables | Configuration et données privées selon le déploiement | Autorité opérateur pour les droits, Policy pour leur évaluation |
 | Checkpoints et état technique des threads | PostgreSQL via LangGraph | LangGraph |
-| Transcripts | Stockage local privé, support à qualifier | Agent / application selon les données |
-| Mémoire entre sessions | PostgreSQL via LangGraph Store si nécessaire | Agent / application selon les données |
+| Transcripts | Support local unique à qualifier | Application pour l’historique, avec persistance native si admissible |
+| Mémoire entre sessions | LangGraph Store si la capacité est adoptée, support à qualifier | Application pour l’admissibilité, la portée et la correction |
 | État et constats métier | PostgreSQL | Application |
 | Asset Graph | PostgreSQL | Application |
 | Exploration Graph | PostgreSQL | Application |
@@ -267,11 +284,14 @@ PostgreSQL fournit la persistance structurée et transactionnelle. Le système d
 | Contenu original des preuves | Fichiers privés | Evidence |
 | Référentiels, documents et skills | Fichiers | Knowledge / Skills |
 | Index documentaire, si nécessaire | PostgreSQL avec pgvector si un index vectoriel est justifié | Knowledge |
-| Rapports et archives | Fichiers privés et références en base si nécessaire | Reports / Storage |
+| Rapports | Fichiers privés et références en base si nécessaire | Reports |
+| Inventaire de sauvegarde et archives | Métadonnées et fichiers privés | Storage pour la cohérence du jeu restauré |
 | Événements d'audit | Stockage local privé, support à qualifier | Application |
 | Journaux, traces, métriques et captures conservés | Stockage local privé, formats à qualifier | Composant producteur |
 
 La conservation et l'archivage reposent sur un stockage local privé, avec des règles de rétention par catégorie de données. Les sauvegardes couvrent PostgreSQL et les artefacts privés associés. Les contrôles portent sur l'intégrité, les droits d'accès et la cohérence des références après interruption ou restauration. Des essais de restauration vérifient que l'ensemble est utilisable avec les droits prévus.
+
+Une sauvegarde vise la récupération d’un jeu cohérent de données. Une archive préserve un périmètre et des versions définis. Un export est une restitution sélective. Chaque opération déclare son inventaire, ses dépendances et ses omissions. Avant remise en service, la restauration vérifie les versions, les références, les collisions d’identité et les droits en vigueur. Les nettoyages partiels restent visibles jusqu’à résolution.
 
 Les formats, migrations, droits, durées de rétention et procédures de sauvegarde et de restauration seront définis avant l'usage des données réelles. La compression avancée, la déduplication et le stockage distant S3 sont reportés jusqu'à ce qu'un besoin soit démontré.
 
@@ -286,7 +306,7 @@ La gestion des ressources privilégie les mécanismes existants plutôt qu'un ge
 - Pydantic Settings : validation des paramètres applicatifs.
 - Ressources externes : réutilisation des installations existantes, sans dupliquer les binaires ni les corpus dans le dépôt. La disponibilité, la provenance et les versions doivent pouvoir être vérifiées. Un diagnostic `argos doctor` pourra être introduit lorsque les dépendances seront présentes.
 
-La priorité entre fichiers de configuration et variables d'environnement, les chemins locaux et la stratégie de distribution restent à préciser. Aucun chemin propre à un poste ne doit être imposé dans le code versionné.
+L’application valide la configuration effective avant admission et conserve sa référence expurgée pour diagnostiquer et reproduire un traitement. La disponibilité d’une ressource reste distincte des droits qui s’y appliquent. La priorité entre fichiers de configuration et variables d'environnement, les chemins locaux et la stratégie de distribution restent à préciser. Aucun chemin propre à un poste ne doit être imposé dans le code versionné.
 
 ## 7. Arborescence cible
 
@@ -360,25 +380,12 @@ Selon l'évaluation, consigner le commit Argos, les versions des dépendances, l
 
 ### Qualification technologique initiale
 
-M3 doit vérifier les hypothèses technologiques avant l'implémentation métier. Les essais de framework utiliseront des données synthétiques, des documents locaux et des fonctions sans effets externes.
-
-| Sujet | Vérification attendue |
-| --- | --- |
-| Dépendances | Versions compatibles, installation reproductible et licences |
-| Modèles locaux | Compatibilité, sorties structurées, latence et consommation |
-| Sessions et contexte | Persistance, reprise, fidélité des résumés et maîtrise de la taille |
-| Mémoire intersession | Provenance, confidentialité, cloisonnement après reprise, correction, suppression, rétention et résistance au Memory Poisoning |
-| PostgreSQL | Intégration des checkpoints, migrations et cohérence avec les artefacts privés |
-| Knowledge | Exactitude des recherches par identifiant, pertinence des résultats lexicaux, fidélité des citations, provenance, licences, intégrité et confidentialité |
-| Recherche sémantique et RAG, si envisagés | Apport sur le corpus visé par rapport à la recherche exacte ou lexicale |
-| MCP | Compatibilité protocolaire, erreurs et confidentialité sur services de test sans effets externes |
-| Observabilité | Traçabilité des événements d'audit, corrélation des traitements, fiabilité des mesures et séparation entre métriques et captures détaillées |
-| Confidentialité | Vérification des flux fournisseurs, de la protection des captures et de la désactivation par défaut de la télémétrie externe |
-| Preuves et rapports | Détection des altérations, vérification des références et signalement des rapports obsolètes |
-| Cycle de vie | Rétention, vérification des sauvegardes et essais de restauration cohérente de PostgreSQL et des artefacts privés |
-| Simplicité | Justification des dépendances et absence de duplication inutile |
-
-Dans M3 Technology Qualification, il reste à confirmer la version de Python et les versions verrouillées des dépendances, à choisir et qualifier les modèles LLM initiaux, et à vérifier les primitives de session, de persistance et de reprise. Les essais caractérisent notamment les supports possibles des transcripts, le comportement des accès concurrents à PostgreSQL et les mécanismes natifs d'observabilité. Les critères de qualification seront définis avant les essais. Aucun niveau de performance ou de sécurité non démontré n'est revendiqué.
+Le [plan de qualification M3 du dossier de revue](M2_ARCHITECTURE_REVIEW.md#m25--préparation-de-m3)
+donne les questions, expériences, résultats attendus et conséquences d’échec.
+M3 qualifie les primitives nécessaires au premier parcours local. Les essais
+conditionnels suivent le besoin de l’incrément concerné. Les versions, les modèles
+et les adaptateurs du socle restent ouverts jusqu’aux résultats. Aucune garantie
+opérationnelle ne découle de la disponibilité d’une primitive dans le SDK.
 
 ### Conception fonctionnelle ultérieure
 
@@ -397,7 +404,7 @@ Les résultats de M3 éclaireront les décisions suivantes, à prendre lorsque l
 - [Index des recherches](research/README.md).
 - [Architecture ARTEX](research/references/artex/01_ARCHITECTURE/ARCHITECTURE.md) et [ARTEX / Norma — frontières de confiance](research/references/artex/09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md).
 - [ARTEX — Double Graph & Coverage](research/references/artex/05_DOUBLE_GRAPH/DOUBLE_GRAPH.md).
-- [ARTEX — Tools & MCP](research/references/artex/06_TOOLS/TOOLS.md) et [recommandations pour Argos V2](research/references/artex/12_RECOMMENDATIONS/RECOMMENDATIONS.md).
+- [ARTEX — Tools & MCP](research/references/artex/06_TOOLS/TOOLS.md).
 - Étude 03 clôturée. [SDK Norma natif F](research/references/artex/03_NORMA_SDK/NORMA_SDK.md) · [Intégration dans ARTEX](research/references/artex/03_NORMA_SDK/NORMA_SDK_INTEGRATION.md) · [Filiation et écarts C/F/O/P](research/references/artex/03_NORMA_SDK/NORMA_SDK_DIFF.md).
 - [ARTEX — Knowledge & Skills](research/references/artex/07_KNOWLEDGE_AND_SKILLS/KNOWLEDGE_AND_SKILLS.md).
 - [ARTEX — Memory & Lessons](research/references/artex/08_MEMORY_AND_LESSONS/MEMORY_AND_LESSONS.md).

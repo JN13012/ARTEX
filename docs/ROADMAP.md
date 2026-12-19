@@ -7,7 +7,7 @@ Les jalons suivent la [vision produit](VISION.md) et les responsabilités de l�
 | [M0](#m0) | V1 Archive | Clôturé |
 | [M1](#m1) | Clean Start & Product Vision | Clôturé |
 | [M1.1](#m11) | Documentation & Research | Clôturé à portée documentaire statique |
-| [M2](#m2) | Architecture Design | Soumis à validation indépendante |
+| [M2](#m2) | Architecture Design | Candidat soumis au pilote et à validation indépendante |
 | [M3](#m3) | Technology Qualification | Prochain jalon, sous réserve de ses prérequis |
 | [M4](#m4) | Technical Planning | Planifié |
 | [M5](#m5) | Core & Agentic Infrastructure | Planifié |
@@ -21,6 +21,8 @@ Les jalons suivent la [vision produit](VISION.md) et les responsabilités de l�
 | [M13](#m13) | System Qualification & Benchmarks | Planifié |
 
 La sécurité, l’observabilité, les tests, les benchmarks, la qualité du code et la documentation accompagnent chaque incrément. Les contrats techniques sont définis progressivement avant les incréments qui en dépendent. Les interfaces natives sont privilégiées et une abstraction est introduite lorsqu’un besoin concret la justifie. Voir les [garanties de sécurité](SECURITY.md) et le [guide de développement](DEVELOPMENT.md).
+
+M5 livre le premier parcours générique de bout en bout. Après M5, M6 et M8 peuvent progresser indépendamment. M7 dépend des contrats M6 pour les imports persistants qui alimentent les preuves. M9 compose les services requis par chaque parcours. M11 expose un service dès que son contrat est prêt, y compris si d’autres jalons métier sont encore en cours.
 
 Les évaluations documentaires et défensives accompagnent le développement. Le choix des corpus et des protocoles reste soumis à qualification. Voir la [stratégie d’évaluation](ARCHITECTURE.md#8-qualification-et-décisions-ouvertes) et l’[étude ARTEX sur les benchmarks](research/references/artex/11_BENCHMARKS/BENCHMARKS.md).
 
@@ -44,23 +46,23 @@ Poser le point de départ d’Argos V2 et définir sa vision, ses domaines, son 
 
 ### M1.1
 
-Les études ont préparé la conception d’Argos V2. Le corpus ARTEX est clôturé à portée documentaire statique (12/12). L’[index de recherche](research/README.md) donne accès aux canoniques, aux limites des études et aux pièces de traçabilité. Les qualifications du socle relèvent de M3.
+Les études ont préparé la conception d’Argos V2. Le corpus ARTEX actif comprend les études 01 à 11, clôturées sur le plan documentaire statique selon les réserves de chaque étude. L’[index de recherche](research/README.md) donne accès aux canoniques, aux limites des études et aux pièces de traçabilité. Les qualifications du socle relèvent de M3.
 
 ### M2
 
 Définir l’architecture logique, la stack, les responsabilités, les autorités sur les données et les frontières de sécurité.
 
 - **Prérequis.** Vision et résultats de recherche disponibles pour la revue.
-- **Livrables.** Architecture cible, exigences de sécurité, conventions de développement et roadmap.
+- **Livrables.** Architecture cible, exigences de sécurité, conventions de développement, roadmap et [dossier de revue M2](M2_ARCHITECTURE_REVIEW.md).
 - **Validation.** L’audit indépendant examine la cohérence du dossier, les garanties indépendantes du modèle et la traçabilité des décisions ouvertes.
 
 ### M3
 
 Qualifier les choix technologiques sur des données synthétiques, des documents locaux et des fonctions sans effets externes.
 
-- **Prérequis.** Architecture cible et conclusions d’audit pertinentes pour le périmètre des essais.
+- **Prérequis.** Décision du pilote sur le dossier M2 et conclusions de la validation indépendante pertinentes pour le périmètre des essais.
 - **Livrable.** Bilan reproductible des versions, des modèles locaux et des primitives éprouvées, avec résultats et limites.
-- **Validation.** Les critères de qualification définis dans l’architecture sont vérifiés sur le périmètre annoncé. Les essais absents ou inconclusifs sont identifiés.
+- **Validation.** Exécuter les essais de socle et appliquer les conséquences décrites dans le [dossier M2](M2_ARCHITECTURE_REVIEW.md#m25--préparation-de-m3). Les essais conditionnels ou ultérieurs ne bloquent que les capacités qui en dépendent.
 - **Décisions ouvertes.** Versions compatibles, choix des modèles, mécanismes natifs adaptés et intégrations facultatives à examiner selon les besoins.
 
 ### M4
@@ -76,8 +78,8 @@ Traduire l’architecture et les résultats de M3 en un plan de réalisation par
 Mettre en place le socle Python, le CLI initial, la configuration et l’infrastructure agentique native de LangChain et LangGraph.
 
 - **Prérequis.** Socle qualifié en M3 et contrats nécessaires définis en M4.
-- **Livrable.** Socle local reproductible, tests et parcours CLI contrôlé couvrant les primitives de contexte, de session et d’état technique retenues.
-- **Validation.** Les vérifications du socle, notamment la persistance et la reprise sur les parcours annoncés, réussissent dans le périmètre prévu.
+- **Livrable.** Depuis le CLI, poser une question sur un document local approuvé et recevoir une réponse structurée avec référence de source, via un modèle local et une fonction de lecture contrôlée. Retrouver la session et reprendre un traitement admissible après interruption.
+- **Validation.** Vérifier le parcours complet, la citation, le respect du périmètre documentaire, la séparation des sessions, l’arrêt, la reprise et la confidentialité. Vérifier les erreurs et limites visibles depuis le CLI.
 - **Décisions ouvertes.** Support des transcripts et modalités de persistance des sessions selon la qualification.
 
 ### M6
@@ -85,7 +87,7 @@ Mettre en place le socle Python, le CLI initial, la configuration et l’infrast
 Mettre en place l’état métier, l’Asset Graph, l’Exploration Graph, le Coverage Ledger et la conservation des preuves originales.
 
 - **Prérequis.** Socle M5 et contrats de données et de persistance définis.
-- **Livrable.** Persistance métier PostgreSQL et preuves avec métadonnées et artefacts privés associés.
+- **Livrable.** Parcours CLI de revue d’un dossier fourni, avec actifs, observations, couverture versionnée et preuves privées consultables par référence.
 - **Validation.** L’autorité des données, leur provenance, l’intégrité des preuves, la portée de la couverture et la cohérence entre la base et les fichiers après restauration sont vérifiables.
 
 ### M7
@@ -102,7 +104,7 @@ Définir les interfaces et l’inventaire des outils, ainsi que l’import struc
 Introduire le socle documentaire retenu, sa consultation en lecture seule et les skills méthodologiques.
 
 - **Prérequis.** Socle M5 et provenance, licences et intégrité des ressources vérifiées.
-- **Livrable.** Référentiels versionnés, `knowledge_lookup` et skills approuvées au format `SKILL.md`.
+- **Livrable.** Référentiels versionnés et consultation locale via `knowledge_lookup`. Introduire les skills approuvées au format `SKILL.md` avec le premier parcours de revue ou de restitution qui en bénéficie.
 - **Validation.** Recherche exacte et lexicale, fidélité des citations et séparation entre ressources documentaires et autorisations vérifiées.
 - **Décisions ouvertes.** Recherche sémantique, indexation vectorielle et sources dynamiques selon les besoins établis.
 

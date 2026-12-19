@@ -38,6 +38,8 @@ LangChain et LangGraph fournissent des interfaces techniques. Leur utilisation n
 
 Argos privilégie les traitements et le stockage locaux. Le recours à un fournisseur cloud est facultatif et soumis à un choix explicite. Les transferts de données doivent respecter les permissions et la confidentialité ; la télémétrie externe est désactivée par défaut comme objectif de conception.
 
+Les flux vers un fournisseur de modèles, un connecteur, la télémétrie et les exports ont chacun une destination, des données admissibles et une décision explicite. Une configuration de modèle n’autorise pas les autres destinations. Les compteurs et métadonnées restent distincts des captures détaillées. Une capture activée reste soumise au contrôle d’accès et à la rétention.
+
 Les secrets, clés, configurations privées, bases de données, rapports et preuves sensibles restent hors Git. Les accès, sauvegardes, exports et journaux doivent protéger les informations privées. Les secrets ne sont pas transmis aux modèles ou inscrits dans les traces sans nécessité et autorisation explicites.
 
 ## 5. Journalisation, preuves et intégrité
@@ -66,7 +68,9 @@ Les conventions et procédures de réalisation sont définies dans [DEVELOPMENT.
 
 Les opérations ayant des effets nécessitent une autorisation explicite, un périmètre et des limites identifiables. Une autorisation absente, expirée, révoquée ou incompatible ne permet pas l'opération. Les modifications de droits relèvent d'une autorité indépendante du modèle.
 
-Les contrôles applicatifs et l'isolation effective des accès aux fichiers, secrets et communications réseau préservent les frontières de confiance. L'arrêt et la révocation restent effectifs indépendamment du LLM. Après interruption, un effet incertain reste signalé comme tel.
+Les contrôles d’accès s’appliquent à l’admission, aux lectures de documents, de sessions, de traces ou de preuves, ainsi qu’à la reprise et à la restitution. Une référence, un cache ou une archive ne prolonge aucun droit. La décision suit l’identité et les droits en vigueur. Les branches d’erreur et les réponses tardives respectent les mêmes contrôles.
+
+Les contrôles applicatifs et l'isolation effective des accès aux fichiers, secrets et communications réseau préservent les frontières de confiance. L'arrêt et la révocation restent effectifs indépendamment du LLM. Après interruption, un effet incertain reste signalé comme tel. La reprise revalide les droits et rapproche l’état durable avant toute nouvelle tentative. Les écritures et publications tardives sont refusées lorsqu’elles ne satisfont plus leurs conditions d’admission.
 
 La simplicité concerne l'organisation des composants et l'expérience utilisateur, non la suppression des garanties. Éviter les duplications sans affaiblir les contrôles aux frontières de confiance. Les mécanismes précis seront définis et qualifiés selon les besoins et le déploiement.
 

@@ -74,7 +74,9 @@ Utiliser pytest pour les tests Python. Introduire les tests avec les fonctionnal
 | Sécurité | Vérifier les garanties applicables définies dans SECURITY.md. |
 | Performance | Mesurer les coûts et les régressions lorsque le besoin le justifie. |
 
-Les tests courants doivent être reproductibles, indépendants des fournisseurs cloud et fondés sur des données synthétiques ou expurgées. Les essais M3 utilisent des documents locaux, des données synthétiques et des fonctions sans effets externes. Les essais avec un modèle réel sont séparés des tests déterministes ; leurs conditions et leurs limites sont documentées.
+Les tests courants doivent être reproductibles, indépendants des fournisseurs cloud et fondés sur des données synthétiques ou expurgées. Les essais M3 utilisent des documents locaux, des données synthétiques et des fonctions sans effets externes. Le [dossier M2](M2_ARCHITECTURE_REVIEW.md#m25--préparation-de-m3) fixe les questions et témoins initiaux. Pour chaque essai, préparer avant exécution un résultat attendu indépendant, les limites d’environnement, les critères d’acceptation et la conséquence d’un échec. Conserver les versions, la configuration expurgée et les résultats effectivement observés. Distinguer une primitive absente, un essai non exécuté, un résultat inconclusif et un échec.
+
+Les essais avec un modèle réel sont séparés des tests déterministes ; leurs conditions et leurs limites sont documentées.
 
 Les contrôles de sécurité portent notamment sur la séparation des sessions, les prompt injections, le Memory Poisoning, les accès non autorisés, la confidentialité, l'intégrité et la reprise. Seuls les contrôles effectivement exécutés et réussis valident le périmètre annoncé. Tous les contrôles obligatoires de ce périmètre doivent passer avant validation.
 
@@ -153,8 +155,9 @@ Avant de déclarer un incrément terminé :
 
 1. Vérifier que le changement répond au besoin et préserve les garanties applicables.
 2. Exécuter les contrôles applicables, vérifier les critères obligatoires et consigner les résultats, les limites et les vérifications non réalisées. Restreindre les capacités annoncées au périmètre effectivement validé.
-3. Mettre à jour uniquement les documents concernés et la roadmap si un jalon évolue.
-4. Relire le diff, vérifier les fichiers indexés et l'état Git.
+3. Vérifier les changements d’autorité ou de format sur les lectures, la reprise, la suppression et les anciens enregistrements applicables. Pour un parcours intégré, exercer le point d’entrée habituel et les interruptions pertinentes.
+4. Mettre à jour uniquement les documents concernés et la roadmap si un jalon évolue.
+5. Relire le diff, vérifier les fichiers indexés et l'état Git.
 
 La documentation décrit les capacités effectivement disponibles et distingue les choix retenus, les hypothèses et les garanties qualifiées. Éviter les rapports répétitifs et les sous-jalons sans livrable utile.
 
