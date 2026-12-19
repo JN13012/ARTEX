@@ -30,7 +30,7 @@ Le niveau de formalisation, de documentation et de tests doit rester proportionn
 | Frontend | React, TypeScript et Vite |
 | Configuration | TOML, variables d'environnement, Pydantic Settings |
 
-Confirmer la version Python, les versions compatibles des bibliothèques et les commandes d’installation dans les incréments qui introduisent ces dépendances. Les commandes de ce guide décrivent l'outillage cible, pas une installation déjà opérationnelle.
+Confirmer la version Python, les versions compatibles des bibliothèques et les commandes d’installation dans les incréments qui introduisent ces dépendances. C01 fixe Python à la série 3.13 et utilise le point d'entrée `argos chat`.
 
 Privilégier un environnement local reproductible. Les chemins propres à une machine, les secrets et les données de travail restent hors du dépôt. Les configurations d'exemple ne contiennent aucune donnée privée. Le mode de distribution et le gestionnaire de paquets frontend seront définis lorsqu'ils seront nécessaires.
 
@@ -105,16 +105,20 @@ La [stratégie d'évaluation de l'architecture](ARCHITECTURE.md#8-qualification-
 
 Privilégier l'outillage existant. Un Benchmark Engine propriétaire nécessiterait un besoin démontré.
 
-### Commandes de vérification cibles
+### Vérification du socle Python
 
 Une fois l'environnement Python configuré et les dépendances installées :
 
 ```bash
 uv sync --locked
-uv run --locked ruff check .
-uv run --locked ruff format --check .
+uv run --locked ruff check src tests
+uv run --locked ruff format --check src tests
 uv run --locked pytest
 ```
+
+La CI exécute ces contrôles déterministes. Les tests de conversation utilisent le client Ollama avec un transport HTTP simulé. Pour l'essai avec un vrai modèle, relever la version du serveur et le modèle utilisés, puis vérifier le résultat de la conversion, le rappel au tour suivant et l'affichage progressif. [Parcours local C01](../README.md#conversation-locale-c01)
+
+La qualification C01 a utilisé Ollama 0.40.24 sur CPU, en boucle locale et en mode sans cloud, avec `qwen2.5:1.5b` Q4_K_M (digest `65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b`). Le CLI a affiché 8 220 secondes après le retour effectif de l’outil au modèle et a rappelé cette valeur au tour suivant. Un relais d'essai local a confirmé l’affichage avant la fin du flux et la sortie 130 sur SIGINT pendant un tour.
 
 Pour une modification documentaire seule, vérifier les liens concernés, relire le diff et exécuter `git diff --check`. Il n'est pas nécessaire de lancer une suite de tests sans rapport avec le changement, sous réserve qu'aucun contrat de code ou de sécurité ne soit affecté.
 
@@ -140,7 +144,7 @@ Publier et fusionner dans le cadre autorisé par le chantier, après les vérifi
 
 ## 7. Intégration continue
 
-GitHub Actions sera introduit avec le socle technique. La CI devra exécuter les contrôles de qualité et les tests automatisés pertinents sur les versions supportées, ainsi que les tests d'intégration nécessaires aux fonctionnalités annoncées.
+La CI GitHub Actions de C01 exécute les contrôles de qualité, les tests déterministes et le démarrage du CLI sous Python 3.13. Les essais avec Ollama sont exécutés séparément sur un poste équipé.
 
 Les dépendances de CI doivent être maîtrisées, les permissions minimales et les données de test non sensibles. La CI rend visibles les échecs et les contrôles non exécutés. Les essais nécessitant un modèle réel, un environnement local particulier ou une revue humaine restent identifiés séparément, avec leur résultat propre.
 

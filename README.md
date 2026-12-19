@@ -17,7 +17,44 @@ La stack retenue repose sur un monolithe modulaire Python avec LangChain et Lang
 
 ## État du projet
 
-Les études de M1.1 et la conception M2 sont clôturées. La [planification technique M4](docs/ROADMAP.md#m4) prépare le premier incrément C01 du socle agentique M5. Les vérifications techniques et de sécurité font partie de chaque incrément concerné.
+Les études de M1.1 et la conception M2 sont clôturées. Le premier incrément du [socle agentique M5](docs/ROADMAP.md#m5) fournit la conversation locale C01.
+
+## Conversation locale C01
+
+Installer uv et Ollama, puis synchroniser le projet avec Python 3.13 et le verrou versionné. [Installer uv](https://docs.astral.sh/uv/getting-started/installation/) · [Installer Ollama](https://docs.ollama.com/)
+
+```bash
+uv sync --locked
+```
+
+Démarrer Ollama en mode local. Si un service Ollama est déjà actif, appliquer ce réglage à son environnement et le redémarrer. [Mode local Ollama](https://docs.ollama.com/faq#how-do-i-disable-ollamas-cloud-features)
+
+```bash
+OLLAMA_NO_CLOUD=1 ollama serve
+```
+
+Dans un autre terminal, télécharger un modèle compatible avec les appels d'outils, puis lancer Argos.
+
+```bash
+ollama pull qwen2.5:1.5b
+uv run --locked argos chat
+```
+
+Demander « Convertis 137 minutes en secondes avec l’outil », puis « Rappelle le résultat précédent ». Le résultat attendu est **8 220 secondes**. Le texte s'affiche au fil de sa réception. L'historique des tours complets est conservé pendant la session. `/exit` et Ctrl+D quittent la session. Ctrl+C l'interrompt avec le code 130. Un texte déjà affiché avant une erreur est signalé comme incomplet et le tour est écarté de l'historique.
+
+Les réglages passent par des variables d'environnement.
+
+| Variable | Défaut | Rôle |
+| --- | --- | --- |
+| `ARGOS_OLLAMA_MODEL` | `qwen2.5:1.5b` | Modèle local installé et compatible avec les outils |
+| `ARGOS_OLLAMA_URL` | `http://127.0.0.1:11434` | Adresse HTTP(S) de boucle locale |
+| `ARGOS_TURN_TIMEOUT_SECONDS` | `120` | Délai total d'un tour |
+| `ARGOS_GRAPH_STEP_LIMIT` | `12` | Plafond de pas LangGraph par tour |
+| `ARGOS_MAX_OUTPUT_TOKENS` | `1024` | Plafond de génération par appel au modèle |
+| `ARGOS_MAX_PROMPT_CHARS` | `4000` | Taille maximale d'une saisie |
+| `ARGOS_MAX_SESSION_TURNS` | `20` | Nombre maximal de tours terminés par session |
+
+Argos désactive les traces LangSmith et ignore les proxys et la clé Ollama hérités de l’environnement. Le serveur Ollama reste responsable de son mode local, de sa fenêtre de contexte et de l'arrêt de ses calculs après une déconnexion.
 
 ## Documentation
 
