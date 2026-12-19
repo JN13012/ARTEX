@@ -6,6 +6,10 @@ avec un SDK agentique généraliste interne et PostgreSQL comme persistance
 principale. Suivre la [roadmap](docs/ROADMAP.md) pour le périmètre et les
 prérequis du jalon autorisé.
 
+## Utilisation de la doc
+
+La documentation de recherche constitue un accélérateur de compréhension et un guide de navigation. Toute décision technique doit être confrontée aux sources primaires épinglées. Les divergences doivent être signalées et arbitrées explicitement.
+
 ## Reprendre un chantier
 
 Vérifier la branche, le diff et l’état Git. Préserver les travaux préexistants.
