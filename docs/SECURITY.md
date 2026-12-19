@@ -1,9 +1,8 @@
-# ARGOS — Security
+# Argos — Sécurité
 
-**Version :** V2 — M2 Architecture Design  
-**Statut :** exigences de conception, à implémenter et à qualifier.
+**Statut** — Exigences de conception à mettre en œuvre et à qualifier.
 
-La sécurité d'Argos vise à protéger les agents, les données, les ressources et les opérations. Elle repose sur des contrôles proportionnés aux risques, indépendants du modèle, et sur les principes KISS, DRY, YAGNI et Separation of Concerns.
+La sécurité d'Argos vise à protéger les agents, les données, les ressources et les opérations. Elle repose sur des contrôles proportionnés aux risques, indépendants du modèle, et sur les principes KISS, DRY, YAGNI et la séparation des responsabilités.
 
 Ce document définit les garanties attendues, sans imposer de mécanismes techniques prématurés. Les choix d'implémentation relèvent de l'[architecture](ARCHITECTURE.md).
 
@@ -32,7 +31,7 @@ Les protections ne doivent pas dépendre exclusivement d'un system prompt, d'un 
 - Maîtriser les permissions, les accès aux données et les communications externes des intégrations.
 - Considérer les descriptions et les résultats des outils comme des entrées potentiellement non fiables.
 
-LangChain et LangGraph fournissent des interfaces techniques. Leur utilisation ne remplace pas les contrôles de sécurité indépendants.
+Le SDK et les intégrations restent soumis aux contrôles indépendants aux frontières de confiance et au point d’effet.
 
 ## 4. Confidentialité et protection des secrets
 
@@ -50,7 +49,7 @@ La traçabilité et la vérifiabilité des résultats sont des fonctionnalités 
 - Conserver les preuves originales, leur provenance, leur horodatage et leurs références.
 - Vérifier leur intégrité au moyen d'empreintes SHA-256 associées à des références fiables.
 - Distinguer les observations, les hypothèses, les constats vérifiés et les limites de l'évaluation.
-- Préserver la cohérence entre les références PostgreSQL et les artefacts privés après interruption ou restauration.
+- Préserver la cohérence entre les références PostgreSQL et les pièces privées après interruption ou restauration, quel que soit le support retenu pour ces pièces.
 
 Les résumés, checkpoints et traces des agents ne remplacent pas les preuves originales. Une empreinte seule ne démontre pas l'authenticité d'une source.
 
@@ -87,5 +86,5 @@ Les modalités d'isolation, de gestion des droits, de chiffrement, de rétention
 - [Vision produit](VISION.md)
 - [Architecture Argos V2](ARCHITECTURE.md)
 - [ARTEX et Norma — contrats et frontières de confiance](research/references/artex/09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md)
-- [LangChain, LangGraph et Deep Agents](research/frameworks/LANGCHAIN_LANGGRAPH_DEEP_AGENTS.md)
+- [Politique de dépendances](DEPENDENCIES.md)
 - [Consignes de contribution](../AGENTS.md)

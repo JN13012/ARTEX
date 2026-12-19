@@ -1,4 +1,4 @@
-# ARGOS — Product Vision
+# Argos — Vision produit
 
 ## Vision
 
@@ -36,7 +36,7 @@ Son objectif est de réunir les principaux domaines de la cybersécurité au sei
 
 ## Expérience utilisateur
 
-Argos propose une interface unifiée, accessible aux professionnels comme aux étudiants, sans séparation en modes d'utilisation distincts.
+Argos vise une interface unifiée, accessible aux professionnels comme aux étudiants, sans séparation en modes d'utilisation distincts.
 
 L'expérience utilisateur privilégie la simplicité, la fluidité et l'accessibilité progressive des fonctionnalités.
 
@@ -55,11 +55,10 @@ Les informations techniques, les preuves, les traces d'activité et les configur
 
 ## Priorité initiale
 
-Le premier domaine développé sera l’assistance aux audits web et API autorisés. Les premiers parcours prévus couvrent l’import supervisé de résultats fournis, leur analyse et la restitution des constats avec leurs preuves et leurs limites.
-
-Le développement privilégiera initialement une interface CLI. Une interface graphique sera introduite progressivement.
-
-Les autres domaines seront développés sur le socle commun lorsque les fonctionnalités nécessaires auront été validées.
+Le premier périmètre applicatif porte sur des usages défensifs supervisés et
+sur la restitution d’observations, de preuves et de limites vérifiables.
+Les parcours retenus et leurs interfaces seront précisés dans les jalons
+correspondants. Les domaines du tableau décrivent la vision à terme.
 
 ## Développement
 

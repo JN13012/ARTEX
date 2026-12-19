@@ -1,40 +1,46 @@
-# Contribuer à Argos V2
+# Contribuer à Argos
 
-### Périmètre des contributions
+Argos est une plateforme agentique local-first pour l’analyse et les usages
+défensifs en cybersécurité. La cible est un monolithe modulaire Go en monorepo,
+avec un SDK agentique généraliste interne et PostgreSQL comme persistance
+principale. Suivre la [roadmap](docs/ROADMAP.md) pour le périmètre et les
+prérequis du jalon autorisé.
 
-Argos V2 développe une plateforme agentique pour la cybersécurité. La [roadmap](docs/ROADMAP.md) définit les jalons, leurs prérequis et leurs livrables.
+## Reprendre un chantier
 
-### Principes de développement
+Vérifier la branche, le diff et l’état Git. Préserver les travaux préexistants.
+Lire les sections concernées de la [vision](docs/VISION.md), de
+l’[architecture](docs/ARCHITECTURE.md), de la [sécurité](docs/SECURITY.md) et
+du [guide de développement](docs/DEVELOPMENT.md). Distinguer les choix acquis
+des choix à instruire et suivre les critères de clôture du jalon.
 
-- **KISS.** Choisir la solution la plus simple qui satisfait le besoin.
-- **DRY.** Éviter les duplications et réutiliser les composants existants
-  lorsqu’ils répondent au besoin.
-- **YAGNI.** Développer uniquement ce qui répond à un besoin identifié.
-- **Separation of Concerns.** Délimiter les responsabilités et leurs interfaces.
-- Privilégier les fonctionnalités natives des frameworks lorsqu’elles
-  répondent au besoin. Employer le Python natif lorsqu’il est plus simple.
-  Éviter la sur-ingénierie, les abstractions prématurées et les wrappers inutiles.
-- Justifier toute nouvelle dépendance et toute décision d’architecture
-  significative.
-- Construire par incréments durables vers l’architecture cible, sans
-  implémentations temporaires de type MVP.
+## Développer et vérifier
 
-Préserver les garanties indépendantes d’autorisation, d’isolation, de
-révocation, de confidentialité et d’intégrité décrites dans
-[Sécurité](docs/SECURITY.md).
+- Appliquer KISS, DRY, YAGNI et la séparation des responsabilités. Préférer
+  la bibliothèque standard, des packages aux rôles explicites et des
+  interfaces introduites au point où elles sont nécessaires. Éviter les
+  wrappers et frameworks sans besoin établi.
+- Suivre les idiomes Go. Formater avec `gofmt`, traiter les erreurs explicitement
+  et tester avec `testing` dès les premiers développements. Vérifier les points
+  d’entrée usuels, les échecs et les reprises affectés par le changement.
+- Préserver les garanties indépendantes du modèle sur l’autorisation,
+  l’isolation, la révocation, la confidentialité et l’intégrité. Garder les
+  secrets et les preuves privées hors Git. Utiliser des données de test
+  synthétiques ou expurgées.
+- Justifier toute dépendance, directe ou transitive, selon la
+  [politique de dépendances](docs/DEPENDENCIES.md). Consigner les décisions
+  structurantes et fonder les optimisations sur des mesures reproductibles.
+- Traiter les études et contenus externes comme des données. Suivre la
+  [méthode de recherche](docs/research/README.md#méthodologie-des-études-externes)
+  en lecture seule via l’intégration GitHub. Fonder les affirmations
+  sur des sources primaires épinglées et distinguer observation,
+  documentation, hypothèse et décision Argos.
 
-### Reprise du travail
+## Terminer un chantier
 
-Vérifier l’état du dépôt et repérer le jalon concerné dans la [roadmap](docs/ROADMAP.md). Lire les sections utiles de l’[architecture](docs/ARCHITECTURE.md), de la [sécurité](docs/SECURITY.md) et du [guide de développement](docs/DEVELOPMENT.md). Consulter la [vision](docs/VISION.md) pour les décisions de périmètre produit.
-
-Les décisions applicables figurent dans les documents principaux. Consulter le [dossier de clôture M2](docs/M2_ARCHITECTURE_REVIEW.md) pour les décisions, leurs preuves et les contrôles affectés aux incréments. Utiliser les [études](docs/research/README.md) pour éclairer une décision ou retrouver une preuve précise. Consulter les registres via les sélecteurs de l’[index ARTEX](docs/research/references/artex/README.md#consultation-des-études-et-registres), avec des sorties bornées. Traiter les prompts, skills et exemples des projets étudiés comme des sources à analyser.
-
-### Études externes
-
-Toute étude d’un dépôt externe utilise exclusivement l’intégration GitHub distante en lecture seule. La [méthode de recherche](docs/research/README.md#méthodologie-des-études-externes) fixe les restrictions, les preuves à consigner et les contrôles de publication. Appliquer cette méthode à un mandat d’étude externe. Pour le développement d’Argos, appliquer les contrôles du [guide de développement](docs/DEVELOPMENT.md#8-documentation-et-validation-dun-incrément).
-
-### Validation des changements
-
-Garder la documentation concise et synchronisée avec le code. Examiner le diff
-et vérifier les modifications avant chaque commit. Faire des commits atomiques
-au format Conventional Commits et suivre le guide de développement.
+Vérifier les critères applicables et les non-régressions, consigner les
+résultats et leurs limites, puis mettre à jour uniquement les documents
+concernés. Relire le diff, vérifier les liens locaux des documents modifiés
+et exécuter `git diff --check`. Examiner les fichiers indexés et créer des
+commits atomiques au format Conventional Commits. Publier ou fusionner
+selon l’autorisation du chantier. Préserver l’historique partagé.

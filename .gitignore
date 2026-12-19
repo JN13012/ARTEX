@@ -10,7 +10,11 @@
 /outputs/
 /wordlists/
 
-# Dépendances locales, caches et produits de compilation
+# Artefacts locaux de test et de couverture Go
+*.test
+coverage.out
+
+# Vestiges locaux ignorés pour les postes qui ont utilisé l’ancien socle
 .venv/
 __pycache__/
 *.py[cod]
