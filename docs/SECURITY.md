@@ -82,6 +82,6 @@ Les modalités d'isolation, de gestion des droits, de chiffrement, de rétention
 
 - [Vision produit](VISION.md)
 - [Architecture Argos V2](ARCHITECTURE.md)
-- [ARTEX et Norma — contrats et frontières de confiance](research/references/artex/09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md) (étude historique)
+- [ARTEX et Norma — contrats et frontières de confiance](research/references/artex/09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md)
 - [LangChain, LangGraph et Deep Agents](research/frameworks/LANGCHAIN_LANGGRAPH_DEEP_AGENTS.md)
 - [Consignes de contribution](../AGENTS.md)
