@@ -242,7 +242,7 @@ Ordre de travail retenu pour la campagne, ajustable selon les découvertes. Les 
 | 08 | [MEMORY_AND_LESSONS.md][memory] | Clôturée à portée documentaire statique | Contexte, mémoire, persistance, compaction et enseignements. |
 | 09 | [EXECUTION_AND_TRUST.md][trust] | Clôturée à portée documentaire statique | Autorisation, isolation, confidentialité et frontières de confiance. [Couverture et réserves](../references/artex/09_EXECUTION_AND_TRUST/traceability/BILAN_AUDIT.md). |
 | 10 | [OBSERVABILITY_LIFECYCLE.md][obs] | Clôturée à portée documentaire statique | Activité, preuves, archives, cohérence et rétention. [Couverture et réserves][obs-audit]. |
-| 11 | [BENCHMARKS.md][bench] | À auditer | Tests, assertions, protocoles et limites des résultats. |
+| 11 | [BENCHMARKS.md][bench] | Audit partiel | Revue statique des états serveur, de l’exécution individuelle et de la restitution, des écarts de calcul et d’un échantillon d’assertions du banc. Sélection CI et locale et dix cas des suites logicielles initiales. [Portée et réserves](../references/artex/11_BENCHMARKS/BENCHMARKS.md#bilan-de-la-revue-complémentaire). |
 | 12 | [RECOMMENDATIONS.md][reco] | À consolider après ARTEX_DIFF | Enseignements pour Argos V2, décisions proposées et limites. |
 
 **Avancement des études techniquement clôturées : 10/12.**
