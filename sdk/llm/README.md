@@ -1,4 +1,4 @@
-# SDK-01 — Contrats LLM
+# Contrats LLM — SDK-01 et SDK-02
 
 ## Données et JSON
 
@@ -72,9 +72,97 @@ sous-ensembles de l’entrée. Le résultat de flux garde les compteurs déjà
 reçus même après une interruption. L’agrégation entre invocations et la
 conciliation avec une facture relèvent de l’appelant.
 
+## Assemblage incrémental — SDK-02
+
+`Assemble(ctx, provider.Stream(ctx, req), visit)` construit une `Response`
+à partir d’une invocation. Le visiteur est facultatif. Il reçoit chaque
+événement de contenu accepté, après copie des fragments par l’assembleur.
+Il peut renvoyer `false` pour arrêter la lecture. Le résultat inclut alors
+le dernier événement accepté et l’usage observé. `Consume` continue de
+définir la priorité des annulations et erreurs de lecture, la confirmation
+de fin et la fusion des usages cumulatifs.
+
+| Événement | Règle d’assemblage |
+| --- | --- |
+| `Block` | Occupe un index avec un bloc entier immuable. Le document JSON d’origine, y compris les extensions des types connus, reste disponible via `Content.JSON`. |
+| `Delta` de texte ou de raisonnement | Ouvre un index libre ou ajoute les octets au bloc de même type. La vérification UTF-8 intervient après concaténation. Un fragment vide peut ouvrir un bloc vide. |
+| `ToolCallStart` et `Delta` d’arguments | Le début occupe un index et fournit l’ID et le nom. Chaque fragment rejoint l’appel commencé au même index. La finalisation vérifie l’UTF-8 et la syntaxe JSON. Une valeur JSON explicite `null` est valide. |
+| `Usage` et `ModelEnd` | `Consume` traite ces événements. La réponse reprend l’usage cumulatif et le motif d’arrêt observé, y compris lorsque la confirmation est ensuite invalidée. |
+
+Les blocs sont rendus par index croissant. Le producteur associe les index
+à l’ordre logique de la réponse. Les index `uint64` peuvent être espacés et
+arriver dans le désordre. Chaque index observé occupe une entrée de table,
+même à la valeur maximale. Un second début, un second bloc entier, une
+collision entre forme entière et fragmentée, un changement de type ou des
+arguments avant leur début interrompent l’assemblage avec une erreur qui
+identifie l’index. Le visiteur ne reçoit que le préfixe accepté. Les deltas
+sont ajoutés dans l’ordre reçu, y compris deux fragments identiques. Le
+contrat ne fournit aucun identifiant de fragment pour reconnaître une
+retransmission. L’identification d’un appel fragmenté repose sur l’index.
+
+La réponse est complète si `ModelEnd` annonce `complete`, si l’itérateur
+se termine proprement et si tous les blocs sont représentables. En cas
+d’argument manquant ou invalide, d’UTF-8 invalide ou de JSON trop imbriqué
+pour former un bloc, l’assembleur conserve les octets dans un bloc opaque
+`stream_partial`. Son objet `data` contient `index`, `kind` d’origine,
+`bytes` en Base64 standard et, pour un appel, `id` et `name`.
+Un flux annoncé complet qui produit un tel bloc devient `interrupted` avec
+une erreur. Les autres issues conservent leur statut et leur erreur de
+lecture éventuelle, notamment `token_limit` et `incomplete`. En l’absence
+de signal de fin par bloc, un fragment syntaxiquement valide peut former
+un bloc même si la réponse entière est partielle. L’issue de la réponse
+reste l’indicateur de complétude. Toute proposition d’appel reste une
+donnée non fiable.
+
+Un flux entièrement vide rend `unconfirmed`, `ErrUnconfirmed` et un
+message nil. Une fin complète sans contenu rend un message assistant avec
+une liste vide. Les autres réponses contiennent un message dès qu’un bloc a
+été accepté. Un arrêt volontaire conserve le statut de lecture
+`consumer_stopped`. `Response.Validate` conserve le contrat synchrone de
+`Provider.Complete`. Pour un arrêt volontaire après `Assemble`, consulter
+directement `Outcome.Status`.
+
+L’état d’assemblage appartient à une invocation et vit en mémoire. Chaque
+résultat possède sa liste de contenu et ses compteurs. Les blocs entiers
+peuvent partager leur représentation interne immuable. Les accesseurs
+`Content.JSON` et `Content.Data` renvoient des copies. Les invocations
+peuvent être concurrentes avec des flux indépendants et des visiteurs
+adaptés. L’appel et le visiteur avancent sur la même goroutine. Le
+producteur doit coopérer avec l’annulation pendant la lecture. La mémoire
+dépend du nombre de blocs et des octets acceptés. Les limites de volume et
+de durée relèvent du producteur et de l’appelant.
+
+### Comparaison avec Norma v0.4.14
+
+L’[étude Argos, section Accumulation][etude-acc] a localisé les chemins
+d’assemblage, l’indexation des signatures et les témoins d’échos et de
+restitution opaque. La lecture de la révision épinglée et du [comparatif
+v0.4.12–v0.4.14][comparaison] confirme que l’accumulateur est inchangé entre
+ces versions. Les modifications de `types.go` et `provider.go` concernent
+la clé de cache et la configuration des fournisseurs, hors assemblage.
+
+| Observation dans Norma | Décision Argos |
+| --- | --- |
+| Le texte et le thinking sont tamponnés par catégorie. Les arguments suivent le dernier appel ouvert. Les signatures d’appel peuvent être routées à part par index. | Un tampon par index permet l’entrelacement des fragments. Les extensions de bloc, dont les éventuelles signatures, se transmettent dans un `Block` entier. [Accumulateur][acc], [types][types], [événements][provider], [témoin signature][signature] |
+| `Message` finalise les données disponibles et remplace les arguments absents ou invalides par `{}`. Le test Responses assemble une réponse sans événement `SEMessageStop`. | Conserver les octets en cas de bloc non représentable et utiliser la confirmation explicite de SDK-01 pour rendre une réponse complète. [Accumulateur][acc], [témoin Responses][responses-test] |
+| Le traitement des blocs opaques porte explicitement sur le thinking masqué. `MergeEcho` prend le maximum pour l’entrée et le cache et additionne les sorties. | Conserver l’objet entier de tout bloc opaque et réutiliser les instantanés cumulatifs de SDK-01, y compris pour la sortie. [Témoin opaque][opaque], [types][types], [témoins d’écho][echo] |
+
+Les témoins Norma ont été lus statiquement. Le test de signature à un appel
+ne démontre pas l’isolation de deux appels entrelacés. Les tests Argos font
+cette vérification sur un flux normalisé en mémoire. Ils vérifient aussi
+l’équivalence de différentes fragmentations et la préservation des octets
+incomplets. L’implémentation utilise la bibliothèque standard Go.
+
+SDK-02 a été validé depuis `sdk/` avec Go 1.27.5 et `GOPROXY=off`, avec
+le workspace puis avec `GOWORK=off`. Le formatage, la compilation, les
+tests, le détecteur de courses et `go vet` passent. La couverture globale
+passe de 97,8 % sur le commit SDK-01 à 97,5 % après assemblage dans les deux
+modes. Le fuzzing de la fragmentation a exécuté 28 287 cas sur un budget
+de 10 secondes.
+
 ## Référence et arbitrages
 
-La [section LLM de l’étude Argos][etude] a servi à localiser les projections,
+Pour SDK-01, la [section LLM de l’étude Argos][etude] a servi à localiser les projections,
 les échos et les oracles. Le [comparatif épinglé v0.4.12–v0.4.14][comparaison]
 et les sources v0.4.14 ont été consultés en lecture seule sur GitHub.
 
@@ -98,12 +186,14 @@ Depuis `sdk/`, `go build ./...`, `go test ./...`, `go test -race ./...`,
 est de 97,8 % des instructions dans les deux modes.
 
 [etude]: ../../docs/research/references/artex/03_NORMA_SDK/NORMA_SDK.md#fournisseurs-llm-projections-et-transport
+[etude-acc]: ../../docs/research/references/artex/03_NORMA_SDK/NORMA_SDK.md#accumulation-signatures-et-différences-streamcomplete
 [comparaison]: https://github.com/BaaRai/Norma/compare/6f8b270a424f028cd4657b6a91dd92277b13163b...d582d87d153a9d64ce5a810997317730b1f49561
 [types]: https://github.com/BaaRai/Norma/blob/d582d87d153a9d64ce5a810997317730b1f49561/llm/types.go
 [provider]: https://github.com/BaaRai/Norma/blob/d582d87d153a9d64ce5a810997317730b1f49561/llm/provider.go
 [acc]: https://github.com/BaaRai/Norma/blob/d582d87d153a9d64ce5a810997317730b1f49561/llm/accumulate.go
 [cache]: https://github.com/BaaRai/Norma/blob/d582d87d153a9d64ce5a810997317730b1f49561/llm/prompt_cache_key_test.go
 [opaque]: https://github.com/BaaRai/Norma/blob/d582d87d153a9d64ce5a810997317730b1f49561/llm/anthropic_redacted_thinking_test.go
+[signature]: https://github.com/BaaRai/Norma/blob/d582d87d153a9d64ce5a810997317730b1f49561/llm/openai_thought_signature_test.go
 [anthropic]: https://github.com/BaaRai/Norma/blob/d582d87d153a9d64ce5a810997317730b1f49561/llm/anthropic.go
 [chat]: https://github.com/BaaRai/Norma/blob/d582d87d153a9d64ce5a810997317730b1f49561/llm/openai.go
 [responses]: https://github.com/BaaRai/Norma/blob/d582d87d153a9d64ce5a810997317730b1f49561/llm/openai_responses.go
