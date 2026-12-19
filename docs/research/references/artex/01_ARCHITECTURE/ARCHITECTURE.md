@@ -1025,7 +1025,7 @@ Les versions historiques [COMPONENTS_V0.md](https://github.com/JN13012/argos/blo
 | [KNOWLEDGE_AND_SKILLS.md][knowledge-and-skills-md] | Sources, ressources, visibilité et procédures. |
 | [MEMORY_AND_LESSONS.md][memory-and-lessons-md] | Contexte, mémoire, compaction, RSI. |
 | [EXECUTION_AND_TRUST.md][execution-and-trust-md] | Autorisations, isolation, sécurité et interfaces. |
-| [Étude 10][observability-lifecycle-md] · [Persistance et intégrité des preuves](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#persistance-et-intégrité-des-preuves) et [archivage](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#archivage-compression-et-restauration) | Activité, preuves, archives, cohérence et rétention. Les comparaisons et qualifications Argos de cette référence concernent V1. |
+| [Étude 10][observability-lifecycle-md] · [Persistance et intégrité des preuves](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#persistance-et-intégrité-des-preuves) et [archivage](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#archivage-compression-et-restauration) | Activité, preuves, archives, cohérence et rétention. [Comparaison historique Argos V1](https://github.com/JN13012/argos/blob/71317641fc689bf79a28f57e1f2239cd8f319baa/docs/research/references/artex/10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md). |
 | [BENCHMARKS.md][benchmarks-md] | Tests, qualification et reproductibilité. |
 | [RECOMMENDATIONS.md][recommendations-md] | Propositions distinctes pour Argos V2, à valider séparément. |
 

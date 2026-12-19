@@ -15,7 +15,7 @@ Le [go.mod d’ARTEX](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9
 
 ## Index des études
 
-**9 études techniques clôturées sur 12.** Voir le
+**10 études techniques clôturées sur 12.** Voir le
 [registre de couverture](../../synthesis/AUDIT_COVERAGE.md) pour les
 périmètres, les preuves et les limites.
 
@@ -30,7 +30,7 @@ périmètres, les preuves et les limites.
 | 07 | [KNOWLEDGE_AND_SKILLS.md](07_KNOWLEDGE_AND_SKILLS/KNOWLEDGE_AND_SKILLS.md) | Clôturée à portée documentaire statique | Référentiels, consultation documentaire et skills. |
 | 08 | [MEMORY_AND_LESSONS.md](08_MEMORY_AND_LESSONS/MEMORY_AND_LESSONS.md) | Clôturée à portée documentaire statique | Sessions, mémoire, enseignements et limites du RSI. |
 | 09 | [EXECUTION_AND_TRUST.md](09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md) | Clôturée à portée documentaire statique | Contrats d’exécution, autorisation, isolation et frontières de confiance. [Bilan et réserves](09_EXECUTION_AND_TRUST/traceability/BILAN_AUDIT.md). |
-| 10 | [OBSERVABILITY_LIFECYCLE.md](10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md) | À auditer | Observabilité, preuves, archives et cycle de vie. |
+| 10 | [OBSERVABILITY_LIFECYCLE.md](10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md) | Clôturée à portée documentaire statique | Observabilité, preuves, archives et cycle de vie. [Bilan et réserves](10_OBSERVABILITY_LIFECYCLE/traceability/BILAN_AUDIT.md). |
 | 11 | [BENCHMARKS.md](11_BENCHMARKS/BENCHMARKS.md) | À auditer | Tests, corpus d’évaluation, métriques et limites de qualification. |
 | 12 | [RECOMMENDATIONS.md](12_RECOMMENDATIONS/RECOMMENDATIONS.md) | À consolider après ARTEX_DIFF | Synthèse des enseignements et décisions proposées pour Argos V2. |
 
@@ -84,7 +84,7 @@ la consolidation finale des index, qui constitue une opération distincte.
 - La revue repose sur les sources, schémas, tests et documents des révisions épinglées. Les mécanismes présents dans le code, les annonces et les qualifications rapportées sont distingués.
 - Les études à venir et ARTEX_DIFF suivent la [méthodologie de recherche](../../README.md#méthodologie-des-études-externes), exclusivement via l’intégration GitHub distante en lecture seule.
 - ARTEX, ses outils et les benchmarks n’ont pas été exécutés dans le cadre de cette étude. Aucune garantie générale de production, d’isolation, de restauration ou de performance comparative n’en est déduite.
-- Les documents historiques conservés (`ARCHITECTURE.md`, `OBSERVABILITY_LIFECYCLE.md`, `EXECUTION_AND_TRUST.md`) gardent leur contexte d’origine. Les comparaisons concernant Argos V1 ne constituent pas des décisions pour V2.
+- Les documents historiques conservés ([revue de cycle de vie V1](https://github.com/JN13012/argos/blob/71317641fc689bf79a28f57e1f2239cd8f319baa/docs/research/references/artex/10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md) et [archive V1](https://github.com/JN13012/argos/tree/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/research/references/artex)) gardent leur contexte d’origine. Les comparaisons concernant Argos V1 ne constituent pas des décisions pour V2.
 - Les recommandations V2 sont des propositions à valider dans les documents d’architecture et de roadmap. La présence d’un composant chez ARTEX ne justifie pas à elle seule son adoption.
 - Les jeux de données embarqués conservent leurs licences propres, notamment CC BY-SA 4.0 pour WSTG et les conditions MITRE pour ATT&CK et CWE. L’étude décrit des concepts sans importer de code ni de dépendance. Voir les [notices des données](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/knowledge/NOTICE) et les licences [ARTEX](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/LICENSE) et [Norma](https://github.com/BaaRai/Norma/blob/6f8b270a424f028cd4657b6a91dd92277b13163b/LICENSE).
 

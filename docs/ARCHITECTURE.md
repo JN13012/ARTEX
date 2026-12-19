@@ -401,7 +401,7 @@ Les résultats de M3 éclaireront les décisions suivantes, à prendre lorsque l
 - Étude 03 clôturée. [SDK Norma natif F](research/references/artex/03_NORMA_SDK/NORMA_SDK.md) · [Intégration dans ARTEX](research/references/artex/03_NORMA_SDK/NORMA_SDK_INTEGRATION.md) · [Filiation et écarts C/F/O/P](research/references/artex/03_NORMA_SDK/NORMA_SDK_DIFF.md).
 - [ARTEX — Knowledge & Skills](research/references/artex/07_KNOWLEDGE_AND_SKILLS/KNOWLEDGE_AND_SKILLS.md).
 - [ARTEX — Memory & Lessons](research/references/artex/08_MEMORY_AND_LESSONS/MEMORY_AND_LESSONS.md).
-- [ARTEX — Observabilité et cycle de vie](research/references/artex/10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md) (comparaison historique avec Argos V1).
+- [ARTEX — Observabilité et cycle de vie](research/references/artex/10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md) (contrats statiques de collecte, de persistance et de reprise).
 - [ARTEX — Benchmarks & Performance](research/references/artex/11_BENCHMARKS/BENCHMARKS.md) (étude statique du protocole et de l'outillage, sans vérification des performances).
 - [LangChain, LangGraph et Deep Agents](research/frameworks/LANGCHAIN_LANGGRAPH_DEEP_AGENTS.md) : étude documentaire et statique, sans qualification pratique.
 - [Questions de conception](research/synthesis/QUESTIONS_DE_CONCEPTION.md).
