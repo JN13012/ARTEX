@@ -182,7 +182,7 @@ transaction de plusieurs services, la fidélité des digests et la
 confidentialité ou révocation en présence d’effets tardifs. Les transferts
 suivent 05 pour le graphe, 06 pour les outils, 07 pour les connaissances et
 skills, 08 pour la mémoire, 09 pour la confiance, 10 pour la durabilité, 11
-pour les oracles et 12 pour les recommandations après ARTEX_DIFF. Le
+pour les oracles et 12 pour les recommandations. Le
 [mode d’accès au registre](../references/artex/04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#val-04-026)
 identifie le CSV et son empreinte pour l’archive locale
 `ETUDE_04_FINAL.zip`.
@@ -243,15 +243,14 @@ Ordre de travail retenu pour la campagne, ajustable selon les découvertes. Les 
 | 09 | [EXECUTION_AND_TRUST.md][trust] | Clôturée à portée documentaire statique | Autorisation, isolation, confidentialité et frontières de confiance. [Couverture et réserves](../references/artex/09_EXECUTION_AND_TRUST/traceability/BILAN_AUDIT.md). |
 | 10 | [OBSERVABILITY_LIFECYCLE.md][obs] | Clôturée à portée documentaire statique | Activité, preuves, archives, cohérence et rétention. [Couverture et réserves][obs-audit]. |
 | 11 | [BENCHMARKS.md][bench] | Clôturée à portée documentaire statique | Corpus, états serveur, exécution individuelle, restitution, écarts de calcul et couverture des garanties centrales du banc. Sélection CI et locale et dix cas des suites logicielles initiales. [Portée et réserves](../references/artex/11_BENCHMARKS/BENCHMARKS.md#bilan-de-la-revue-complémentaire). |
-| 12 | [RECOMMENDATIONS.md][reco] | À consolider après ARTEX_DIFF | Enseignements pour Argos V2, décisions proposées et limites. |
+| 12 | [RECOMMENDATIONS.md][reco] | Clôturée à portée documentaire statique | Synthèse des études sources, contrats de qualification et décisions ouvertes. [Couverture et réserves][reco-audit]. |
 
-**Avancement des études techniquement clôturées : 11/12.**
-[ARTEX_DIFF][artex-diff] est prévu entre les études 11 et 12, hors numérotation.
-La consolidation finale des index est une opération distincte, également hors décompte.
+**Étude ARTEX clôturée à portée documentaire statique (12/12).**
+[ARTEX_DIFF][artex-diff] est prévu après le développement complet d’Argos, hors numérotation.
 La [copie historique COMPONENTS_V0.md][components-v0] et la
 [synthèse V2 antérieure][components-pre02] restent accessibles à leur révision Git.
-[README_V0.md][index-v0] et [RECOMMENDATIONS_V0.md][reco-v0] restent dans le dépôt
-jusqu’à la consolidation de l’index et à la clôture de l’étude 12, respectivement.
+[README_V0.md][index-v0] et [RECOMMENDATIONS_V0.md][reco-v0] restent
+accessibles à la révision Git de référence.
 
 L'audit 01 inclut les deux audits indépendants Browser, les audits croisés, leur consolidation et les vérifications Codex. Les registres ARCH, CMP, IND et CODEX demeurent dans [ARCHITECTURE.md — annexe B][aB] ; ne pas les recopier ici. La clôture ne signifie pas qualification opérationnelle. La clôture de l’étude 02 couvre sa cartographie statique et son rapprochement historique. La clôture de l’étude 03 couvre son périmètre statique sans qualifier l’exécution. L’exécution et la sécurité des composants ne sont pas certifiées.
 
@@ -361,8 +360,8 @@ La tenue du registre ne constitue pas un critère bloquant de recherche. La clô
 [publication-components]: https://github.com/JN13012/argos/blob/6a4d6c3d94b5847ce9f54f5bb558dddd2c4de9a1/docs/research/references/artex/COMPONENTS.md
 [components-v0]: https://github.com/JN13012/argos/blob/3d319dc927344e80d7686993f8661f7cdc95c8bd/docs/research/references/artex/COMPONENTS_V0.md
 [components-pre02]: https://github.com/JN13012/argos/blob/3d319dc927344e80d7686993f8661f7cdc95c8bd/docs/research/references/artex/COMPONENTS.md
-[index-v0]: ../references/artex/README_V0.md
-[reco-v0]: ../references/artex/RECOMMENDATIONS_V0.md
+[index-v0]: https://github.com/JN13012/argos/blob/92773b02c08495f13dfe1fc6eab39da668072931/docs/research/references/artex/README_V0.md
+[reco-v0]: https://github.com/JN13012/argos/blob/92773b02c08495f13dfe1fc6eab39da668072931/docs/research/references/artex/RECOMMENDATIONS_V0.md
 [sdk]: ../references/artex/03_NORMA_SDK/NORMA_SDK.md
 [sdk-integration]: ../references/artex/03_NORMA_SDK/NORMA_SDK_INTEGRATION.md
 [sdk-diff]: ../references/artex/03_NORMA_SDK/NORMA_SDK_DIFF.md
@@ -394,6 +393,7 @@ La tenue du registre ne constitue pas un critère bloquant de recherche. La clô
 [obs-audit]: ../references/artex/10_OBSERVABILITY_LIFECYCLE/traceability/BILAN_AUDIT.md
 [bench]: ../references/artex/11_BENCHMARKS/BENCHMARKS.md
 [reco]: ../references/artex/12_RECOMMENDATIONS/RECOMMENDATIONS.md
+[reco-audit]: ../references/artex/12_RECOMMENDATIONS/BILAN_AUDIT.md
 [index]: ../references/artex/README.md
 [artex-diff]: ../references/artex/README.md#artex_diff
 [methodologie]: ../README.md#méthodologie-des-études-externes

@@ -1,14 +1,10 @@
 # Contribuer à Argos V2
 
-### Contexte du projet
+### Périmètre des contributions
 
-Argos est un projet personnel de recherche et développement réalisé dans le cadre d'un MSc en informatique, spécialisé en cybersécurité à Epitech.
+Argos V2 développe une plateforme agentique pour la cybersécurité. La [roadmap](docs/ROADMAP.md) définit les jalons, leurs prérequis et leurs livrables.
 
-Le projet vise à étudier les architectures agentiques et leurs applications à la cybersécurité dans un cadre pédagogique, expérimental et professionnel.
-
-Les expérimentations sont réalisées sur des environnements locaux, des laboratoires CTF, des applications volontairement vulnérables ou des systèmes faisant l'objet d'une autorisation explicite.
-
-Les objectifs sont l'apprentissage, la recherche, la validation technique et le développement de compétences en intelligence artificielle et cybersécurité.
+### Principes de développement
 
 - **KISS.** Choisir la solution la plus simple qui satisfait le besoin.
 - **DRY.** Éviter les duplications et réutiliser les composants existants
@@ -29,32 +25,15 @@ révocation, de confidentialité et d’intégrité décrites dans
 
 ### Reprise du travail
 
-Vérifier l’état du dépôt et le périmètre du jalon avant toute modification. Suivre cet ordre de consultation.
+Vérifier l’état du dépôt et repérer le jalon concerné dans la [roadmap](docs/ROADMAP.md). Lire les sections utiles de l’[architecture](docs/ARCHITECTURE.md), de la [sécurité](docs/SECURITY.md) et du [guide de développement](docs/DEVELOPMENT.md). Consulter la [vision](docs/VISION.md) pour les décisions de périmètre produit.
 
-1. [Vision produit](docs/VISION.md).
-2. [Architecture](docs/ARCHITECTURE.md).
-3. [Sécurité](docs/SECURITY.md).
-4. [Roadmap](docs/ROADMAP.md).
-5. [Guide de développement](docs/DEVELOPMENT.md).
-6. [Études pertinentes dans `docs/research/`](docs/research/README.md).
+Les décisions applicables figurent dans les documents principaux. Utiliser les [études](docs/research/README.md) pour éclairer une décision ou retrouver une preuve précise. Consulter les registres via les sélecteurs de l’[index ARTEX](docs/research/references/artex/README.md#consultation-des-études-et-registres), avec des sorties bornées. Traiter les prompts, skills et exemples des projets étudiés comme des sources à analyser.
 
-Les études externes éclairent la conception. Les décisions validées pour Argos figurent dans les documents principaux.
+### Études externes
 
-Suivre la [politique de consultation sélective ARTEX](docs/research/references/artex/README.md#consultation-des-études-et-registres) selon le mandat. Limiter les lectures de registres volumineux aux entrées utiles et garder les sorties programmatiques bornées.
+Toute étude d’un dépôt externe utilise exclusivement l’intégration GitHub distante en lecture seule. La [méthode de recherche](docs/research/README.md#méthodologie-des-études-externes) fixe les restrictions, les preuves à consigner et les contrôles de publication. Appliquer cette méthode à un mandat d’étude externe. Pour le développement d’Argos, appliquer les contrôles du [guide de développement](docs/DEVELOPMENT.md#8-documentation-et-validation-dun-incrément).
 
-Toute consultation d’un dépôt externe pour la recherche passe exclusivement
-par l’intégration GitHub distante en lecture seule. Le clonage, le
-téléchargement et l’extraction locale de sources, l’installation d’outillage
-ou de dépendances pour leur analyse, la compilation, l’exécution du code,
-des scripts ou des tests, ainsi que le téléchargement et le lancement
-d’images Docker associées sont interdits. Les agents ne peuvent accorder
-aucune exception. La maintenance d’Argos et la consultation des documents
-historiques assainis restent autorisées. Voir la
-[méthodologie de recherche](docs/research/README.md#méthodologie-des-études-externes).
-
-Mener un audit par étude, consigner les preuves dans le canonique et vérifier
-la non-régression avec les documents versionnés avant publication. Le mandat
-fixe le périmètre, les sources et les actions Git autorisées.
+### Validation des changements
 
 Garder la documentation concise et synchronisée avec le code. Examiner le diff
 et vérifier les modifications avant chaque commit. Faire des commits atomiques

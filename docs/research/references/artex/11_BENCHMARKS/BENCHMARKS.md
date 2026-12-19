@@ -2,28 +2,26 @@
 
 Cette étude explique comment ARTEX évalue ses résultats sur des corpus de référence, traite les interruptions et calcule les scores. Elle identifie les écarts entre le protocole et le code du banc.
 
-**Statut** — Clôturée à portée documentaire statique.
-
 **Révision étudiée :** `becc47a58fa8859274a9fcd5cd9e599173f5445b` du fork [JN13012/ARTEX](https://github.com/JN13012/ARTEX/tree/becc47a58fa8859274a9fcd5cd9e599173f5445b). Les fichiers source sont examinés statiquement ; aucun benchmark, test ou scanner n'a été exécuté dans cette étude.
 
 **Sommaire**
 
 1. [Responsabilités et périmètre](#1-responsabilités-et-périmètre)
-2. [Organisation des sources](#2-organisation-des-sources)
+2. [Organisation des sources](#2-organisation-des-sources) · [Chaîne de traitement](#22-chaîne-de-traitement)
 3. [Corpus et vérité terrain](#3-corpus-et-vérité-terrain)
-4. [Qualité de l’évaluation](#4-qualité-de-lévaluation) · [Interruptions](#état-terminal-et-traitement-dune-interruption) · [Calcul](#conformité-du-calcul-de-bench-v2) · [Tests du banc](#assertions-du-banc-et-preuve-dexécution)
-5. [Tests logiciels et intégration continue](#5-tests-logiciels-et-intégration-continue)
+4. [Qualité de l’évaluation](#4-qualité-de-lévaluation) · [Interruptions](#43-état-terminal-et-traitement-dune-interruption) · [Constats et verdicts](#44-collecte-des-constats-et-contrat-des-verdicts) · [Calcul](#45-conformité-du-calcul-de-bench-v2) · [Tests du banc](#46-assertions-du-banc-et-preuve-dexécution)
+5. [Tests logiciels et intégration continue](#5-tests-logiciels-et-intégration-continue) · [CI et script local](#52-déclenchement-et-écarts-entre-la-ci-et-le-script-local) · [Assertions des suites](#53-assertions-lues-sur-les-parcours-logiciels)
 6. [Couverture](#6-couverture--trois-notions-à-distinguer)
 7. [Performances et reproductibilité](#7-performances-reproductibilité-et-limites)
 8. [Points forts et limites](#8-points-forts-et-limites)
 9. [Questions de recherche pour Argos V2](#9-questions-de-recherche-pour-argos-v2)
-10. [Niveau de preuve](#10-niveau-de-preuve) · [Bilan de la revue](#bilan-de-la-revue-complémentaire)
+10. [Niveau de preuve](#10-niveau-de-preuve) · [Bilan de la revue](#101-bilan-de-la-revue-complémentaire)
 
 ## 1. Responsabilités et périmètre
 
 L’étude examine le banc de la constitution de sa référence jusqu’à la restitution des résultats. Elle couvre les entrées, le suivi des états serveur, les interruptions, la portée par exécution, la validation des verdicts, la notation, les dénominateurs et les garanties des tests pertinents. Elle vérifie si le banc distingue une exécution incomplète d’une exécution achevée et si les calculs suivent le protocole déclaré.
 
-L’unité de l’évaluation est l’exécution individuelle. L’examen des garanties repose sur deux points d’entrée de vérification logicielle, dix cas de suites logicielles échantillonnées, les 43 méthodes déclarées dans les deux modules du banc et des témoins serveur ciblés. Les constats produits par ARTEX sont les entrées de la notation. Les conditions d’admission et de crédit sont examinées à ce niveau. L’étude historique de la revue partielle se retrouve dans Argos `04951fec34f6f5097c38df0cfe8f2e9cba9008d3`. Les preuves en exécution et les mécanismes autonomes qui produisent les constats restent hors de la qualification de cette étude.
+L’unité de l’évaluation est l’exécution individuelle. L’examen des garanties repose sur deux points d’entrée de vérification logicielle, dix cas de suites logicielles échantillonnées, les 43 méthodes déclarées dans les deux modules du banc et des témoins serveur ciblés. Les constats produits par ARTEX sont les entrées de la notation. Les conditions d’admission et de crédit sont examinées à ce niveau. La revue des états et du calcul a pris Argos `a999eda` comme base documentaire. Son état intermédiaire figure dans Argos `04951fec34f6f5097c38df0cfe8f2e9cba9008d3`. Les preuves en exécution et les mécanismes autonomes qui produisent les constats restent hors de la qualification de cette étude.
 
 ARTEX sépare la qualification de son logiciel de l'évaluation de ses résultats métier. Un test de code réussi ne démontre ni l'exactitude d'un constat ni la couverture réelle d'une application. Inversement, un résultat métier correct ne démontre pas la sûreté de l'infrastructure.
 
@@ -38,6 +36,8 @@ ARTEX sépare la qualification de son logiciel de l'évaluation de ses résultat
 
 ## 2. Organisation des sources
 
+### 2.1 Sources et responsabilités
+
 | Fichier | Responsabilité observée |
 | --- | --- |
 | [`scripts/benchmark/README.md`](https://github.com/JN13012/ARTEX/blob/becc47a5/scripts/benchmark/README.md) | Protocole d'évaluation L3, règles, limites |
@@ -48,6 +48,18 @@ ARTEX sépare la qualification de son logiciel de l'évaluation de ses résultat
 | [`agent/p43_adversarial_bench_test.go`](https://github.com/JN13012/ARTEX/blob/becc47a5/agent/p43_adversarial_bench_test.go) | Tests adversariaux de garanties applicatives |
 | [`.github/workflows/ci.yml`](https://github.com/JN13012/ARTEX/blob/becc47a5/.github/workflows/ci.yml) | Vérifications automatisées |
 | [`scripts/verify.sh`](https://github.com/JN13012/ARTEX/blob/becc47a5/scripts/verify.sh) | Vérifications locales du projet |
+
+### 2.2 Chaîne de traitement
+
+Le script `run_bench.py` orchestre **une exécution**. Le serveur ARTEX possède l’état de la tâche et les constats. Le juge externe propose les correspondances et les critères. Le banc décide ensuite du crédit statistique et écrit les deux sorties.
+
+| Étape | Entrée et résultat d’interface | Code |
+| --- | --- | --- |
+| Charger la référence | Une référence par corpus ou défi. Le banc retient les entrées, la version de référence et l’empreinte du contenu. | [Sélection et chargement][bench-load-reference] |
+| Suivre la tâche | L’identifiant de la tâche permet d’interroger son état. `wait_task` retourne la valeur terminale lue et lève une erreur si l’attente expire. | [Identité][bench-task-id] · [Attente][bench-wait] |
+| Lire les constats | `fetch_findings` normalise les réponses du serveur. Le banc garde la collection reçue pour la restitution et dérive les sous-ensembles utilisables pour le jugement et la notation. | [Collecte][bench-findings] · [Filtrage][bench-main] |
+| Valider le jugement | Le juge actif reçoit la référence et les constats utilisables. Le parseur transforme sa réponse en un verdict contrôlé par entrée de référence. Le mode DrostBench sans juge produit un résultat où les critères sont déclarés non mesurés. | [Contrat de réponse][bench-verdicts] · [Branches du banc][bench-main] |
+| Calculer et écrire | `tally` transforme les verdicts contrôlés en crédits et taux. `write_report` écrit `results.json` puis `report.md` sous `benchmark-results/<corpus>/<run_id>/`. | [Calcul][bench-tally] · [Chemin de sortie][bench-main] · [Structure des sorties][bench-report] |
 
 ## 3. Corpus et vérité terrain
 
@@ -64,6 +76,8 @@ En mode image, le banc charge le JSON de référence choisi. La version imprimé
 
 ## 4. Qualité de l'évaluation
 
+### 4.1 Règles déclarées
+
 Le protocole L3 sépare plusieurs dimensions du jugement : composant, classe de faiblesse, compréhension du mécanisme et justification. Une mesure agrégée peut masquer des écarts entre ces dimensions.
 
 La documentation prévoit notamment :
@@ -78,7 +92,9 @@ Ces mécanismes améliorent la lisibilité de l'évaluation mais ne suppriment p
 
 Le barème déclaré totalise cinq points répartis sur quatre critères. La classe compte double. Le détail par critère est donc nécessaire pour interpréter une différence entre deux scores agrégés. Le protocole annonce trois cas de contrôle du juge (correct, erroné, vague), une dérogation explicite à la séparation des modèles et l’exclusion des signalements dépourvus à la fois de résumé et de rapport du calcul des taux. Les signalements hors référence restent des candidats à examiner. En attendant leur vérification, le protocole exprime la précision par des bornes. La version de méthode, la version de référence, l’identité des modèles et l’état terminal accompagnent le résultat. [Règles déclarées][l3-scoring]
 
-### Contrôle statistique indépendant
+<a id="contrôle-statistique-indépendant"></a>
+
+### 4.2 Contrôle statistique indépendant
 
 Sur des données synthétiques, le calcul de Wilson à 95 % et la vérification de chaque borne par l’équation du score binomial donnent les résultats suivants.
 
@@ -89,9 +105,11 @@ Sur des données synthétiques, le calcul de Wilson à 95 % et la vérification 
 
 Ce contrôle illustre l’effet du dénominateur sur l’incertitude. Les 40 observations de la seconde ligne sont supposées indépendantes. Quarante points de barème issus de huit cas ne fournissent pas, par leur seul nombre, quarante observations indépendantes. Les critères d’un même cas peuvent être liés et la pondération double de la classe ne crée pas une observation supplémentaire. Pour interpréter un intervalle associé à un résultat ARTEX, il faut identifier la variable comptée, l’unité du dénominateur et les dépendances éventuelles. Le contrôle synthétique établit les deux cas de référence ci-dessus. Les sorties produites en exécution restent à vérifier.
 
-### État terminal et traitement d’une interruption
+<a id="état-terminal-et-traitement-dune-interruption"></a>
 
-Cette vérification statique complète le canonique d’Argos à partir du dépôt de travail sur `a999eda` et du pin ARTEX indiqué en tête. Elle porte sur l’interface entre l’état lu par le banc, les résultats disponibles et le rapport d’une exécution individuelle. [États terminaux][bench-status] · [Attente][bench-wait] · [Enchaînement côté banc][bench-main]
+### 4.3 État terminal et traitement d’une interruption
+
+Le statut lu, la disponibilité des constats et la réussite des écritures décrivent trois états distincts. Un rapport peut contenir un taux pour une tâche interrompue. Inversement, une tâche terminée côté serveur peut rester sans rapport si la collecte, le jugement ou l’écriture échoue. [États terminaux][bench-status] · [Attente][bench-wait] · [Enchaînement côté banc][bench-main]
 
 | Situation | État lu et effet sur le résultat |
 | --- | --- |
@@ -103,19 +121,41 @@ Cette vérification statique complète le canonique d’Argos à partir du dép�
 
 Sur huit entrées de référence et un seul constat crédité, le taux vaut **1/8 (12,5 %)** après `timeout` comme après `done`. Le statut permet de distinguer les deux situations à la lecture du rapport. Les valeurs du score et du dénominateur, prises seules, donnent la même information. Le mode DrostBench sans juge annonce des critères non mesurés. [Référence Juice Shop][bench-juice] · [Calcul][bench-tally] · [Restitution][bench-report] · [Branche sans juge][bench-main]
 
-#### Origine et persistance de l’état
+<a id="origine-et-persistance-de-létat"></a>
+
+#### 4.3.1 Origine et persistance de l’état
 
 - Le banc lit le détail de la tâche. Cette API renvoie un état terminal si l’état persistant vaut `done`, `failed` ou `timeout`. Sinon, elle résout l’affichage en `queued`, `paused`, `running` ou `created`. La commande de contrôle de tâche accepte la pause et la reprise. La pause ne déclenche pas la notation et ne suspend pas l’attente du banc. Le coordinateur serveur lit l’échéance absolue. Lors d’une reprise admise, le gestionnaire ajoute la durée de pause à l’échéance existante et met à jour l’état en mémoire, comme l’exige le test ciblé. Les valeurs supplémentaires acceptées par le banc ne décrivent pas des résultats terminaux de cette API au pin étudié. [Détail API][bench-task-get] · [Statuts exposés][bench-task-view] · [États terminaux en base][bench-task-terminal] · [Pause et reprise][bench-task-control] · [Échéance absolue][bench-task-clock] · [Reprise][bench-task-admission] · [Test de reprise][bench-test-pause]
 - Deux horloges interviennent. La base fixe l’échéance lors du premier démarrage effectif, à partir de la durée configurée et uniquement si elle est positive. Le banc fixe sa propre limite dès le début de l’attente à cette durée plus 1 800 secondes et interroge l’API toutes les 20 secondes en l’absence d’état terminal. Le temps passé à attendre ce premier démarrage réduit la marge disponible côté banc. [Écriture de l’échéance][bench-task-persist] · [Attente du banc][bench-wait] · [Appel du suivi][bench-main]
 - Le chemin de clôture sur échéance enregistre `timeout` par défaut et peut enregistrer `done` si l’objectif est déclaré atteint à la clôture. L’épuisement du budget réutilise la même clôture et écrit `end_reason=budget` avec le statut. L’écriture conditionnelle conserve le premier état terminal déjà persisté. Le résultat du banc ne conserve que l’identifiant et l’URL renvoyés par sa création de tâche, puis le statut interrogé. Il ne restitue ni la raison de clôture ni les horodatages du serveur. Un `done` peut donc masquer l’intervention d’une limite dans le résultat publié. [Clôture et raison][bench-task-settle] · [Écriture conditionnelle][bench-task-persist] · [Identité de la tâche][bench-task-id] · [Restitution][bench-report]
 
-#### Unité de campagne et traces de sortie
+<a id="unité-de-campagne-et-traces-de-sortie"></a>
+
+#### 4.3.2 Unité de campagne et traces de sortie
 
 L’unité prise en charge par `run_bench.py` est une exécution pour un corpus ou un défi, avec une seule création de tâche et un seul appel à l’écriture. L’inventaire du répertoire d’évaluation contient le programme, l’adaptateur DrostBench, deux modules de tests, la référence et le README. Le protocole DrostBench demande de procéder un défi à la fois. Dans ce périmètre, aucune consolidation multi-exécutions ne suit le nombre d’essais planifiés, terminés ou manquants. Un champ `task_status` dans un rapport individuel ne permet pas de vérifier la complétude d’une campagne. [Arborescence épinglée][bench-tree] · [DrostBench][bench-drost-mode] · [Point d’entrée et identifiant d’exécution][bench-args] · [Exécution et écriture][bench-main]
 
 Le dossier de sortie dépend du corpus et de l’identifiant d’exécution, horodaté à la seconde par défaut. Le rédacteur ouvre le dossier avec `exist_ok=True` et écrit le JSON puis le Markdown par deux écritures distinctes. Si la seconde échoue après la première, il peut rester un JSON sans nouveau Markdown. Si le couple corpus-identifiant est réutilisé, le script réécrit les fichiers et, en cas d’arrêt avant l’écriture, les sorties antérieures peuvent encore être présentes. L’existence du dossier seul ne suffit donc pas à établir l’achèvement d’un nouvel essai. [Identifiant et dossier de sortie][bench-args] · [Chemin de sortie][bench-main] · [Écriture et nettoyage][bench-report]
 
-### Conformité du calcul de bench-v2
+### 4.4 Collecte des constats et contrat des verdicts
+
+#### 4.4.1 Projection normalisée des constats
+
+La collection de constats est obtenue à partir de la tâche. Le code accepte une liste directe ou l’objet qui l’enveloppe sous `findings`. Il écarte la réponse entière si celle-ci ne contient pas une liste. L’identité de correspondance proposée au juge vient de `id`, avec repli sur `node_id`. La récupération du détail emploie `finding_id` quand il est renseigné. Le premier identifiant sert donc au rapprochement du jugement et le second à la lecture des données du serveur. [Collecte et projection][bench-findings]
+
+Le détail complète la liste en lecture au mieux. Une erreur de détail laisse les champs déjà disponibles dans la liste. Une erreur de chargement des références de preuve laisse les références déjà présentes. Le nom, le résumé et le rapport sont des chaînes bornées à 200, 600 et 1 600 caractères. Le filtre d’admissibilité s’applique à cette projection, après normalisation. Il classe un constat comme invalide si son résumé et son rapport tronqués sont tous deux vides après suppression des blancs. Une erreur de détail peut ainsi réduire les informations utilisables sans arrêter la collecte entière. [Collecte et projection][bench-findings] · [Filtre d’admissibilité][bench-main]
+
+#### 4.4.2 Séparation entre verdict et crédit
+
+Le contrat du juge porte sur `gt_id`, `detected`, `matched_finding_id`, les quatre booléens de `gates` et une raison textuelle facultative. Le parseur exige exactement un verdict par entrée connue de la référence et compare l’identifiant du constat avec son type. Une correspondance vers l’entier `7` ne désigne donc pas le constat d’identifiant texte `"7"`. Pour une non-détection, la correspondance est nulle et les quatre critères sont faux. Une réponse acceptée conserve les verdicts proposés par le juge. Elle ne modifie pas encore les compteurs. [Validation des verdicts][bench-verdicts]
+
+Le calcul impose ensuite ses propres conditions de crédit. Un verdict peut donc porter `detected: true` et rester non crédité, par exemple si le critère de preuve est faux ou si le même constat a déjà été crédité pour une entrée précédente de la référence. Le rapport restitue les verdicts bruts, tandis que `result` restitue l’agrégat après ces exclusions. [Règles de crédit][bench-tally] · [Structure des sorties][bench-report]
+
+<a id="conformité-du-calcul-de-bench-v2"></a>
+
+### 4.5 Conformité du calcul de bench-v2
+
+#### 4.5.1 Admission, crédit et écarts de protocole
 
 | Contrat examiné | Lecture du code et effet sur le résultat |
 | --- | --- |
@@ -130,7 +170,23 @@ Le dossier de sortie dépend du corpus et de l’identifiant d’exécution, hor
 
 Exemple synthétique déduit du code, sans exécuter ARTEX. Avec un constat crédité, un candidat non tranché et un constat invalide, le banc affiche une précision de **1/3 (33,33 %)**, deux bornes identiques à **33,33 %** et un intervalle de Wilson d’environ **[6,15 % ; 79,23 %]**. En excluant l’invalide, comme le demande le README, il resterait deux constats. Si le candidat était le seul résultat non tranché, les hypothèses « candidat rejeté » et « candidat confirmé » donneraient des bornes de **50 % et 100 %**. Cet encadrement exprime l’incertitude sur les candidats et l’intervalle de Wilson quantifie l’incertitude statistique sous son modèle. [Règles déclarées][l3-scoring] · [Wilson et calcul][bench-tally]
 
-#### Assertions du banc et preuve d’exécution
+#### 4.5.2 Lecture et rapprochement des sorties
+
+| Champ JSON | Valeur calculée ou conservée | Interprétation |
+| --- | --- | --- |
+| `task_status` | Dernier état terminal renvoyé par `wait_task` | Sert à lire la mesure dans son contexte. Le statut n’entre pas dans le calcul des dénominateurs. |
+| `result.detected`, `result.ground_truth_total` | Nombre d’identifiants de constats crédités distincts et nombre d’entrées de référence | Leur rapport donne `detection_rate`. Son intervalle utilise le nombre d’entrées de référence. |
+| `result.precision`, `result.precision_wilson95` | Crédit unique divisé par la somme des crédités, des entrées non créditées valides et des entrées invalides | Le dénominateur de précision n’est pas écrit dans un champ propre. Pour le reconstruire, additionner `detected`, la longueur de `discovery_candidates` et la longueur de `invalid_findings_excluded`. Employer les longueurs des listes et le nombre de crédits uniques. |
+| `result.gate_totals_over_detected`, `result.mean_gate_score_of_6` | Nombre de critères vrais et moyenne pondérée uniquement sur les verdicts crédités | Les critères d’un verdict rejeté peuvent être visibles dans le tableau Markdown sans contribuer à la moyenne. Elle vaut `null` s’il n’y a aucun verdict crédité. |
+| `verdicts` et `findings` | Verdicts acceptés par le parseur et constats issus de la projection normalisée | Ces champs permettent de distinguer la décision du juge, les données que le banc a reçues et le résultat crédité dans `result`. Dans le mode sans juge, `verdicts` vaut `null` et les taux de jugement sont absents. |
+
+[Calcul et champs de résultat][bench-tally] · [JSON et Markdown][bench-report] · [Branche sans juge][bench-main]
+
+Le calcul utilise les proportions avant arrondi pour Wilson. Les taux et les bornes sont arrondis à quatre décimales dans le résultat et la moyenne du barème à deux. Lorsqu’un rapport est relu, les compteurs entiers permettent donc de retrouver l’entrée exacte de l’intervalle. [Arrondis et valeur de Wilson][bench-tally]
+
+<a id="assertions-du-banc-et-preuve-dexécution"></a>
+
+### 4.6 Assertions du banc et preuve d’exécution
 
 Les deux modules déclarent 43 méthodes de test (`30 + 13`). Ce nombre compte les méthodes déclarées, indépendamment des variantes de données et de leurs sous-tests. Le rapprochement suivant indique la preuve disponible pour chaque garantie du banc.
 
@@ -146,13 +202,17 @@ La CI et le script local déclarent la découverte de ces tests. L’API des ex�
 
 ## 5. Tests logiciels et intégration continue
 
+### 5.1 Environnements et portée des suites
+
 Le workflow CI examiné prévoit un service PostgreSQL 16 Alpine, des suites Go, une vérification de concurrence sur un ensemble de packages et un contrôle de vulnérabilités des dépendances Go (`govulncheck`). La vérification locale inclut également des tests frontend, des vérifications Python du banc et, selon les options et outils disponibles, la construction du frontend et ShellCheck.
 
 Les tests PostgreSQL peuvent être ignorés lorsque la configuration nécessaire est absente. La présence d'une suite de tests ou d'un workflow ne permet donc pas d'affirmer que toutes les vérifications passent ni de publier un taux de couverture du code.
 
 Les tests adversariaux identifiés portent notamment sur la validité des liens entre constats, actifs et preuves ainsi que sur la gestion des erreurs de périmètre. Ils documentent des garanties ciblées, sans prouver une sécurité générale.
 
-### Déclenchement et écarts entre la CI et le script local
+<a id="déclenchement-et-écarts-entre-la-ci-et-le-script-local"></a>
+
+### 5.2 Déclenchement et écarts entre la CI et le script local
 
 | Population | CI au commit étudié | Script local |
 | --- | --- | --- |
@@ -164,7 +224,9 @@ Les tests adversariaux identifiés portent notamment sur la validité des liens 
 
 Le workflow signale deux tests Go ignorés dans le code. Ce point provient de son commentaire. L’étude 03 établit séparément que le test du cycle d’approbation est sauté avant ses assertions. Un bilan CI ou local doit donc indiquer les suites sélectionnées et les cas ignorés, ainsi que l’environnement de persistance. [Commentaire de la CI][ci-go] · [Étude 03, intégration Norma](../03_NORMA_SDK/NORMA_SDK_INTEGRATION.md)
 
-### Assertions lues sur les parcours logiciels
+<a id="assertions-lues-sur-les-parcours-logiciels"></a>
+
+### 5.3 Assertions lues sur les parcours logiciels
 
 | Suite | Cas lus et résultat attendu | Portée du témoin |
 | --- | --- | --- |
@@ -210,7 +272,9 @@ La définition du protocole d'Argos, le choix des outils de couverture et les se
 - **Documenté par ARTEX :** périmètre DrostBench, règles d'évaluation L3 et limites statistiques.
 - **Non démontré dans cette étude :** exécution des suites, précision effective, couverture réelle, résistance générale aux injections et comparaison avec d’autres produits. La latence, la mémoire consommée, le coût LLM, le débit et la couverture du code demeurent non mesurés. Les sorties de benchmark sont annoncées comme exclues de Git. Cette convention limite ce que l’examen de l’arborescence permet d’établir sur les mesures historiques.
 
-### Bilan de la revue complémentaire
+<a id="bilan-de-la-revue-complémentaire"></a>
+
+### 10.1 Bilan de la revue complémentaire
 
 - **L1 et L3.** Deux points d’entrée de vérification logicielle sur les deux désignés, le workflow `ci.yml` et le script `verify.sh`, avec rapprochement du manifeste web. Les populations comptées sont les paquets explicitement sélectionnés par les commandes de détection de courses et les scripts de test déclarés dans ce manifeste.
 - **L4.** Dix cas dans les trois suites logicielles échantillonnées, dont un cas à deux variantes. Pour le banc, deux modules recensés sur deux et rapprochement des assertions pertinentes par garantie. Le dénominateur de toutes les assertions de qualification d’ARTEX et de Norma dépasse cette étude. [GAP-005](../../../synthesis/AUDIT_COVERAGE.md#6-lacunes-vérifications-restantes-et-maintenance) conserve cette réserve transversale.

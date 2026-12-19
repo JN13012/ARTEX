@@ -6,7 +6,7 @@ Les jalons suivent la [vision produit](VISION.md) et les responsabilités de l�
 | --- | --- | --- |
 | [M0](#m0) | V1 Archive | Clôturé |
 | [M1](#m1) | Clean Start & Product Vision | Clôturé |
-| [M1.1](#m11) | Documentation & Research | En cours |
+| [M1.1](#m11) | Documentation & Research | Clôturé à portée documentaire statique |
 | [M2](#m2) | Architecture Design | Soumis à validation indépendante |
 | [M3](#m3) | Technology Qualification | Prochain jalon, sous réserve de ses prérequis |
 | [M4](#m4) | Technical Planning | Planifié |
@@ -44,19 +44,7 @@ Poser le point de départ d’Argos V2 et définir sa vision, ses domaines, son 
 
 ### M1.1
 
-Rassembler les études historiques et les compléments V2 utiles à la conception, avec leurs sources et leurs limites.
-
-Les études 01 à 11 sont techniquement clôturées, soit **11/12**. La référence 06 est validée pour publication à sa portée statique locale.
-La clôture documentaire de [05 — DOUBLE_GRAPH](research/references/artex/05_DOUBLE_GRAPH/DOUBLE_GRAPH.md) couvre les contrats statiques et les rapprochements consignés dans [REC-05-06](research/synthesis/AUDIT_COVERAGE.md#rec-05-06). [07 — Knowledge & Skills](research/references/artex/07_KNOWLEDGE_AND_SKILLS/KNOWLEDGE_AND_SKILLS.md#9-maturité-et-limites-de-létude) est clôturée à portée documentaire statique. [08 — Memory & Lessons](research/references/artex/08_MEMORY_AND_LESSONS/MEMORY_AND_LESSONS.md) est clôturée à portée documentaire statique. L’[étude 09 — Execution & Trust](research/references/artex/09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md) est clôturée à portée documentaire statique. Voir le [bilan](research/references/artex/09_EXECUTION_AND_TRUST/traceability/BILAN_AUDIT.md).
-L’[étude 10 — Observabilité et cycle de vie](research/references/artex/10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md) est clôturée à portée documentaire statique. Voir le [bilan](research/references/artex/10_OBSERVABILITY_LIFECYCLE/traceability/BILAN_AUDIT.md).
-L’[étude 11 — Benchmarks](research/references/artex/11_BENCHMARKS/BENCHMARKS.md#bilan-de-la-revue-complémentaire) est clôturée à portée documentaire statique.
-[ARTEX_DIFF](research/references/artex/README.md#artex_diff) est prévu après
-11 — BENCHMARKS et avant 12 — RECOMMENDATIONS. La consolidation finale des
-index constitue une opération distincte.
-
-- **Prérequis.** Vision produit et corpus de recherche identifiés.
-- **Livrable.** [Index de recherche](research/README.md), études et questions de conception.
-- **Validation.** Le [contrôle de non-régression](research/README.md#vérifier-la-non-régression) porte sur les documents versionnés concernés. Chaque audit justifie sa couverture, sa profondeur et la distinction entre observations, résultats rapportés et décisions Argos.
+Les études ont préparé la conception d’Argos V2. Le corpus ARTEX est clôturé à portée documentaire statique (12/12). L’[index de recherche](research/README.md) donne accès aux canoniques, aux limites des études et aux pièces de traçabilité. Les qualifications du socle relèvent de M3.
 
 ### M2
 

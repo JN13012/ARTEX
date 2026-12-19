@@ -2,6 +2,8 @@
 
 Argos V2 est un projet de plateforme IA multi-agents local-first pour les professionnels et les étudiants en cybersécurité. Il vise à réduire les tâches répétitives, contextualiser les analyses et rendre les observations, les preuves et les limites consultables et vérifiables. La priorité est l’assistance aux audits web et API autorisés, d’abord depuis le CLI.
 
+Ce projet personnel de recherche et développement est mené dans le cadre d’un MSc en informatique avec une spécialisation en cybersécurité à Epitech.
+
 | Domaine | Périmètre envisagé |
 | --- | --- |
 | INTEL | Renseignement sur les menaces et analyse des sources ouvertes. |
@@ -15,7 +17,7 @@ La stack retenue repose sur un monolithe modulaire Python avec LangChain et Lang
 
 ## État du projet
 
-Le dépôt V2 contient la documentation et les études. L’archivage de V1 et la vision produit sont clôturés. M1.1 est en cours. L’[index ARTEX](docs/research/references/artex/README.md#index-des-études) suit les études et la [roadmap](docs/ROADMAP.md#m11) fixe le périmètre du jalon. La conception architecturale (M2) reste soumise à validation. M3 est le prochain jalon de qualification technologique, après satisfaction de ses prérequis. Les fonctionnalités de la cible V2 restent à développer.
+Les études de M1.1 sont clôturées. Le chantier de construction commence par la [qualification technologique M3](docs/ROADMAP.md#m3), selon ses prérequis. L’architecture M2 reste soumise à validation indépendante. M4 transforme les résultats de qualification en plan de réalisation et M5 implémente le premier socle agentique et le CLI.
 
 ## Documentation
 

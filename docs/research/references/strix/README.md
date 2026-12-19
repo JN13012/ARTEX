@@ -1,5 +1,7 @@
 # Strix — Référence d’architecture
 
+## Corpus historique
+
 Étude historique conservée depuis le tag `archive/argos-v1-architecture-review-v2`.
 Les observations gardent le périmètre et le niveau de preuve de la revue
 initiale. Les comparaisons et recommandations visant Argos concernent V1.

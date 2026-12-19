@@ -15,7 +15,7 @@ Le [go.mod d’ARTEX](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9
 
 ## Index des études
 
-**11 études techniques clôturées sur 12.** Voir le
+**Étude ARTEX clôturée à portée documentaire statique (12/12).** Voir le
 [registre de couverture](../../synthesis/AUDIT_COVERAGE.md) pour les
 périmètres, les preuves et les limites.
 
@@ -32,7 +32,7 @@ périmètres, les preuves et les limites.
 | 09 | [EXECUTION_AND_TRUST.md](09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md) | Clôturée à portée documentaire statique | Contrats d’exécution, autorisation, isolation et frontières de confiance. [Bilan et réserves](09_EXECUTION_AND_TRUST/traceability/BILAN_AUDIT.md). |
 | 10 | [OBSERVABILITY_LIFECYCLE.md](10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md) | Clôturée à portée documentaire statique | Observabilité, preuves, archives et cycle de vie. [Bilan et réserves](10_OBSERVABILITY_LIFECYCLE/traceability/BILAN_AUDIT.md). |
 | 11 | [BENCHMARKS.md](11_BENCHMARKS/BENCHMARKS.md) | Clôturée à portée documentaire statique | Corpus, états, suivi d’une exécution, sorties, conformité du calcul et preuves des tests du banc. [Portée et réserves](11_BENCHMARKS/BENCHMARKS.md#bilan-de-la-revue-complémentaire). |
-| 12 | [RECOMMENDATIONS.md](12_RECOMMENDATIONS/RECOMMENDATIONS.md) | À consolider après ARTEX_DIFF | Synthèse des enseignements et décisions proposées pour Argos V2. |
+| 12 | [RECOMMENDATIONS.md](12_RECOMMENDATIONS/RECOMMENDATIONS.md) | Clôturée à portée documentaire statique | Recommandations pour Argos V2, critères de qualification et décisions ouvertes. [Bilan d’audit](12_RECOMMENDATIONS/BILAN_AUDIT.md). |
 
 ## Consultation des études et registres
 
@@ -71,13 +71,14 @@ vers le registre et le bilan pour pointer vers cette section.
 
 ### ARTEX_DIFF
 
-La comparaison ARTEX_DIFF est prévue après l’étude 11 — BENCHMARKS et avant
-l’étude 12 — RECOMMENDATIONS. Les révisions prévues sont
+La comparaison ARTEX_DIFF est prévue après le développement complet
+d’Argos. Les révisions prévues sont
 [`d1196853dc9567977cb36eed8f7912b6e27f2c9f`](https://github.com/JN13012/ARTEX/tree/d1196853dc9567977cb36eed8f7912b6e27f2c9f),
 [`becc47a58fa8859274a9fcd5cd9e599173f5445b`](https://github.com/JN13012/ARTEX/tree/becc47a58fa8859274a9fcd5cd9e599173f5445b) et
 [`f2723d43a27d422cf73dfbbd9941fa08025d8bd3`](https://github.com/JN13012/ARTEX/tree/f2723d43a27d422cf73dfbbd9941fa08025d8bd3).
-Cette comparaison est hors numérotation des douze études techniques, comme
-la consolidation finale des index, qui constitue une opération distincte.
+Cette comparaison est une étude ultérieure, hors numérotation des douze
+études techniques clôturées. Les index et le registre de couverture reflètent
+la clôture du corpus épinglé.
 
 ## Provenance et limites
 

@@ -55,7 +55,7 @@ Les informations techniques, les preuves, les traces d'activité et les configur
 
 ## Priorité initiale
 
-Le premier domaine développé sera l'assistance au pentest autorisé d'applications web et d'API.
+Le premier domaine développé sera l’assistance aux audits web et API autorisés. Les premiers parcours prévus couvrent l’import supervisé de résultats fournis, leur analyse et la restitution des constats avec leurs preuves et leurs limites.
 
 Le développement privilégiera initialement une interface CLI. Une interface graphique sera introduite progressivement.
 

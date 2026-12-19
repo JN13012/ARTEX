@@ -2,6 +2,37 @@
 
 L’index rassemble les références de recherche. Les décisions validées pour Argos V2 figurent dans les documents principaux, notamment l’[architecture](../ARCHITECTURE.md) et la [roadmap](../ROADMAP.md).
 
+## Études complémentaires V2
+
+- [ARTEX et Norma](references/artex/README.md#index-des-études) · 12 études sur 12 clôturées à portée documentaire statique. L’index donne accès à chaque canonique et à ses réserves.
+- [Recommandations issues de l’étude ARTEX](references/artex/12_RECOMMENDATIONS/RECOMMENDATIONS.md) · critères de qualification proposés pour les jalons Argos. [Bilan d’audit et réserves](references/artex/12_RECOMMENDATIONS/BILAN_AUDIT.md).
+- [ARTEX_DIFF](references/artex/README.md#artex_diff) · comparaison prévue après le développement complet d’Argos.
+
+## Études des frameworks
+
+- [LangChain, LangGraph et Deep Agents](frameworks/LANGCHAIN_LANGGRAPH_DEEP_AGENTS.md) · lecture des documentations et du code à des versions explicites
+
+## Questions de conception
+
+- [Questions de conception](synthesis/QUESTIONS_DE_CONCEPTION.md) · enseignements et questions ouvertes
+
+## Études historiques V1
+
+Les dossiers ci-dessous conservent les études détaillées de V1 avec leurs
+tableaux, observations, sources et révisions externes. Chaque dossier donne
+accès aux analyses d’architecture, de composants et de cycle de vie, ainsi
+qu’aux recommandations de l’époque.
+
+- [Revue historique ARTEX](https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/research/references/artex/README.md) · frontières, preuves et reprise, avec le complément sur Norma
+- [Strix](references/strix/README.md) · artefacts par exécution et flux de données
+- [Hermes Agent](references/hermes/README.md) · sessions, profils et extensions
+
+Les comparaisons et recommandations propres à Argos V1 sont signalées dans
+les études restaurées. Les liens vers le code, la documentation technique
+et les synthèses de V1 renvoient à la révision archivée `e28b135aeecbfc5b948efdd1457e7e5f4816ee68`.
+[Recherche V1 archivée](https://github.com/JN13012/argos/tree/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/research) ·
+[Synthèses historiques](https://github.com/JN13012/argos/tree/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/research/synthesis)
+
 ## Méthodologie des études externes
 
 Depuis le 11 décembre 2026, toute étude d’ARTEX, de Norma ou d’un autre dépôt
@@ -76,43 +107,5 @@ périmètre annoncé, effectuer un commit atomique et publier sur la branche
 autorisée. Le mandat peut autoriser dès le départ le commit et le push pour
 ce périmètre et cette branche. Vérifier le SHA distant après publication.
 
-### Transition
-
-Le 05 — Double Graph est clôturé à la portée consignée dans sa
-[traçabilité](references/artex/05_DOUBLE_GRAPH/traceability/README.md). Le 07 — Knowledge and Skills
-est la première étude menée entièrement selon la méthode ci-dessus et est clôturée à portée documentaire statique.
 La méthode P0–P5, ses modèles et les décisions R6/R7 restent consultables
 dans l’[historique Git](https://github.com/JN13012/argos/tree/64fc7fdf54e9a2c6b7eec73d2e068ce96f44e05d/docs/research/methodology).
-
-## Études historiques V1
-
-Les dossiers ci-dessous conservent les études détaillées de V1 avec leurs
-tableaux, observations, sources et révisions externes. Chaque dossier donne
-accès aux analyses d’architecture, de composants et de cycle de vie, ainsi
-qu’aux recommandations de l’époque.
-
-- [Revue historique ARTEX](https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/research/references/artex/README.md) · frontières, preuves et reprise, avec le complément sur Norma
-- [Strix](references/strix/README.md) · artefacts par exécution et flux de données
-- [Hermes Agent](references/hermes/README.md) · sessions, profils et extensions
-
-Les comparaisons et recommandations propres à Argos V1 sont signalées dans
-les études restaurées. Les liens vers le code, la documentation technique
-et les synthèses de V1 renvoient à la révision archivée `e28b135aeecbfc5b948efdd1457e7e5f4816ee68`.
-[Recherche V1 archivée](https://github.com/JN13012/argos/tree/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/research) ·
-[Synthèses historiques](https://github.com/JN13012/argos/tree/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/research/synthesis)
-
-## Études complémentaires V2
-
-- [ARTEX et Norma](references/artex/README.md) · 11 études techniques sur 12 clôturées. [11 — Benchmarks](references/artex/11_BENCHMARKS/BENCHMARKS.md#bilan-de-la-revue-complémentaire) est clôturée à portée documentaire statique. [05 — DOUBLE_GRAPH](references/artex/05_DOUBLE_GRAPH/DOUBLE_GRAPH.md) est clôturée à portée documentaire statique. [07 — Knowledge & Skills](references/artex/07_KNOWLEDGE_AND_SKILLS/KNOWLEDGE_AND_SKILLS.md#9-maturité-et-limites-de-létude) est clôturée à portée documentaire statique. [08 — Memory & Lessons](references/artex/08_MEMORY_AND_LESSONS/MEMORY_AND_LESSONS.md) est clôturée à portée documentaire statique. L’[étude 09 — Execution & Trust](references/artex/09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md) est clôturée à portée documentaire statique. Voir le [bilan et les réserves](references/artex/09_EXECUTION_AND_TRUST/traceability/BILAN_AUDIT.md). [TOOLS](references/artex/06_TOOLS/TOOLS.md) est validé pour publication à sa portée statique locale. Voir sa [validation terminale](references/artex/06_TOOLS/traceability/VALIDATION_TERMINALE.md).
-- [Étude 10 — Observabilité et cycle de vie](references/artex/10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md) · collecte, preuves, archives et reprise. [Bilan et réserves](references/artex/10_OBSERVABILITY_LIFECYCLE/traceability/BILAN_AUDIT.md).
-- Étude 03 · [SDK natif F](references/artex/03_NORMA_SDK/NORMA_SDK.md), [intégration dans ARTEX](references/artex/03_NORMA_SDK/NORMA_SDK_INTEGRATION.md) et [filiation et écarts C/F/O/P](references/artex/03_NORMA_SDK/NORMA_SDK_DIFF.md).
-- [ARTEX_DIFF](references/artex/README.md#artex_diff) · comparaison prévue entre les études 11 — BENCHMARKS et 12 — RECOMMENDATIONS, en amont de la consolidation finale des index.
-- [Recommandations issues de l’étude ARTEX](references/artex/12_RECOMMENDATIONS/RECOMMENDATIONS.md) · synthèse existante à consolider lors de l’étude 12.
-
-## Études des frameworks
-
-- [LangChain, LangGraph et Deep Agents](frameworks/LANGCHAIN_LANGGRAPH_DEEP_AGENTS.md) · lecture des documentations et du code à des versions explicites
-
-## Questions de conception
-
-- [Questions de conception](synthesis/QUESTIONS_DE_CONCEPTION.md) · enseignements et questions ouvertes

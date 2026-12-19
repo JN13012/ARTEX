@@ -1,103 +1,182 @@
-# ARTEX — Recommandations pour Argos V2
+# ARTEX — 12 · Recommandations pour Argos V2
 
-**Date :** 3 décembre 2026. **Statut :** synthèse R&D soumise à validation, non spécification d'implémentation.
+**19 décembre 2026 · Synthèse de recherche clôturée à portée documentaire statique.**
+Le [bilan d’audit](BILAN_AUDIT.md) précise les contrôles, les sources et les réserves.
+[L’architecture](../../../../ARCHITECTURE.md), la [sécurité](../../../../SECURITY.md)
+et la [roadmap](../../../../ROADMAP.md) portent les choix et garanties cibles d’Argos.
 
 ## 1. Périmètre et méthode
 
-Cette synthèse consolide les sept études complémentaires sur ARTEX (`becc47a58fa8859274a9fcd5cd9e599173f5445b`) et Norma (`6f8b270a424f028cd4657b6a91dd92277b13163b`, v0.4.12), ainsi que les études historiques d'architecture, d'observabilité et de sécurité. Elle remplace la synthèse V1 dans le dossier courant ; [la version historique demeure disponible dans l'archive V1](https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/research/references/artex/RECOMMENDATIONS.md).
+La synthèse reprend les études 01 à 11 sur [ARTEX et Norma F v0.4.12](../README.md#corpus-étudié)
+et l’[étude des frameworks Python](../../../frameworks/LANGCHAIN_LANGGRAPH_DEEP_AGENTS.md).
+Les observations proviennent des lectures statiques antérieures aux révisions
+épinglées. Les contrats et témoins proposés ci-dessous orientent la conception
+et la qualification sur données synthétiques, documents locaux, analyse
+défensive et revue supervisée de résultats fournis. Les mesures d’exécution
+restent NE. [Recommandations historiques V1](https://github.com/JN13012/argos/blob/e28b135aeecbfc5b948efdd1457e7e5f4816ee68/docs/research/references/artex/RECOMMENDATIONS.md).
 
-Les conclusions distinguent les observations statiques des propositions pour Argos. Aucun test ou benchmark n'a été exécuté. La présence d'un composant dans ARTEX ne démontre ni sa supériorité ni l'intérêt de le reproduire.
+## 2. Socle et responsabilités agentiques
 
-## 2. Principe directeur
+**Cible documentée en M2.** Conserver le monolithe modulaire Python, local-first,
+LangChain pour les interfaces agentiques, LangGraph pour l’état technique et
+PostgreSQL pour l’état structuré. Dans le code épinglé, `create_agent` compile
+un `StateGraph` avec le contexte, le checkpointer et le store fournis. LangGraph
+distingue la persistance du thread et la mémoire accessible entre threads.
+Deep Agents compose ces primitives, sélectionne `StateBackend` par défaut et
+rend le stockage dépendant du backend configuré. Sa délégation et ses
+dépendances supplémentaires justifient un examen uniquement pour un besoin
+concret. Équivalence avec Norma, compatibilité effective et flux de données
+restent à qualifier. [Architecture ARTEX §6](../01_ARCHITECTURE/ARCHITECTURE.md#6-frontière-artex--norma--tiers) · [Inventaire des responsabilités](../02_COMPONENTS/COMPONENTS.md#index-responsabilites) · [Comparaison des frameworks et sources épinglées](../../../frameworks/LANGCHAIN_LANGGRAPH_DEEP_AGENTS.md#recouvrements-et-dépendance-aux-frameworks).
 
-Conserver la stack Python, LangChain, LangGraph et PostgreSQL dans un monolithe modulaire. ARTEX est une référence de conception, non un modèle à reproduire intégralement. Privilégier les primitives des bibliothèques, le code Python simple et les responsabilités clairement délimitées. Éviter les moteurs propriétaires, les duplications d'état et les dépendances sans besoin démontré.
+**Proposition pour M4/M9.** Décrire le besoin d’interaction, d’admission, de revue
+et de restitution avant d’affecter un rôle à un LLM, un service applicatif ou
+une fonction déterministe. ARTEX distingue Goals, Planner, Worker, Main Agent
+et Retester de l’Engine et du SDK. La valeur de cette répartition pour Argos
+reste à mesurer sur les parcours documentaires concernés. Faire porter la
+décision métier et la validation de la preuve par l’application. Un accusé
+de réception, une écriture durable et une décision de clôture ont des
+autorités différentes. Par exemple, ARTEX persiste les objectifs par item
+avant la notification et la réadmission, dont le succès reste distinct.
+Conserver les états partiels et éprouver le cas d’une preuve invalidée après
+une première clôture. [Admission](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#admission) · [Supervision](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#supervision) · [Questions Q-01, Q-02 et Q-16](../../../synthesis/QUESTIONS_DE_CONCEPTION.md#questions-ouvertes-issues-de-létude-04).
 
-Les propositions concernent l'assistance documentaire, l'analyse défensive, la revue supervisée de résultats d'audits existants et la gestion des preuves. Les opérations à effets restent soumises aux garanties indépendantes décrites dans [SECURITY.md](../../../../SECURITY.md).
+## 3. Données, preuves et cycle de vie
 
-## 3. Synthèse des recommandations
+**M6 · État métier.** Confier à l’application l’Asset Graph (inventaire fourni
+ou validé) et l’Exploration Graph (travaux, observations et constats attachés
+aux actifs). Le checkpoint et le transcript appartiennent au cycle agentique.
+Policy décide de l’accès, y compris pour un actif connu. La conception doit
+fixer les identités, les relations, la provenance, la fraîcheur des projections
+et les règles de relecture après synthèse. Le Coverage Ledger porte les travaux
+prévus sur un périmètre déclaré, ceux documentés et leurs limites. L’absence de
+constat laisse ouverte l’existence de faiblesses. PostgreSQL est la cible, le
+schéma et les règles de concurrence restent à concevoir. Un moteur graphe
+dédié requiert un besoin démontré. [Double Graph §9](../05_DOUBLE_GRAPH/DOUBLE_GRAPH.md#9-maturité-et-implications-pour-argos-v2) · [Rapprochement REC-05-06](../../../synthesis/AUDIT_COVERAGE.md#rec-05-06).
 
-| Sujet | Recommandation | Justification et réserve |
+**M6/M10 · Preuves et rapports.** Garder la provenance, la référence et la
+version du constat et de la preuve, ainsi que l’original privé. Un contrôle
+d’empreinte porte sur l’intégrité relative à une référence fiable. Les traces,
+checkpoints et résumés servent à la restitution technique. Un rapport
+historique doit signaler une version devenue obsolète ou une preuve
+introuvable. Dans ARTEX, l’installation du contenu peut précéder le commit
+SQL et laisser un fichier sans liaison. Pour Argos, spécifier les conséquences
+d’une coupure de part et d’autre du commit et vérifier qu’une restauration
+permet la lecture autorisée de la bonne version, sans lien cassé ni artefact
+privé exposé. [Intégrité et portée](../09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md#5-intégrité-et-portée-des-preuves) · [Persistance et rapports](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#persistance-et-intégrité-des-preuves) · [Reprise](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#reprise-après-interruption).
+
+**M3/M5/M6 · Observabilité et conservation.** Séparer événements d’audit,
+logs techniques, métriques, captures détaillées et rapports. Les mesures
+peuvent être collectées indépendamment des captures sensibles, activées
+explicitement. La télémétrie externe est désactivée par défaut dans la cible.
+Identifier les propriétaires des copies actives, archives et sauvegardes pour
+fixer conservation, suppression et restauration. La sélection des fichiers
+d’une archive de tâche ARTEX laisse notamment la racine NOA globale hors de
+son périmètre. Vérifier les copies réellement restaurées et les droits
+correspondants avant l’usage de données réelles. Traffic, compression avancée,
+déduplication et stockage d’objets relèvent des besoins démontrés. [Télémétrie](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#télémétrie-llm) · [Rétention](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#politique-de-conservation) · [Portée du paquet](../08_MEMORY_AND_LESSONS/MEMORY_AND_LESSONS.md#portée-du-paquet-de-tâche).
+
+## 4. Outils, connaissances, mémoire et sécurité
+
+**M7 · Outils et interopérabilité.** Distinguer programmes externes utilisés
+par l’opérateur, fonctions typées, fonctions métier Python, services MCP et
+ressources documentaires. Relever provenance, licence, version, maintenance,
+formats et disponibilité. Distinguer installation, raccordement, exposition,
+activation et autorisation. Préserver l’origine du résultat importé, les
+identités utiles à son rapprochement et les écritures acquises si une étape
+ultérieure échoue. Privilégier les formats structurés et les intégrations
+existantes. Le catalogue et les formats nécessitent leur étude comparative
+prévue en M7. Pour MCP, qualifier séparément compatibilité, erreurs, identité
+du service, autorisation et confidentialité des données sur un service de
+test sans effets externes. [Catalogue](../06_TOOLS/TOOLS.md#catalogue) · [Ingestion](../06_TOOLS/TOOLS.md#ingestion) · [MCP](../06_TOOLS/TOOLS.md#mcp).
+
+**M8 · Knowledge et Skills.** La cible prévoit ATT&CK Enterprise, WSTG et CWE
+dans des fichiers versionnés avec provenance, version, licence et intégrité.
+Conserver la recherche en lecture seule par identifiant ou termes, avec
+citations vérifiables. Un Top 10 fournit une synthèse de périmètre partiel.
+Sources dynamiques et spécialisées, RAG, embeddings locaux et pgvector restent
+conditionnels au besoin du corpus. Les `SKILL.md` approuvées, en Markdown avec
+métadonnées YAML, apportent des instructions versionnées. Les ressources et
+instructions consultées restent des données soumises à Policy. Un registre
+natif peut suffire. [Séparation des responsabilités](../07_KNOWLEDGE_AND_SKILLS/KNOWLEDGE_AND_SKILLS.md#2-séparation-des-responsabilités) · [Questions Argos](../07_KNOWLEDGE_AND_SKILLS/KNOWLEDGE_AND_SKILLS.md#8-questions-de-recherche-pour-argos-v2).
+
+**M3/M5 · Contexte et mémoire.** Rattacher chaque thread à une identité de
+session applicative. Définir les droits du transcript et de sa vue compactée.
+Si une mémoire intersession est requise, définir le périmètre, la provenance,
+la correction, la suppression et la rétention, avec contrôle d’accès après
+reprise. Vérifier la fidélité des références et la résistance au Memory
+Poisoning. Chez ARTEX, l’instantané de Lessons déjà chargé peut survivre au
+changement de la sélection SQL. Lessons reste en recherche, RSI et évolution
+automatisée du harness sont reportés. Un moteur propriétaire nécessite un
+besoin démontré. [Compaction et reconstruction](../08_MEMORY_AND_LESSONS/MEMORY_AND_LESSONS.md#4-compaction-projection-et-archives-noa) · [Lecture et usage](../08_MEMORY_AND_LESSONS/MEMORY_AND_LESSONS.md#lecture-et-usage).
+
+**Transversal · Frontières de confiance.** L’application contrôle
+l’autorisation à chaque chemin pertinent. Les frontières indépendantes
+préservent isolation, révocation, confidentialité et intégrité. Distinguer
+règle d’autorisation, interception, contrôle des communications sortantes et
+preuve. Vérifier la portée réelle du contrôle via chaque interface et après
+reprise, y compris mémoire, copies, caches et réponses tardives. Les
+middlewares offrent des points d’intégration applicatifs. Les documents,
+skills, résultats d’outils et réponses des modèles sont des données non
+fiables. Vérifier les refus, la protection des secrets et l’arrêt en conditions
+contrôlées. [Étude 09](../09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md#2-contrôles-au-point-deffet) · [Sécurité Argos](../../../../SECURITY.md).
+
+## 5. Neuf critères transférés de Norma
+
+Le tableau compare les responsabilités observées dans Norma et ARTEX avec la
+portée établie par [l’étude Python épinglée](../../../frameworks/LANGCHAIN_LANGGRAPH_DEEP_AGENTS.md).
+Les témoins sont des propositions de qualification sur données ou services
+de test, à ratifier dans le jalon concerné. [Transfert de l’étude 03](../03_NORMA_SDK/NORMA_SDK_INTEGRATION.md#réserves-et-transferts-0412).
+
+| Critère | Observation et limite de l’analogie Python | Contrôle Argos et témoin discriminant proposé |
 | --- | --- | --- |
-| Infrastructure agentique | Conserver LangChain et LangGraph | Réutilisation des primitives natives ; équivalence avec Norma non démontrée |
-| Deep Agents | Conditionnel | Dépendance supplémentaire à justifier par un besoin concret |
-| Rôles agentiques | Étudier avant de décider | La présence de cinq rôles ARTEX ne justifie pas cinq agents dans Argos |
-| Double Graph | Retenir les deux représentations métier | Inventaire fourni et historique des analyses ; aucun moteur graphe dédié imposé |
-| Coverage Ledger | Retenir le principe de restitution de la couverture | Distinguer travaux documentés, inconnues et limites ; pas de prétention à l'exhaustivité |
-| Tools et MCP | Étudier les interfaces et formats | Interopérabilité, import de résultats, licences et provenance ; disponibilité distincte des permissions |
-| Knowledge | Retenir un socle documentaire limité | ATT&CK, WSTG, CWE ; vérifier sources, versions et licences |
-| Skills | Retenir Markdown + YAML | Documentation versionnée ; registre natif si adapté |
-| RAG | Conditionnel | Recherche exacte ou lexicale suffisante pour les taxonomies |
-| Memory | Réutiliser les mécanismes natifs | Distinguer transcript, contexte et mémoire durable |
-| Lessons / RSI | Reporter | Gain non démontré ; risque de contamination de la mémoire |
-| Evidence et rapports | Conserver | Provenance, intégrité, restitution des constats |
-| Traffic et archives | Selon les besoins | Données sensibles, coûts de stockage et restauration |
-| Sécurité | Transversale | Contrôles indépendants et proportionnés, non délégués au modèle |
-| Benchmarks | Conserver et simplifier | Mesurer la qualité des analyses, sans infrastructure d'évaluation prématurée |
+| Reprise avant et après effet | Le règlement hôte ARTEX et les écritures hors SQL ont des frontières distinctes. Le checkpointer LangGraph porte l’état du thread. [Cycle hôte](../03_NORMA_SDK/NORMA_SDK_INTEGRATION.md#cycle-hote) · [Persistance Python](../../../frameworks/LANGCHAIN_LANGGRAPH_DEEP_AGENTS.md#langgraph). | M3/M5/M6. Tester une coupure avant une écriture locale synthétique, puis après l’écriture et avant son accusé durable. Vérifier l’état acquis, la réconciliation et l’absence de duplication. Signaler l’incertitude si la source de vérité est indisponible. |
+| Budget et terminaison | D-025 relève d’un écart statique entre échéance SQL et cache dans une voie de reprise ARTEX. La revue Python établit la composition du graphe, avec la terminaison physique encore à qualifier. [D-025](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md#echeance). | M3/M9. Rapprocher horloge et décision durable après pause et reprise. Sur une fonction locale retardée, observer séparément le seuil atteint, l’annulation, la clôture durable et le retour tardif. |
+| Approbation par chemin | L’exposition et les montages SDK/hôte ont des gardes distinctes. Les middlewares LangChain offrent des points d’interception. [Montages et autorités](../03_NORMA_SDK/NORMA_SDK_INTEGRATION.md#autorites) · [LangChain](../../../frameworks/LANGCHAIN_LANGGRAPH_DEEP_AGENTS.md#langchain). | M7/M9/M11. Pour une même ressource de test, vérifier refus par interface et après reprise lorsque le droit est absent, expiré ou révoqué. Corréler le refus avec l’absence de lecture et les événements d’audit. |
+| Confinement par backend | Le contrôle au point d’effet dépend de l’hôte et de l’environnement. Deep Agents propose des backends dont la portée dépend de la configuration. [Frontières ARTEX](../09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md#2-contrôles-au-point-deffet) · [Deep Agents](../../../frameworks/LANGCHAIN_LANGGRAPH_DEEP_AGENTS.md#deep-agents). | M3 puis M7/M9 selon intégration. Pour chaque backend retenu, éprouver isolément les accès fichiers et les communications de test, autorisés puis refusés. Confirmer le résultat par un témoin indépendant du modèle. |
+| Provenance et rétention | Le transcript, les archives NOA et les magasins métier ont des cycles propres. Un checkpointer et un store Python couvrent des portées différentes. [Magasins hôtes](../03_NORMA_SDK/NORMA_SDK_INTEGRATION.md#persistance-ax). | M3/M5/M6. Identifier les détenteurs des copies et l’origine des données. Tester le retrait d’une donnée, puis la reprise avec un profil autorisé et un profil sans accès. Vérifier le traitement des archives selon leur politique. |
+| Fidélité de la compaction | NOA peut accepter des blocs partiels en application courante alors que la reconstruction écarte le lot en erreur. La revue Python établit des points d’extension, avec fidélité à mesurer. [Durabilité et reconstruction](../08_MEMORY_AND_LESSONS/MEMORY_AND_LESSONS.md#durabilité-et-reconstruction). | M3/M5. Introduire des références synthétiques connues. Comparer les sources accessibles, les références et les affirmations avant synthèse, après synthèse et après redémarrage, y compris en cas d’erreur d’écriture. |
+| Formats et événements terminaux | Les chemins Norma de flux et de réponse synchrone ne donnent pas les mêmes observations. L’intégration Python dépend du fournisseur. [Compatibilité terminale](../03_NORMA_SDK/NORMA_SDK_INTEGRATION.md#side-questions) · [Télémétrie](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#télémétrie-llm). | M3. Pour chaque format retenu, observer réponse complète, flux interrompu et flux sans marqueur terminal. Vérifier champs, statut et trace. Un épuisement du flux ou un statut de transport seul laisse la complétude ouverte. |
+| Fenêtres de retry et coûts | Les voies hôtes distinguent profil, reprises et capture. Chez ARTEX, l’estimation de coût au tarif courant et l’usage enregistré ont des limites propres. [Fournisseurs hôtes](../03_NORMA_SDK/NORMA_SDK_INTEGRATION.md#fournisseurs-hotes) · [Compteurs](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#télémétrie-llm). | M3/M13. Avec un fournisseur de test, provoquer une erreur avant réponse puis une interruption après un résultat partiel. Comparer appels logiques, tentatives physiques et compteurs disponibles. Distinguer estimation et facturation, marquer les valeurs absentes. |
+| Délégation et annulation des enfants | La délégation native et son montage hôte laissent ouvertes la portée de l’annulation et les écritures tardives. Deep Agents compose une délégation, dont le périmètre reste à qualifier. [Intégration Norma](../03_NORMA_SDK/NORMA_SDK_INTEGRATION.md#cycle-hote) · [Deep Agents](../../../frameworks/LANGCHAIN_LANGGRAPH_DEEP_AGENTS.md#deep-agents). | M9, si la délégation est retenue. Annuler un parent pendant un travail documentaire enfant. Observer la terminaison effective, le devenir de la réponse tardive et la réévaluation des droits avant publication d’un résultat. |
 
-## 4. Framework et responsabilités agentiques
+## 6. Évaluation et décisions à instruire
 
-[Norma](../03_NORMA_SDK/NORMA_SDK.md) fournit à ARTEX des primitives de session, messages, fournisseurs, contexte, outils et extensions. Les responsabilités métier appartiennent à ARTEX, pas au SDK. Dans Argos, LangChain et LangGraph doivent être utilisés selon leurs contrats réels ; les garanties de persistance et de confidentialité restent à qualifier.
+M3 qualifie les versions, modèles locaux, flux, formats et primitives sur
+données synthétiques. M4 transforme les résultats en contrats d’incréments.
+M5 à M10 portent les vérifications proches des composants. M11/M12
+vérifient les droits et la restitution sur les interfaces concernées. M13
+caractérise le système intégré selon les capacités annoncées.
+[Roadmap Argos](../../../../ROADMAP.md).
 
-L'[étude des agents](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md) montre que Goals, Planner, Worker, Main Agent et Retester sont des rôles distincts de l'Engine et de Norma. Elle ne justifie pas une reproduction à l'identique. Pour la conception d'Argos, documenter d'abord les besoins d'interaction, de gestion des objectifs, d'organisation du travail documentaire, d'analyse et de revue des constats fournis. Déterminer ensuite si une fonction déterministe, un service applicatif ou un LLM est nécessaire. Le nombre de rôles LLM, leur topologie et la coordination restent ouverts. La valeur d'une séparation doit être mesurée sur des tâches documentaires contrôlées avant toute décision.
+- Distinguer les couvertures du code, des comportements prévus, du travail
+  documentaire et des constats étayés. Consigner le dénominateur de chacune,
+  les exclusions, les cas en erreur, inconclusifs et non mesurés. Vérifier
+  résultats individuels et agrégats sur des jeux dont les nombres attendus
+  sont connus. Chez ARTEX, les écarts statiques de barème, de traitement des
+  invalides et de bornes de précision justifient ce contrôle.
+  [Étude 11 · niveau de preuve](../11_BENCHMARKS/BENCHMARKS.md#10-niveau-de-preuve).
+- Utiliser des corpus versionnés et des références indépendantes pour la
+  fidélité des citations et des résumés, la classification, l’abstention et
+  la vérifiabilité des preuves. Un juge LLM peut compléter des vérifications
+  humaines et déterministes. Mesurer aussi la séparation des sessions et
+  la confidentialité, puis la latence, les ressources et les coûts lorsque
+  le protocole le permet. Conserver versions, configuration, identité des
+  exécutions et conditions de comparaison. Les seuils restent à justifier
+  pour chaque périmètre. [Stratégie Argos](../../../../ARCHITECTURE.md#stratégie-dévaluation).
+- Garder ouvertes la topologie agentique, les versions verrouillées, les
+  supports de transcript, les modalités d’isolation, de concurrence et
+  de restauration, les formats pilotes et le catalogue d’outils. Deep Agents,
+  MCP, la recherche vectorielle et les sources dynamiques demeurent
+  conditionnels. Préserver les questions transversales et les réserves de
+  preuve pour les jalons propriétaires. [Questions de conception](../../../synthesis/QUESTIONS_DE_CONCEPTION.md).
 
-## 5. Données et traçabilité
+## 7. Clôture documentaire
 
-L'[étude du double graphe](../05_DOUBLE_GRAPH/DOUBLE_GRAPH.md) confirme que les deux représentations métier d'ARTEX reposent sur PostgreSQL. Pour Argos, conserver les besoins distincts d'inventaire des actifs fournis par l'opérateur et d'historique des analyses documentaires. Le modèle relationnel définitif reste à concevoir. Ne pas ajouter Neo4j ou une autre base spécialisée sans besoin établi.
+L’étude 12 est clôturée au 19 décembre 2026 avec son [bilan d’audit](BILAN_AUDIT.md).
+Elle achève la campagne documentaire ARTEX sur le corpus épinglé
+([12 études sur 12](../README.md#index-des-études)). La qualification
+opérationnelle relève des jalons Argos. Les résultats d’exécution et les
+comparaisons de performance restent non évalués dans cette étude.
 
-L'état technique de LangGraph, les échanges LLM, les données métier et les preuves ont des responsabilités différentes. Un checkpoint ne constitue pas un historique probant et un résumé ne remplace pas une preuve. La couverture doit être décrite avec son périmètre, sa provenance et ses limites ; une absence de constat n'établit pas l'absence de faiblesse.
-
-[Evidence et observabilité](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md) : privilégier des preuves originales privées, des références vérifiables, des journaux distincts des rapports et une politique de rétention. Les décisions de stockage et de restauration doivent tenir compte des liens entre fichiers et données SQL. Les empreintes ne garantissent pas seules l'authenticité des données.
-
-## 6. Outils, connaissances et mémoire
-
-### Outils
-
-L'[inventaire ARTEX](../06_TOOLS/TOOLS.md) distingue les programmes externes, les primitives du SDK, les fonctions métier, MCP et les ressources documentaires. L'inventaire n'est pas une liste de dépendances Argos. Une étude séparée devra examiner les formats d'import, la qualité des résultats fournis, la maintenance, les licences et la reproductibilité, sans assimiler installation et autorisation. Ne pas recréer les fonctionnalités des bibliothèques ni ajouter des adaptateurs sans besoin concret.
-
-### Knowledge et Skills
-
-L'[étude des référentiels](../07_KNOWLEDGE_AND_SKILLS/KNOWLEDGE_AND_SKILLS.md) confirme l'intérêt d'un pack versionné : MITRE ATT&CK, OWASP WSTG et MITRE CWE. Le principe d'une consultation en lecture seule de définitions et références, comparable à `knowledge_lookup`, est à retenir pour les besoins documentaires. Une recherche exacte ou lexicale ne nécessite pas de RAG. Les Top 10 sont des synthèses non exhaustives, pas des limites de couverture. Les sources dynamiques (CVE/NVD, CISA KEV) et les référentiels spécialisés restent des extensions possibles selon les besoins. Respecter les licences propres aux corpus, distinctes de celle d'ARTEX.
-
-Conserver le format `SKILL.md` avec métadonnées YAML pour les instructions documentaires approuvées. Le contenu, sa provenance et sa version importent davantage que la création d'un Skill Engine propriétaire. Les documents tiers ne confèrent aucune permission.
-
-### Memory et Lessons
-
-L'[étude Memory & Lessons](../08_MEMORY_AND_LESSONS/MEMORY_AND_LESSONS.md) distingue la mémoire générique du SDK des enseignements expérimentaux d'ARTEX. Préserver la séparation entre mémoire, historique et connaissances. Les notes persistantes doivent pouvoir être corrigées ou retirées et protégées contre le memory poisoning. Reporter RSI et l'auto-modification du harness : aucun gain de qualité n'a été démontré dans le corpus étudié.
-
-## 7. Sécurité et simplicité
-
-Les [contrôles d'ARTEX](../09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md) montrent que les frontières applicatives et système ont des responsabilités distinctes. Les hooks et middlewares sont utiles à l'observabilité et à la validation, mais ne constituent pas une isolation du système. Conserver les garanties d'autorisation, d'isolation, de révocation, d'intégrité et de confidentialité indépendamment des modèles. Les données externes, résultats d'outils et mémoires restent non fiables. Éviter les contrôles redondants sans réduire les garanties.
-
-Les mesures de sécurité doivent être vérifiées sur les chemins concernés, notamment contre les injections de prompt, les fuites de secrets et les contaminations intersessions. Un contrôle documenté n'est pas nécessairement actif dans tous les déploiements.
-
-## 8. Qualification et performances
-
-L'[étude Benchmarks](../11_BENCHMARKS/BENCHMARKS.md) montre l'intérêt de distinguer couverture du code, couverture fonctionnelle et couverture métier. Intégrer les tests au développement plutôt que créer une phase de qualification pour chaque détail.
-
-Pour les fonctions documentaires et défensives, mesurer la fidélité des citations, les erreurs de classification, l'abstention en cas de preuve insuffisante, la fidélité des résumés, la séparation des sessions et la protection des données. Consigner également la latence et le coût des modèles lorsque pertinent. Utiliser des corpus synthétiques versionnés et des références indépendantes, distinguer résultats non mesurés et échecs, conserver les dénominateurs. Un juge LLM ne constitue pas une preuve indépendante à lui seul.
-
-Aucun seuil universel de couverture ou de performance n'est fixé à ce stade. Ne pas transposer les chiffres ni les résultats annoncés par d'autres projets sans conditions comparables.
-
-## 9. Décisions avant la mise à jour des documents principaux
-
-| Sujet | État proposé |
-| --- | --- |
-| Python, LangChain, LangGraph, PostgreSQL, monolithe modulaire | Choix antérieurs maintenus |
-| Deux représentations métier et consultation documentaire structurée | À intégrer à la conception après validation |
-| Nombre de rôles LLM, répartition des responsabilités | À décider sur les besoins démontrés |
-| Catalogue des outils et formats | Étude comparative séparée nécessaire |
-| Deep Agents, RAG vectoriel, pgvector | Conditionnels |
-| Learning Engine, RSI, base graphe dédiée | Reportés ; réexamen si besoin démontré |
-| Versions, confidentialité, reprise, performances | À qualifier |
-
-Actualiser `ARCHITECTURE.md` et `ROADMAP.md` après validation de cette synthèse ; conserver les critères de sécurité et de développement dans leurs documents respectifs. Éviter de créer un jalon pour chaque composant : privilégier des incréments cohérents et vérifiables. Mettre à jour l'index `README.md` du dossier ARTEX et la synthèse `COMPONENTS.md` sans perdre les références historiques.
-
-## 10. Corpus de référence et limites
-
-- [Architecture générale](../01_ARCHITECTURE/ARCHITECTURE.md) et [composants](../02_COMPONENTS/COMPONENTS.md).
-- [Norma SDK](../03_NORMA_SDK/NORMA_SDK.md), [architecture des agents](../04_AGENT_ARCHITECTURE/AGENT_ARCHITECTURE.md), [double graphe](../05_DOUBLE_GRAPH/DOUBLE_GRAPH.md).
-- [Outils](../06_TOOLS/TOOLS.md), [Knowledge & Skills](../07_KNOWLEDGE_AND_SKILLS/KNOWLEDGE_AND_SKILLS.md), [Memory & Lessons](../08_MEMORY_AND_LESSONS/MEMORY_AND_LESSONS.md).
-- [Observabilité et cycle de vie](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md), [sécurité](../09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md), [benchmarks](../11_BENCHMARKS/BENCHMARKS.md).
-- [Étude LangChain, LangGraph et Deep Agents](../../../frameworks/LANGCHAIN_LANGGRAPH_DEEP_AGENTS.md).
-
-Les limites observées sont des risques ou des questions de qualification, sauf lorsqu'une absence de fonctionnalité est explicitement documentée. Il n'existe dans cette étude aucune mesure comparative permettant d'attribuer une supériorité à ARTEX. La conclusion ne vaut ni audit de sécurité complet, ni validation d'un catalogue d'outils, ni engagement d'implémentation. Les choix propres à Argos restent soumis à validation ; aucun fichier du dépôt n'a été modifié.
+[ARTEX_DIFF](../README.md#artex_diff) fera l’objet d’un audit distinct après
+le développement complet d’Argos.
