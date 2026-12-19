@@ -22,8 +22,12 @@ type Config struct {
 	ResponseHeaderTimeout time.Duration
 	ProxyFromEnvironment  bool
 
+	// Retry enables SDK retries. A nil policy preserves single-attempt behavior.
+	Retry *RetryPolicy
+
 	// RoundTripper replaces the network transport. Its owner configures
-	// network timeouts, TLS and proxies. It must honor request contexts.
+	// network timeouts, TLS and proxies. It must honor request contexts and
+	// must not add its own application-level retry policy.
 	RoundTripper http.RoundTripper
 }
 
@@ -32,6 +36,7 @@ type Transport struct {
 	roundTripper     http.RoundTripper
 	maxResponseBytes int64
 	bufferedTimeout  time.Duration
+	retry            RetryPolicy
 }
 
 // New validates cfg and builds a transport with a reusable connection pool by default.
@@ -46,6 +51,10 @@ func New(cfg Config) (*Transport, error) {
 	if cfg.RoundTripper != nil && (cfg.DialTimeout != 0 || cfg.TLSHandshakeTimeout != 0 ||
 		cfg.ResponseHeaderTimeout != 0 || cfg.ProxyFromEnvironment) {
 		return nil, fmt.Errorf("%w: network options with a custom round tripper", ErrConfig)
+	}
+	retry, err := normalizeRetry(cfg.Retry)
+	if err != nil {
+		return nil, err
 	}
 
 	rt := cfg.RoundTripper
@@ -77,6 +86,7 @@ func New(cfg Config) (*Transport, error) {
 		roundTripper:     rt,
 		maxResponseBytes: limit,
 		bufferedTimeout:  durationOr(cfg.BufferedTimeout, 2*time.Minute),
+		retry:            retry,
 	}, nil
 }
 
@@ -87,13 +97,23 @@ func durationOr(value, fallback time.Duration) time.Duration {
 	return value
 }
 
-// Request describes one exchange. A body implementing io.Closer transfers to
+// Request describes one logical exchange. A body implementing io.Closer transfers to
 // the round tripper once called. On preflight failure it remains caller-owned.
 type Request struct {
 	Method string
 	URL    string
 	Header http.Header
 	Body   io.Reader
+
+	// GetBody optionally reconstructs Body for an SDK retry. Each successful
+	// call must return a fresh, independent reader over the exact same bytes.
+	// Without it only bodyless requests and readers recognized by net/http
+	// can be retried. Keep any underlying bytes immutable until the exchange
+	// ends. The factory must return promptly.
+	GetBody func() (io.ReadCloser, error)
+
+	// Retry controls replay authorization independently of body reconstruction.
+	Retry RetryMode
 }
 
 // Response contains the status and headers of an accepted response.
@@ -130,8 +150,8 @@ func (t *Transport) Read(ctx context.Context, req Request) (Response, []byte, er
 
 // Stream passes a 2xx response to consume on the calling goroutine. Its reader
 // is valid only during consume and must be read serially. Returning stops the
-// exchange and closes the body, even if unread. The caller sets any overall
-// deadline on ctx and returns read or decoding errors from consume.
+// exchange and closes the body, even if unread. The caller returns read or
+// decoding errors from consume. An enabled retry budget also bounds ctx.
 func (t *Transport) Stream(ctx context.Context, req Request, consume func(Response, io.Reader) error) error {
 	if ctx == nil || consume == nil {
 		return ErrRequest
@@ -149,24 +169,30 @@ func (t *Transport) CloseIdleConnections() {
 	}
 }
 
-func (t *Transport) exchange(ctx context.Context, input Request, consume func(Response, *responseReader) error) (err error) {
-	ctx, cancel := context.WithCancel(ctx)
-	defer cancel()
-	if err := ctx.Err(); err != nil {
-		return err
-	}
-
+func prepareRequest(ctx context.Context, input Request) (*http.Request, error) {
 	req, err := http.NewRequestWithContext(ctx, input.Method, input.URL, input.Body)
 	if err != nil || req.URL.Hostname() == "" || req.URL.User != nil ||
 		req.URL.Opaque != "" || req.URL.Fragment != "" ||
-		(req.URL.Scheme != "http" && req.URL.Scheme != "https") {
-		return ErrRequest
+		(req.URL.Scheme != "http" && req.URL.Scheme != "https") ||
+		input.Retry > RetryReplaySafe || (input.Body == nil && input.GetBody != nil) {
+		return nil, ErrRequest
 	}
 	req.Header = input.Header.Clone()
 	if req.Header == nil {
 		req.Header = make(http.Header)
 	}
+	return req, nil
+}
 
+func (t *Transport) roundTrip(req *http.Request, retry *retryDecision, consume func(Response, *responseReader) error) (err error) {
+	ctx, cancel := context.WithCancel(req.Context())
+	defer cancel()
+	req = req.WithContext(ctx)
+	var upload *uploadBody
+	if retry != nil && req.Body != nil && req.Body != http.NoBody {
+		upload = &uploadBody{ReadCloser: req.Body}
+		req.Body = upload
+	}
 	resp, err := t.roundTripper.RoundTrip(req)
 	if resp != nil && resp.Body != nil {
 		defer func() {
@@ -174,6 +200,9 @@ func (t *Transport) exchange(ctx context.Context, input Request, consume func(Re
 			contextErr := ctx.Err()
 			cancel()
 			closeErr := resp.Body.Close()
+			if retry != nil && (closeErr != nil || (upload != nil && upload.failed.Load())) {
+				retry.allowed = false
+			}
 			if err == nil {
 				switch {
 				case contextErr != nil:
@@ -188,12 +217,19 @@ func (t *Transport) exchange(ctx context.Context, input Request, consume func(Re
 		return contextErr
 	}
 	if err != nil {
+		if retry != nil {
+			retry.allowed = transientExchangeError(err) && (upload == nil || !upload.failed.Load())
+		}
 		return operationError(ErrTransport, err)
 	}
 	if resp == nil || resp.Body == nil {
 		return ErrTransport
 	}
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		if retry != nil && (upload == nil || !upload.failed.Load()) && retryStatus(resp.StatusCode) {
+			retry.allowed = true
+			retry.after = retryAfter(resp.Header.Values("Retry-After"), time.Now())
+		}
 		return &StatusError{StatusCode: resp.StatusCode}
 	}
 
