@@ -142,7 +142,7 @@ Les [transferts spécialisés][sdk-transferts] maintiennent ces limites dans les
 | 09 — [EXECUTION_AND_TRUST][trust] | Autorisation, scope, isolation OS/FS/egress, transport, révocation, délais et arrêt effectif. |
 | 10 — [OBSERVABILITY_LIFECYCLE][obs] | Compteurs, traces, coût, attribution, terminal, reprise et cohérence multi-store. |
 | 11 — [BENCHMARKS][bench] | Distinguer assertions lues et oracles dynamiques. Décrire les témoins et préconditions pour les formats, fenêtres, usages, pannes, délais et accès concurrents. |
-| 12 — [RECOMMENDATIONS][reco] | Comparer les contrats nécessaires dans les frameworks Python aux versions épinglées et documenter les compromis et risques sur preuves. |
+| 12 — [RECOMMENDATIONS, destination historique][reco] | Comparer les contrats nécessaires dans les frameworks Python aux versions épinglées et documenter les compromis et risques sur preuves. |
 
 Les neuf critères transférés vers l’étude 12 sont la reprise avant et après
 effet, le budget et la terminaison, l’approbation par chemin, le confinement
@@ -226,7 +226,7 @@ Les codes qualifient la couverture des investigations, pas la qualité du logici
 
 Ne pas calculer de pourcentage de couverture sémantique sans définir et vérifier le dénominateur et les unités d'analyse. L’avancement documentaire se mesure en études techniques clôturées. Une étude peut produire plusieurs fichiers.
 
-## 4. Avancement des 12 études techniques
+## 4. Avancement des études techniques
 
 Ordre de travail retenu pour la campagne, ajustable selon les découvertes. Les documents déjà présents mais non clôturés peuvent contenir des recherches historiques pertinentes ; leur statut ne signifie pas qu'ils sont vierges ou incorrects.
 
@@ -243,9 +243,9 @@ Ordre de travail retenu pour la campagne, ajustable selon les découvertes. Les 
 | 09 | [EXECUTION_AND_TRUST.md][trust] | Clôturée à portée documentaire statique | Autorisation, isolation, confidentialité et frontières de confiance. [Couverture et réserves](../references/artex/09_EXECUTION_AND_TRUST/traceability/BILAN_AUDIT.md). |
 | 10 | [OBSERVABILITY_LIFECYCLE.md][obs] | Clôturée à portée documentaire statique | Activité, preuves, archives, cohérence et rétention. [Couverture et réserves][obs-audit]. |
 | 11 | [BENCHMARKS.md][bench] | Clôturée à portée documentaire statique | Corpus, états serveur, exécution individuelle, restitution, écarts de calcul et couverture des garanties centrales du banc. Sélection CI et locale et dix cas des suites logicielles initiales. [Portée et réserves](../references/artex/11_BENCHMARKS/BENCHMARKS.md#bilan-de-la-revue-complémentaire). |
-| 12 | [RECOMMENDATIONS.md][reco] | Clôturée à portée documentaire statique | Synthèse des études sources, contrats de qualification et décisions ouvertes. [Couverture et réserves][reco-audit]. |
+| 12 | [RECOMMENDATIONS.md][reco] | Historique, retirée du corpus actif | Destination historique des transferts et [bilan d’audit et réserves][reco-audit]. |
 
-**Étude ARTEX clôturée à portée documentaire statique (12/12).**
+**Corpus actif 01 à 11 clôturé à portée documentaire statique.**
 [ARTEX_DIFF][artex-diff] est prévu après le développement complet d’Argos, hors numérotation.
 La [copie historique COMPONENTS_V0.md][components-v0] et la
 [synthèse V2 antérieure][components-pre02] restent accessibles à leur révision Git.
@@ -392,8 +392,8 @@ La tenue du registre ne constitue pas un critère bloquant de recherche. La clô
 [obs]: ../references/artex/10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md
 [obs-audit]: ../references/artex/10_OBSERVABILITY_LIFECYCLE/traceability/BILAN_AUDIT.md
 [bench]: ../references/artex/11_BENCHMARKS/BENCHMARKS.md
-[reco]: ../references/artex/12_RECOMMENDATIONS/RECOMMENDATIONS.md
-[reco-audit]: ../references/artex/12_RECOMMENDATIONS/BILAN_AUDIT.md
+[reco]: https://github.com/JN13012/argos/blob/e5ab7551b22372387ed3933446712ace30b82c4a/docs/research/references/artex/12_RECOMMENDATIONS/RECOMMENDATIONS.md
+[reco-audit]: https://github.com/JN13012/argos/blob/e5ab7551b22372387ed3933446712ace30b82c4a/docs/research/references/artex/12_RECOMMENDATIONS/BILAN_AUDIT.md
 [index]: ../references/artex/README.md
 [artex-diff]: ../references/artex/README.md#artex_diff
 [methodologie]: ../README.md#méthodologie-des-études-externes

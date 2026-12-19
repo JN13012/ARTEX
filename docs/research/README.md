@@ -4,8 +4,8 @@ L’index rassemble les références de recherche. Les décisions validées pour
 
 ## Études complémentaires V2
 
-- [ARTEX et Norma](references/artex/README.md#index-des-études) · 12 études sur 12 clôturées à portée documentaire statique. L’index donne accès à chaque canonique et à ses réserves.
-- [Recommandations issues de l’étude ARTEX](references/artex/12_RECOMMENDATIONS/RECOMMENDATIONS.md) · critères de qualification proposés pour les jalons Argos. [Bilan d’audit et réserves](references/artex/12_RECOMMENDATIONS/BILAN_AUDIT.md).
+- [ARTEX et Norma](references/artex/README.md#index-des-études) · Études actives 01 à 11 clôturées à portée documentaire statique. L’index donne accès à chaque canonique et à ses réserves.
+- [Revue d’architecture M2](../M2_ARCHITECTURE_REVIEW.md) · dispositions et qualifications proposées à partir des études actives.
 - [ARTEX_DIFF](references/artex/README.md#artex_diff) · comparaison prévue après le développement complet d’Argos.
 
 ## Études des frameworks

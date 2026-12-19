@@ -121,5 +121,5 @@ Le descripteur du 05 est requis pour comparer le lot courant au dépôt.
 Comparer le bilan différentiel, contrôler les références, puis intégrer
 seulement les fichiers revus de la sortie dans leur emplacement ARTEX.
 Les outils locaux préservent les originaux et la publication reste une
-opération distincte. Un archivage après l’étude 12 pourra conserver
-les chemins épinglés, les manifestes et la possibilité de reconstruction.
+opération distincte. Tout archivage ultérieur préservera les chemins épinglés, les manifestes
+et la possibilité de reconstruction.

@@ -15,7 +15,7 @@ Le [go.mod d’ARTEX](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9
 
 ## Index des études
 
-**Étude ARTEX clôturée à portée documentaire statique (12/12).** Voir le
+**Études actives 01 à 11 clôturées à portée documentaire statique.** Voir le
 [registre de couverture](../../synthesis/AUDIT_COVERAGE.md) pour les
 périmètres, les preuves et les limites.
 
@@ -32,7 +32,8 @@ périmètres, les preuves et les limites.
 | 09 | [EXECUTION_AND_TRUST.md](09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md) | Clôturée à portée documentaire statique | Contrats d’exécution, autorisation, isolation et frontières de confiance. [Bilan et réserves](09_EXECUTION_AND_TRUST/traceability/BILAN_AUDIT.md). |
 | 10 | [OBSERVABILITY_LIFECYCLE.md](10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md) | Clôturée à portée documentaire statique | Observabilité, preuves, archives et cycle de vie. [Bilan et réserves](10_OBSERVABILITY_LIFECYCLE/traceability/BILAN_AUDIT.md). |
 | 11 | [BENCHMARKS.md](11_BENCHMARKS/BENCHMARKS.md) | Clôturée à portée documentaire statique | Corpus, états, suivi d’une exécution, sorties, conformité du calcul et preuves des tests du banc. [Portée et réserves](11_BENCHMARKS/BENCHMARKS.md#bilan-de-la-revue-complémentaire). |
-| 12 | [RECOMMENDATIONS.md](12_RECOMMENDATIONS/RECOMMENDATIONS.md) | Clôturée à portée documentaire statique | Recommandations pour Argos V2, critères de qualification et décisions ouvertes. [Bilan d’audit](12_RECOMMENDATIONS/BILAN_AUDIT.md). |
+
+Le retrait de l’étude 12 laisse les transferts et preuves historiques dans leurs registres. Les anciennes pièces restent accessibles depuis le [registre de couverture](../../synthesis/AUDIT_COVERAGE.md). Le [dossier M2](../../../M2_ARCHITECTURE_REVIEW.md) porte les propositions de conception.
 
 ## Consultation des études et registres
 

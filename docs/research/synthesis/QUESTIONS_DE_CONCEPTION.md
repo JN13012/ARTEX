@@ -26,9 +26,9 @@ la conception et la qualification d’Argos V2.
 Les [transferts 04–12](../references/artex/03_NORMA_SDK/NORMA_SDK_INTEGRATION.md#réserves-et-transferts-0412)
 précisent les observations et oracles à examiner, y compris pour la
 comparaison avec les frameworks Python à leurs versions épinglées.
-L’[étude 12](../references/artex/12_RECOMMENDATIONS/RECOMMENDATIONS.md#5-neuf-critères-transférés-de-norma)
-associe un contrôle et un témoin de qualification proposé à chacun des neuf
-critères. Les décisions et essais restent aux jalons concernés.
+La destination historique des neuf critères est conservée dans le
+[registre de couverture](AUDIT_COVERAGE.md). Le [dossier M2](../../M2_ARCHITECTURE_REVIEW.md)
+porte les propositions actuelles et leurs jalons.
 
 ## Questions ouvertes issues de l’étude 04
 

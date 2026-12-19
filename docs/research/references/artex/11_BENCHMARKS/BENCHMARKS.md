@@ -264,7 +264,7 @@ Les [métadonnées de référence](#3-corpus-et-vérité-terrain) et les [traces
 
 Sans définir de moteur de benchmark propriétaire ni de seuil arbitraire, retenir la distinction entre tests logiciels, exactitude des analyses documentaires et vérification des preuves. Pour les traitements documentaires et défensifs, examiner les erreurs de classification, les citations non étayées, la fidélité des résumés, la séparation des sessions et la protection des données. Mesurer aussi la latence et les coûts dans des conditions documentées lorsque ces fonctionnalités existent.
 
-La définition du protocole d'Argos, le choix des outils de couverture et les seuils d'acceptation restent à décider. Les conclusions d'ensemble seront consolidées dans [RECOMMENDATIONS.md](../12_RECOMMENDATIONS/RECOMMENDATIONS.md).
+La définition du protocole d'Argos, le choix des outils de couverture et les seuils d'acceptation restent à décider. Les propositions pour Argos sont suivies dans la [revue M2](../../../../M2_ARCHITECTURE_REVIEW.md).
 
 ## 10. Niveau de preuve
 

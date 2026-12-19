@@ -1027,7 +1027,7 @@ Les versions historiques [COMPONENTS_V0.md](https://github.com/JN13012/argos/blo
 | [EXECUTION_AND_TRUST.md][execution-and-trust-md] | Autorisations, isolation, sécurité et interfaces. |
 | [Étude 10][observability-lifecycle-md] · [Persistance et intégrité des preuves](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#persistance-et-intégrité-des-preuves) et [archivage](../10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md#archivage-compression-et-restauration) | Activité, preuves, archives, cohérence et rétention. [Comparaison historique Argos V1](https://github.com/JN13012/argos/blob/71317641fc689bf79a28f57e1f2239cd8f319baa/docs/research/references/artex/10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md). |
 | [BENCHMARKS.md][benchmarks-md] | Tests, qualification et reproductibilité. |
-| [RECOMMENDATIONS.md][recommendations-md] | Propositions distinctes pour Argos V2, à valider séparément. |
+| [Revue M2][recommendations-md] | Propositions de conception d’Argos V2 soumises à validation. |
 
 ## Annexe A — Comparaison historique avec Argos V1
 
@@ -1257,7 +1257,7 @@ Les références initiales proviennent des deux audits Browser, en particulier d
 
 Nmap n’est pas épinglé individuellement par le Dockerfile. La licence de la version effectivement installée reste à vérifier. Les vérifications Codex des quatre dépendances directes Norma complètent les passes Browser. Les tags des tiers peuvent changer. L’identité des binaires distribués reste non vérifiée.
 
-[Retour à l’index ARTEX][readme-md] · [Composants][components-md] · [Recommandations][recommendations-md]
+[Retour à l’index ARTEX][readme-md] · [Composants][components-md] · [Revue M2][recommendations-md]
 
 ## Références Markdown
 
@@ -1469,7 +1469,7 @@ Nmap n’est pas épinglé individuellement par le Dockerfile. La licence de la 
 [p-chatbridge]: https://github.com/JN13012/ARTEX/tree/becc47a58fa8859274a9fcd5cd9e599173f5445b/chatbridge
 [pathconfine]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/server/pathconfine.go
 [readme-md]: ../README.md
-[recommendations-md]: ../12_RECOMMENDATIONS/RECOMMENDATIONS.md
+[recommendations-md]: ../../../../M2_ARCHITECTURE_REVIEW.md
 [report-findings]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/report/findings.go
 [rewrite-hooks]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/traffic/rewrite_hooks.go
 [s3]: https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9fcd5cd9e599173f5445b/archivestore/s3.go
