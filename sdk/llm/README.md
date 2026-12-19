@@ -1,5 +1,8 @@
 # Contrats LLM — SDK-01 et SDK-02
 
+L’[adaptateur Chat Completions](openaichat/README.md) implémente `Provider`
+pour les conversations textuelles, notamment avec Ollama local.
+
 ## Données et JSON
 
 `Request` porte l’historique ordonné, les schémas descriptifs, le plafond de

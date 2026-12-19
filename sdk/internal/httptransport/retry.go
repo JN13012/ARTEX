@@ -93,6 +93,12 @@ func (t *Transport) exchange(ctx context.Context, input Request, consume func(Re
 	}
 
 	hasBody := base.Body != nil && base.Body != http.NoBody
+	// An explicit no-replay request must not hand the network transport a
+	// factory that can reconstruct an already consumed body.
+	if input.Retry == RetryNever {
+		base.GetBody = nil
+	}
+
 	getBody := input.GetBody
 	if getBody == nil {
 		getBody = base.GetBody

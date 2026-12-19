@@ -160,7 +160,9 @@ pendant l’attente rend la sentinelle du contexte.
 Le SDK possède la boucle de relance applicative. Les appelants et
 `RoundTripper` injectés doivent éviter d’ajouter une deuxième boucle. Pour
 les appels éligibles, le SDK garde la fabrique de corps dans sa boucle
-et laisse `http.Request.GetBody` vide côté réseau. Go conserve ses propres
+et laisse `http.Request.GetBody` vide côté réseau. Le mode `RetryNever`
+retire aussi cette fabrique de la requête transmise pour empêcher la
+reconstruction d’un corps consommé. Go conserve ses propres
 reprises transparentes, par exemple sur des connexions réutilisées ou
 lorsque HTTP/2 signale qu’un flux n’a pas été traité. En HTTP/1.1, Go peut
 traiter `Idempotency-Key` et `X-Idempotency-Key` comme des signaux de rejeu
