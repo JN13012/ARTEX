@@ -34,6 +34,8 @@ Le contenu de `Data` reste une chaîne à interpréter par l’appelant.
   indépendantes peuvent lire en parallèle des sources indépendantes. Le
   décodeur fonctionne sans goroutine. La fermeture de la source et
   l’interruption d’une lecture bloquée relèvent de l’appelant et du lecteur.
+  Le [transport HTTP du SDK](../httptransport/README.md) fournit un lecteur
+  utilisable dans son consommateur de flux et ferme le corps à sa sortie.
 
 ## Limites mémoire
 
