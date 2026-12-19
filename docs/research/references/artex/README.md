@@ -15,7 +15,7 @@ Le [go.mod d’ARTEX](https://github.com/JN13012/ARTEX/blob/becc47a58fa8859274a9
 
 ## Index des études
 
-**10 études techniques clôturées sur 12.** Voir le
+**11 études techniques clôturées sur 12.** Voir le
 [registre de couverture](../../synthesis/AUDIT_COVERAGE.md) pour les
 périmètres, les preuves et les limites.
 
@@ -31,7 +31,7 @@ périmètres, les preuves et les limites.
 | 08 | [MEMORY_AND_LESSONS.md](08_MEMORY_AND_LESSONS/MEMORY_AND_LESSONS.md) | Clôturée à portée documentaire statique | Sessions, mémoire, enseignements et limites du RSI. |
 | 09 | [EXECUTION_AND_TRUST.md](09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md) | Clôturée à portée documentaire statique | Contrats d’exécution, autorisation, isolation et frontières de confiance. [Bilan et réserves](09_EXECUTION_AND_TRUST/traceability/BILAN_AUDIT.md). |
 | 10 | [OBSERVABILITY_LIFECYCLE.md](10_OBSERVABILITY_LIFECYCLE/OBSERVABILITY_LIFECYCLE.md) | Clôturée à portée documentaire statique | Observabilité, preuves, archives et cycle de vie. [Bilan et réserves](10_OBSERVABILITY_LIFECYCLE/traceability/BILAN_AUDIT.md). |
-| 11 | [BENCHMARKS.md](11_BENCHMARKS/BENCHMARKS.md) | Audit partiel | Revue statique des états serveur, du suivi d’une exécution, des sorties et des écarts de calcul. Sélection CI et locale, assertions échantillonnées. [Portée et réserves](11_BENCHMARKS/BENCHMARKS.md#bilan-de-la-revue-complémentaire). |
+| 11 | [BENCHMARKS.md](11_BENCHMARKS/BENCHMARKS.md) | Clôturée à portée documentaire statique | Corpus, états, suivi d’une exécution, sorties, conformité du calcul et preuves des tests du banc. [Portée et réserves](11_BENCHMARKS/BENCHMARKS.md#bilan-de-la-revue-complémentaire). |
 | 12 | [RECOMMENDATIONS.md](12_RECOMMENDATIONS/RECOMMENDATIONS.md) | À consolider après ARTEX_DIFF | Synthèse des enseignements et décisions proposées pour Argos V2. |
 
 ## Consultation des études et registres
