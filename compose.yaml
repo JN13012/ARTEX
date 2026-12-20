@@ -17,6 +17,37 @@ services:
       retries: 10
     restart: unless-stopped
 
+  backend:
+    profiles: [backend]
+    image: ${ATROX_BACKEND_IMAGE:-atrox-backend:local}
+    pull_policy: never
+    command: ["-addr", ":8787", "-proxy", ""]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ARTEX_PG_HOST: postgres
+      ARTEX_PG_PORT: "5432"
+      ARTEX_PG_USER: ${POSTGRES_USER:-artex}
+      ARTEX_PG_DBNAME: ${POSTGRES_DB:-artex}
+      ARTEX_PG_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the root .env file}
+      ARTEX_PG_SSLMODE: disable
+      ARTEX_JWT_KEY_DIR: /app/keys
+      ARTEX_SANDBOX: required
+      ARTEX_RUNNER_URL: http://127.0.0.1:8789
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - backend-data:/app/data
+      - backend-keys:/app/keys
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8787/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
   frontend:
     build:
       context: ./ATROX
@@ -44,6 +75,8 @@ services:
 
 volumes:
   pgdata:
+  backend-data:
+  backend-keys:
 
 networks:
   frontend-preview:
