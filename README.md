@@ -1,6 +1,6 @@
-# Argos
+# ATROX
 
-Argos est un projet de plateforme agentique local-first pour l’analyse
+ATROX est un projet de plateforme agentique local-first pour l’analyse
 supervisée et les usages défensifs en cybersécurité. Le projet vise à
 réduire le travail répétitif et à rendre les observations, les preuves et
 les limites vérifiables.
@@ -15,16 +15,12 @@ d’une qualification distincte.
 
 - [Norma v0.4.14][norma], épinglé à
   `d582d87d153a9d64ce5a810997317730b1f49561`, fournit le socle actuel du SDK.
-- [ARTEX][artex] est une référence amont distincte. Le dépôt contient
-  actuellement une reprise de Norma uniquement.
+- [ARTEX][artex] est repris dans [ATROX/](ATROX/). La [comparaison A00](audit/A00_PROVENANCE/P2/REPORT.md) établit la fidélité des 2 187 fichiers à la révision auditée.
 
 ## Contenu et état
 
-- [sdk/][sdk] contient le paquet Go `llm/` de Norma, ses 20 fichiers de test,
-  ses manifestes et sa [licence][licence]. La compilation et les tests sur
-  des réponses simulées ont été vérifiés en environnement isolé. L’usage
-  avec un fournisseur réel et les protections de l’application restent
-  à qualifier. Le dépôt contient uniquement ce socle SDK côté applicatif.
+- [Pilotage de l’audit](audit/AUDIT_STATUS.md) · [Cartographie](audit/diagrams/README.md) · [Actions](audit/findings.md)
+- [sdk/][sdk] contient la reprise de Norma, dont le paquet LLM, le moteur d’agents et les outils. La [licence][licence] est conservée. Le rapport initial et ses essais sur réponses simulées portent sur le premier lot LLM. Le module ARTEX autonome sélectionne encore Norma externe.
 - [docs/audits/][audits] contient le [rapport de reprise][baseline] et les
   rapports concernant `creack/pty` et `hinshun/vt10x`. Ces deux versions
   figurent dans le manifeste Norma repris. Leur intégration opérationnelle
@@ -35,7 +31,7 @@ Les contributions suivent les [consignes du dépôt][argos] et celles du
 [SDK][sdk-agents].
 
 [norma]: https://github.com/BaaRai/Norma/tree/d582d87d153a9d64ce5a810997317730b1f49561
-[artex]: https://github.com/BaaRai/ARTEX
+[artex]: https://github.com/BaaRai/ARTEX/tree/95c5cea79bcfecdaf46328d8a84e78f73ba9bf49
 [sdk]: sdk/
 [licence]: sdk/LICENSE
 [audits]: docs/audits/

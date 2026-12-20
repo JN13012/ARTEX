@@ -1,0 +1,21 @@
+# Comportements au démarrage
+
+[Sommaire des vues](README.md)
+
+```mermaid
+flowchart TD
+  A["Entrée normale du serveur"] --> T["Initialisation OpenTelemetry"]
+  T -.-> O["Export si configuré et actif"]
+  A --> M["Création du gestionnaire"]
+  M --> R["Désactivation de l’installation ripgrep de Norma"]
+  A --> S["Création du serveur"]
+  S --> B["Initialisation du stockage des archives"]
+  S --> D["Recherche des MCP activés sans cache"]
+  D -.-> C["Découverte auprès des serveurs concernés"]
+  S --> F["Restauration des tâches"]
+  F -.-> P["Reprise selon état persistant"]
+```
+
+Cette vue regroupe des appels, sans imposer d’ordre entre les branches. La [commande](../../ATROX/cmd/artex/main.go#L296) initialise la [télémétrie](../../ATROX/telemetry/telemetry.go#L44) et le [gestionnaire](../../ATROX/server/manager.go#L463). La garde ripgrep concerne ce chemin. Le [serveur](../../ATROX/server/server.go#L384) vérifie ensuite l’état existant. Les MCP du poste Codex relèvent d’une configuration distincte.
+
+L’état réel de la base, les destinations et l’activation effective restent à établir. Voir [S01](../A02_MALWARE/P2-B/READINESS.md), R04 et R25. Ces appels exigent l’exécution du programme.
