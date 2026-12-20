@@ -1,29 +1,54 @@
 # ATROX — Registre des constats et des actions
 
-**A02 · NON QUALIFIÉ** — [P2-A](A02_MALWARE/P2-A/REPORT.md) soumise au pilote. 253 candidats traités, 543 fichiers sur 2 520 à D3 ou plus (21,55 %). R23 reste ouvert. P2-B attend la validation du pilote.
+**A02 · NON QUALIFIÉ** — P2-A acceptée. [P2-B avec S01](A02_MALWARE/P2-B/REPORT.md) soumise au pilote. 630 candidats triés. Cumul de 1 110 fichiers sur 2 520 à D3 ou plus (44,05 %). R23 reste ouvert. [Décision par scénario](A02_MALWARE/P2-B/READINESS.md).
 
 [Feuille de route](roadmap.md) · [Index des preuves](#preuves) · [Décisions](#decisions)
 
-Les 44 constats documentés alimentent 33 actions. Les identifiants F renvoient aux observations d’origine et les identifiants R aux décisions de suivi. Une preuve peut justifier plusieurs actions. Tenir à jour les statuts uniquement dans les tableaux de priorité.
+Les 50 constats documentés alimentent 33 actions. Les identifiants F renvoient aux observations d’origine et les identifiants R aux décisions de suivi. Une preuve peut justifier plusieurs actions. Tenir à jour les statuts uniquement dans les tableaux de priorité.
 
 **Comment lire les priorités.** Dans chaque groupe, suivre l’ordre des lignes. P0 désigne une condition de qualification ou de confinement. P1 à P3 ordonnent le traitement selon l’exposition prévue sur une installation locale neuve. Ces priorités proposées sont distinctes de la criticité technique des rapports. Toute option P2 utilisée pendant A07 exige son contrôle avant l’essai. Si sa désactivation ou son isolement est incertain, remonter ce point en P0 pour cet essai.
 
 Les échéances indiquent quand instruire le sujet. Conserver le code initial pendant A07. Regrouper les correctifs en A08 puis vérifier en A09. Un critère de sortie décrit le résultat attendu, sans présumer qu’il est déjà satisfait.
 
+## Décision de passage après P2-A
+
+Reprise historique de la [décision du pilote](https://github.com/JN13012/ATROX/blob/1dded4944c91e1c306898d83b8cc1df30058abdc/audit/findings.md). La décision suivante précise le cas du workspace.
+
+**Continuer P2-B sans corriger le code.** Le contrôle ciblé sur `2b50211` confirme 253 lignes de couverture (208 D3, 45 D4) et les mécanismes ci-dessous. Aucune compilation ni exécution réalisée. Les effets sur le poste, la validité des secrets et la réussite du build restent inconnus. Les lignes citées sont relatives à la racine du dépôt.
+
+| Opération | Preuve et portée | Priorité et décision |
+|---|---|---|
+| Installation | [install.sh](../ATROX/install.sh#L119-L156) peut installer Docker via un script distant et modifier les groupes. La [voie Compose](../ATROX/install.sh#L334-L337) construit puis démarre les services. | P0 · R24. Ne pas utiliser cet installateur comme simple compilation. Préparer le moteur séparément dans la VM A07. |
+| Compilation | [go.work](../go.work#L3) sélectionne seulement le SDK. [go.mod](../ATROX/go.mod) redirige Norma vers BaaRai/Norma v0.4.14. Le [Dockerfile](../ATROX/Dockerfile#L22-L51) exécute le build web et build.sh. Aucun appel aux suites de tests relevé dans ce chemin standard. | P0 · R24, avec R26. Vérifier dépendances et images en A03/A04 avant essai. Aucun échec de compilation prouvé. Ne pas assimiler le SDK local au module résolu par ARTEX. |
+| Démarrage | [Compose](../ATROX/docker-compose.yml#L143-L194) exige POSTGRES_PASSWORD et ARTEX_RUNNER_TOKEN, monte le socket du moteur sur le runner et réutilise pgdata. Le [serveur](../ATROX/server/server.go#L384-L397) lance découverte et reprise. | P0 · R25/R04/R06. Moteur jetable sans lien au poste, base neuve documentée, identifiants fictifs propres à la VM, ports contrôlés. R10 reste ouvert pour le jeton de sonde. |
+| Tests avec base | F023 · [Suppression forcée](../ATROX/db/migrate_test.go#L64) et [modification du hash admin](../ATROX/server/auth_session_test.go#L240-L247) dans des scénarios distincts. | P0 · R31. Exclure toute base partagée et toute configuration héritée avant les tests. |
+| Bancs et réseau | F024 · [copie du .env](../ATROX/scripts/test-docker-sock.sh#L21-L26). F025 · [SMTP non local](../ATROX/notify/email_test.go#L276-L295) et [résolution DNS](../ATROX/enrich/coverage_test.go#L487-L529). | P0 · R32. Checkout jetable, DNS et relais locaux contrôlés, sorties externes bloquées. |
+| Tests privilégiés | F026 · [Docker sur option et sortie journalisée](../ATROX/sandbox/docker_e2e_test.go#L16-L85). F028 · [lecture du processus 1](../ATROX/agent/filetools_test.go#L168-L180) dans un scénario privilégié. | P0 · R25/R32. Aucun moteur partagé, processus du poste ou secret réel accessible. |
+| Usage de WebFetch | F027 · [second client du SDK local](../sdk/tool/webfetch.go#L210-L254). Une reprise sans proxy explicite est conditionnelle. Sa présence dans le binaire ARTEX reste à établir sur la dépendance réellement résolue. | P0 · R33 avant usage à proxy obligatoire. En A03 comparer le module effectif, en A06 vérifier la politique. Différer ce scénario si le confinement ne peut garantir le trajet. |
+
+Les corrections de fond restent en A08. Si un prérequis manque, différer le scénario concerné. Le classement P0 concerne le périmètre de l’essai et ne désigne pas un défaut de compilation.
+
+## Décision proposée après P2-B
+
+1. **Avant compilation, P0.** R20/R24/R26. Écarter installation, dev, mise à jour et anciens profils. Choisir explicitement le module applicatif autonome pour le témoin. Le workspace parent n’admet que sdk. F029 impose un checkout de construction neuf et sans fichiers privés. Qualifier toolchain, dépendances et ressources intégrées. Les images nécessitent aussi A04.
+2. **Avant lancement, P0.** R25/R04 puis R02/R06. F030 et F034 imposent un moteur dédié neuf et l’identification du socket effectif. F031 et F032 imposent une VM sans répertoire partagé et une base vierge cohérente avec les clés et données locales. Confiner aussi R10/R16/R19 et R14/R15 dès le premier essai. R05/R07 restent exclus par absence d’entrée active. Pour F033, isoler les processus et observer l’arrêt et les relances.
+3. **Essais séparés.** R31/R32 avant les suites. R33 avant tout usage à capture obligatoire. R01 interdit la maintenance avec fichier non maîtrisé.
+4. **Report A08 conditionnel.** Protections d’écriture et de packaging, visibilité des secrets fictifs, supervision et nettoyage des bancs si le confinement est prouvé. Les options R07/R08/R11–R13/R17/R22/R27/R28 restent exclues. Aucune acceptation implicite. Voir les [50 évaluations par exposition](A02_MALWARE/P2-B/FINDINGS.md).
+
 ## P0 — Avant les essais concernés
 
 | ID | Sujet | État | Revue | Preuves | Critère de sortie |
 |---|---|---|---|---|---|
-| **R23** | Couverture insuffisante | En cours | P2-B/C après validation, P3 et P4 | [P1](A02_MALWARE/P1/COVERAGE.csv) · [P2-A](A02_MALWARE/P2-A/COVERAGE.csv) | 253 candidats traités, cumul 543/2 520 à D3 ou plus (21,55 %). Instruire les 1 977 D2, les six alertes incertaines et les huit hors lot. Documenter les limites antivirus et statuer sur les risques restants. |
-| **R20** | Poste et anciens lanceurs | À vérifier | Dès maintenant | A01-F01 · A02-F015 | Utiliser un profil isolé. Écarter la venv et les chemins Argos hérités, vérifier les extensions et MCP effectifs du poste sans les activer ni supprimer de fichiers. |
-| **R24** | Installateur, hooks et build | À vérifier | A03–A04 | A01-F05 · A01-F06 · A01-F03 | Inventorier scripts, hooks, téléchargements et versions. Séparer le provisionnement privilégié. Prévoir un environnement de build jetable sans secrets ni accès au moteur réel. |
-| **R25** | Runner et accès à l’hôte | À vérifier | A04 | A01-F08 · A02-F026 | Cartographier socket du moteur, montages et privilèges. Démontrer que les essais restent confinés au moteur et au stockage jetables. |
-| **R04** | Base neuve et reprise | À vérifier | Avant A07 | A01-F15 | Identifier contexte, projet, volume pgdata et éventuelle base externe. Prouver la création d’un stockage dédié neuf. Tester séparément la reprise avec données synthétiques, sans effacer l’existant. |
+| **R23** | Couverture insuffisante | En cours | Solde P2-B, P2-C, P3 et P4 | [P1](A02_MALWARE/P1/COVERAGE.csv) · [P2-A](A02_MALWARE/P2-A/COVERAGE.csv) · [P2-B](A02_MALWARE/P2-B/COVERAGE.csv) | Cumul 1 110/2 520 à D3 ou plus. Instruire les 1 410 D2 dont 63 de P2-B, les flux différés, six alertes incertaines et huit hors lot. Maintenir les limites des contrôles antivirus. |
+| **R20** | Poste et anciens lanceurs | À vérifier | Dès maintenant | A01-F01 · A02-F015 · A02-F031 · A02-F033 | Utiliser un profil isolé. Écarter la venv et les chemins Argos hérités, vérifier les extensions et MCP effectifs du poste sans les activer ni supprimer de fichiers. |
+| **R24** | Installateur, hooks et build | À vérifier | A03–A04 | A01-F05 · A01-F06 · A01-F03 · A02-F029 · A02-F034 | Inventorier scripts, hooks, téléchargements et versions. Séparer le provisionnement privilégié. Prévoir un environnement de build jetable sans secrets ni accès au moteur réel. |
+| **R25** | Runner et accès à l’hôte | À vérifier | A04 | A01-F08 · A02-F026 · A02-F030 · A02-F034 | Cartographier socket du moteur, montages et privilèges. Démontrer que les essais restent confinés au moteur et au stockage jetables. |
+| **R04** | Base neuve et reprise | À vérifier | Avant A07 | A01-F15 · A02-F031 · A02-F032 | Identifier contexte, projet, volume pgdata et éventuelle base externe. Prouver la création d’un stockage dédié neuf. Tester séparément la reprise avec données synthétiques, sans effacer l’existant. |
 | **R31** | Bases et comptes employés par les tests | À vérifier | Avant A07 | A02-F023 | Réserver une instance sans données préexistantes, isoler les droits de maintenance, exclure tout repli sur la configuration du poste et contrôler règles, comptes et événements après interruption. |
-| **R32** | Effets des bancs sur le poste, le réseau et les journaux | À vérifier | Avant A07 | A02-F024 · A02-F025 · A02-F026 · A02-F028 | Séparer les essais privilégiés, imposer un checkout et des espaces PID et réseau jetables, DNS sans relais et services témoins. Exclure les données réelles des sorties et vérifier les ressources résiduelles. |
+| **R32** | Effets des bancs sur le poste, le réseau et les journaux | À vérifier | Avant A07 | A02-F024 · A02-F025 · A02-F026 · A02-F028 · A02-F033 | Séparer les essais privilégiés, imposer un checkout et des espaces PID et réseau jetables, DNS sans relais et services témoins. Exclure les données réelles des sorties et vérifier les ressources résiduelles. |
 | **R33** | Trajet de reprise WebFetch | À vérifier | A06 puis avant essai concerné | A02-F027 | Identifier les routes à capture obligatoire. Avec témoins isolés, vérifier les décisions après panne de proxy et changement de politique. Aucun transfert sans autorisation du trajet et aucune perte de trace silencieuse. |
 | **R06** | Exposition du panneau | À vérifier | A04 puis A07 | A01-F08 | Vérifier publications 8787/8788, redirections et accès depuis chaque réseau. Seuls les clients prévus doivent atteindre le panneau. |
-| **R02** | Droits de maintenance et compte admin | À vérifier | A05–A07 | A01-F07 · A01-F08 | Séparer tâche, runner et panneau. Vérifier que la tâche ne détient ni droits PostgreSQL de maintenance, ni secret admin, ni contrôle du moteur. Contrôler la révocation après reset et redémarrage sur compte fictif. |
+| **R02** | Droits de maintenance et compte admin | À vérifier | A05–A07 | A01-F07 · A01-F08 · A02-F031 | Séparer tâche, runner et panneau. Vérifier que la tâche ne détient ni droits PostgreSQL de maintenance, ni secret admin, ni contrôle du moteur. Contrôler la révocation après reset et redémarrage sur compte fictif. |
 | **R03** | Séparation mission et administration | À vérifier | A06–A07 | A01-F02 · A02-F002 · A02-F013 | Séparer les navigateurs et les sessions. Vérifier qu’un contenu externe ne peut ni autoriser une opération admin ni faire agir une tâche sous l’identité de l’opérateur. |
 
 ## P1 — À traiter en premier lors du durcissement
@@ -34,7 +59,7 @@ Les échéances indiquent quand instruire le sujet. Conserver le code initial pe
 | **R16** | Secret initial et clé de signature | À vérifier | A04/A05/A07 | A02-F010 · A02-F011 | Limiter la remise du secret et prouver son invalidation. Exclure la clé durable du panneau du banc et des journaux partagés. |
 | **R19** | Environnement des processus enfants | À vérifier | A06/A07 | A02-F014 | Pour chaque lanceur SDK et ARTEX, vérifier les variables transmises aux tâches, shells et MCP. Seules les données nécessaires doivent être accessibles. |
 | **R18** | Skills après compaction | À vérifier | A06/A07 | A02-F013 | Vérifier droits et version de la skill après reprise. Une consigne révoquée reste exclue et le texte réinjecté ne confère aucune permission. |
-| **R14** | Historique, corps LLM et archives | À vérifier | A05/A07 | A02-F008 · A02-F020 | Distinguer transcriptions, compteurs, corps bruts et archives. Vérifier rétention, droits, export explicite et effacement sur chaque support, y compris S3 si activé. |
+| **R14** | Historique, corps LLM et archives | À vérifier | A05/A07 | A02-F008 · A02-F020 · A02-F032 | Distinguer transcriptions, compteurs, corps bruts et archives. Vérifier rétention, droits, export explicite et effacement sur chaque support, y compris S3 si activé. |
 | **R15** | Fournisseur et télémétrie | À vérifier | A05/A07 | A02-F009 · A02-F018 | Vérifier séparément le choix du modèle, les replis et le collecteur de traces. Prouver les destinations et contenus autorisés avec des marqueurs fictifs. |
 | **R09** | Réponse brute du test LLM | Défaut à traiter | A05/A07 | A02-F003 | Tester un fournisseur factice. Aucun marqueur confidentiel dans la console, le flux, les journaux ou la base après le test. |
 | **R01** | Interprétation shell du .env | Défaut à traiter | A05/A07 | A01-F07 | Limiter la lecture aux paramètres nécessaires. Vérifier en A09 que les valeurs restent des données ou sont refusées, y compris avant annulation du reset. |
@@ -135,6 +160,19 @@ Les rapports de passe font foi pour les conditions, lignes de code, niveaux de c
 
 La [section 2 des constats P2-A](A02_MALWARE/P2-A/FINDINGS.md) distingue les confirmations, les limites et les sujets sans apport nouveau. Les colonnes de qualification du tableau P1 restent historiques.
 
+## A02 P2-B · S01
+
+[Rapport](A02_MALWARE/P2-B/REPORT.md) · [Preuves détaillées et décisions](A02_MALWARE/P2-B/FINDINGS.md) · [Chaînes](A02_MALWARE/P2-B/EXECUTION_CHAINS.csv)
+
+| Constat | Exposition et effet | Suivi |
+|---|---|---|
+| A02-F029 | E1 E2 E6 · Remplacement de sorties et diffusion de ressources locales pendant la construction ou la publication | R24 |
+| A02-F030 | E3 · Retrait de proxies dès le démarrage du runner et nettoyage conditionnel d’orphelins | R25 |
+| A02-F031 | E3 · Permissions et tentative PG avant le verdict d’isolation | R02, R04, R20 |
+| A02-F032 | E3 E6 · Récupération et purges locales, nettoyage S3 conditionnel avant réservation d’un job | R04, R14 |
+| A02-F033 | E3 E6 · Signal de groupe en développement et relances des superviseurs | R20, R32 |
+| A02-F034 | E0 E3 E5 · Une ancienne sélection de socket peut subsister malgré la sonde de l’installateur | R24, R25 |
+
 ## Repères techniques à conserver
 
 - **R01/R02** — `ATROX/scripts/backup.sh:38–46` et `ATROX/reset-password.sh:267–282` chargent le fichier `.env` comme du shell. Le reset Docker le lit avant confirmation. Il remplace le mot de passe administrateur sous réserve de droits suffisants sur la base.
@@ -158,5 +196,7 @@ Ne jamais joindre de secret, de cookie réel ou de journal privé aux preuves pu
 | 2026-12-20 | R01–R30 | Classement initial et rattachement des 38 constats. Aucun risque accepté, aucune clôture technique. | [État avant réorganisation](https://github.com/JN13012/ATROX/tree/4829ad089c1ae0cc57b631f3378cf500be5065c9/audit) |
 | 2026-12-20 | R23, R25, R31–R33 | Sur `ffefc12`, [P2-A](A02_MALWARE/P2-A/FINDINGS.md) documente les effets des bancs et la reprise WebFetch. R23 reste ouvert. Aucune admission ni correction. | [Différentiel](A02_MALWARE/P2-A/DIFFERENTIAL.csv) |
 | 2026-12-20 | R01–R33 | Fusion des registres, statuts et priorités conservés. | [Documents d’origine](https://github.com/JN13012/ATROX/tree/e79647faccf2705a6965027e984084bdcbd4cf10/audit) |
+| 2026-12-20 | R23–R26, R31–R33 | Revue statique ciblée de P2-A. Passage à P2-B autorisé. Aucune admission opérationnelle. | `2b50211` |
+| 2026-12-20 | R02, R04, R14, R20, R23–R26, R32 | P2-B avec S01 sur `2b50211`, décision de `1dded49` reprise. Soumission sans autorisation de build, essai ou correction. | [Décision proposée](A02_MALWARE/P2-B/READINESS.md) |
 
 Pour chaque changement, mettre à jour la ligne du point et ajouter une décision datée avec ID, révision, preuve expurgée et motif. Distinguer « corrigé » de « revalidé ». Une acceptation de risque exige une décision du pilote et une date de réexamen.
