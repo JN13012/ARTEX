@@ -4,8 +4,6 @@
 
 La sécurité d'Argos vise à protéger les agents, les données, les ressources et les opérations. Elle repose sur des contrôles proportionnés aux risques, indépendants du modèle, et sur les principes KISS, DRY, YAGNI et la séparation des responsabilités.
 
-Ce document définit les garanties attendues, sans imposer de mécanismes techniques prématurés. Les choix d'implémentation relèvent de l'[architecture](ARCHITECTURE.md).
-
 ## 1. Cadre d'utilisation et supervision
 
 Argos est destiné à un usage pédagogique, expérimental et professionnel en cybersécurité, sur des ressources détenues par l'opérateur ou faisant l'objet d'une autorisation explicite.
@@ -49,7 +47,7 @@ La traçabilité et la vérifiabilité des résultats sont des fonctionnalités 
 - Conserver les preuves originales, leur provenance, leur horodatage et leurs références.
 - Vérifier leur intégrité au moyen d'empreintes SHA-256 associées à des références fiables.
 - Distinguer les observations, les hypothèses, les constats vérifiés et les limites de l'évaluation.
-- Préserver la cohérence entre les références PostgreSQL et les pièces privées après interruption ou restauration, quel que soit le support retenu pour ces pièces.
+- Préserver la cohérence entre les références stockées et les pièces privées après interruption ou restauration, quel que soit le support retenu pour ces pièces.
 
 Les résumés, checkpoints et traces des agents ne remplacent pas les preuves originales. Une empreinte seule ne démontre pas l'authenticité d'une source.
 
@@ -61,7 +59,8 @@ Les résumés, checkpoints et traces des agents ne remplacent pas les preuves or
 - Utiliser des données de test non sensibles et vérifier les modifications avant publication.
 - Documenter les vulnérabilités, les limites identifiées et les décisions de sécurité significatives.
 
-Les conventions et procédures de réalisation sont définies dans [DEVELOPMENT.md](DEVELOPMENT.md).
+Suivre les [consignes de contribution](../AGENTS.md) pour la revue,
+l’import et la qualification des sources.
 
 ## 7. Autorisation, isolation et arrêt
 
@@ -80,11 +79,3 @@ Avant de déclarer une garantie opérationnelle, vérifier son efficacité sur u
 Les contrôles couvrent notamment les prompt injections, les accès non autorisés, l'isolation, la révocation, la confidentialité, la séparation des sessions, l'intégrité des preuves, la cohérence de la reprise et la journalisation. Tous les contrôles obligatoires du périmètre annoncé doivent réussir. Une vérification absente ou non concluante reste explicitement non validée.
 
 Les modalités d'isolation, de gestion des droits, de chiffrement, de rétention et de sauvegarde restent à définir. Aucun mécanisme n'est considéré comme opérationnel avant qualification.
-
-## Références
-
-- [Vision produit](VISION.md)
-- [Architecture Argos V2](ARCHITECTURE.md)
-- [ARTEX et Norma — contrats et frontières de confiance](research/references/artex/09_EXECUTION_AND_TRUST/EXECUTION_AND_TRUST.md)
-- [Politique de dépendances](DEPENDENCIES.md)
-- [Consignes de contribution](../AGENTS.md)

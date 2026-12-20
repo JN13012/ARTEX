@@ -1,32 +1,45 @@
 # Argos
 
-Argos est un projet de plateforme agentique pour les professionnels et les
-étudiants en cybersécurité. Il vise à réduire le travail répétitif lors
-d’analyses supervisées et à rendre les observations, les preuves et les
-limites consultables et vérifiables.
+Argos est un projet de plateforme agentique local-first pour l’analyse
+supervisée et les usages défensifs en cybersécurité. Le projet vise à
+réduire le travail répétitif et à rendre les observations, les preuves et
+les limites vérifiables.
 
-Ce projet personnel de recherche et développement est mené dans le cadre
-d’un MSc en informatique avec une spécialisation en cybersécurité à Epitech.
+Le développement privilégie la reprise fidèle des sources amont autorisées
+à une révision épinglée. Le code et les tests d’origine servent de
+références, la copie est vérifiée par comparaison et les corrections sont
+traitées dans des commits séparés. L’admission opérationnelle fait l’objet
+d’une qualification distincte.
 
-## État du projet
+## Références amont
 
-Le dépôt contient le cadrage de M0 et le corpus de recherche existant. Le
-premier périmètre applicatif prévu porte sur des usages défensifs supervisés.
-L’application Go, son SDK, ses interfaces et son stockage restent à développer.
+- [Norma v0.4.14][norma], épinglé à
+  `d582d87d153a9d64ce5a810997317730b1f49561`, fournit le socle actuel du SDK.
+- [ARTEX][artex] est une référence amont distincte. Le dépôt contient
+  actuellement une reprise de Norma uniquement.
 
-La cible privilégie les traitements et le stockage locaux. Elle repose sur
-un monorepo, un monolithe modulaire Go, un SDK agentique généraliste interne
-et PostgreSQL comme persistance principale. Les choix détaillés et leurs
-conditions d’adoption sont traités aux jalons prévus.
+## Contenu et état
 
-## Documentation et contributions
+- [sdk/][sdk] contient le paquet Go `llm/` de Norma, ses 20 fichiers de test,
+  ses manifestes et sa [licence][licence]. La compilation et les tests sur
+  des réponses simulées ont été vérifiés en environnement isolé. L’usage
+  avec un fournisseur réel et les protections de l’application restent
+  à qualifier. Le dépôt contient uniquement ce socle SDK côté applicatif.
+- [docs/audits/][audits] contient le [rapport de reprise][baseline] et les
+  rapports concernant `creack/pty` et `hinshun/vt10x`. Ces deux versions
+  figurent dans le manifeste Norma repris. Leur intégration opérationnelle
+  reste à qualifier.
+- [docs/SECURITY.md][securite] décrit les garanties de sécurité attendues.
 
-- [Vision produit](docs/VISION.md) · finalité, publics et périmètre.
-- [Roadmap](docs/ROADMAP.md) · ordre des jalons, livrables et critères de clôture.
-- [Architecture](docs/ARCHITECTURE.md) · décisions de cadrage et choix ouverts.
-- [Sécurité](docs/SECURITY.md) · garanties à préserver et à vérifier.
-- [Dépendances](docs/DEPENDENCIES.md) · stratégies, qualification et maintenance.
-- [Recherche](docs/research/README.md) · études et preuves historiques.
+Les contributions suivent les [consignes du dépôt][argos] et celles du
+[SDK][sdk-agents].
 
-Pour contribuer, partir du jalon concerné et suivre les
-[consignes du dépôt](AGENTS.md) et le [guide de développement](docs/DEVELOPMENT.md).
+[norma]: https://github.com/BaaRai/Norma/tree/d582d87d153a9d64ce5a810997317730b1f49561
+[artex]: https://github.com/BaaRai/ARTEX
+[sdk]: sdk/
+[licence]: sdk/LICENSE
+[audits]: docs/audits/
+[baseline]: docs/audits/SDK_NORMA_V0_4_14_BASELINE.md
+[securite]: docs/SECURITY.md
+[argos]: AGENTS.md
+[sdk-agents]: sdk/AGENTS.md

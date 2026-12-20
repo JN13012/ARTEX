@@ -31,14 +31,6 @@ vide. Les empreintes Git permettent de refaire le contrôle via
 | `go.sum` | `ddda3a8ad86a011cdb807e6a4554d6a6a404a664` |
 | Arbre `llm/` | `34ac73611b3788c8033143955daa76dbbf746b8f` |
 
-Les 27 chemins de l’ancienne implémentation ont été retirés de la branche
-après comparaison de leur arbre au commit de départ et sur la branche
-`test/sdk-06a1-ollama-integration`, qui pointe sur le même commit. Le
-manifeste et les sommes de contrôle ont été remplacés par leurs originaux
-Norma. Les branches SDK antérieures et le
-[rapport Ollama](SDK_06A1_OLLAMA_QUALIFICATION.md) portent les preuves
-historiques du précédent SDK.
-
 ## 2. Contrats et dépendances observés
 
 | Sources | Rôle et comportements |
