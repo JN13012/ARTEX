@@ -13,7 +13,7 @@ ne suffisent pas à établir sa fiabilité.
 | `hinshun/vt10x` | Internalisation envisagée après audit | L’ancienneté de la révision précédemment étudiée motive l’examen de la maintenance. Vérifier l’utilité, la compatibilité, les limites et le suivi amont avant décision. |
 | `golang.org/x/net` | Dépendance amont si le besoin est confirmé | Maintenir l’accès aux corrections amont d’un ensemble réseau complexe. Restreindre l’usage aux packages nécessaires et qualifier la version choisie. |
 | `gopkg.in/yaml.v3` | Évaluer le successeur officiel maintenu | Vérifier le statut amont, la nécessité de YAML et la compatibilité des données et des comportements avant de choisir un module. |
-| Norma | Référence technique pour un SDK généraliste interne | Qualifier les contrats et leurs limites à une révision identifiée. Argos possède et maintient son SDK. Toute réutilisation de code exige une décision distincte. |
+| Norma | Sources internalisées progressivement dans le SDK généraliste | Épingler la révision, préserver le module et les fichiers d’origine, puis qualifier les contrats et leurs limites sur le [périmètre autorisé](../sdk/AGENTS.md#reprise-fidèle-de-norma). |
 
 Les versions et les chemins d’intégration restent ouverts. La mention d’une
 version dans un corpus historique ne constitue pas une approbation. M0

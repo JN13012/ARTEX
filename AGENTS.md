@@ -31,6 +31,12 @@ des choix à instruire et suivre les critères de clôture du jalon.
 
 ## Développer et vérifier
 
+Le SDK généraliste est construit par internalisation progressive des sources
+épinglées de Norma dans `sdk/`. Suivre les [consignes du SDK](sdk/AGENTS.md)
+pour borner la reprise, vérifier sa fidélité et qualifier la copie. Les
+conventions de modification et de formatage s’appliquent aux changements
+ultérieurs, dans des commits séparés de l’import initial.
+
 - Appliquer KISS, DRY, YAGNI et la séparation des responsabilités. Préférer
   la bibliothèque standard, des packages aux rôles explicites et des
   interfaces introduites au point où elles sont nécessaires. Éviter les
@@ -51,6 +57,9 @@ des choix à instruire et suivre les critères de clôture du jalon.
   techniques aux sources primaires épinglées pertinentes. Distinguer
   observations du code, assertions des tests, comportements documentés,
   hypothèses et décisions Argos. Signaler et arbitrer les divergences.
+  La reprise autorisée du SDK utilise cette même intégration pour acquérir les
+  fichiers épinglés. La compilation et les tests isolés portent sur les
+  fichiers admis dans Argos.
 
 ## Terminer un chantier
 

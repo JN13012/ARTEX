@@ -6,7 +6,7 @@
 | --- | --- |
 | Go et monorepo | Une base commune de développement, de tests et de documentation. Le découpage en modules Go reste ouvert. |
 | Monolithe modulaire | Des responsabilités et interfaces explicites au sein d’une application, avec un découpage guidé par les usages et les frontières de confiance. |
-| SDK agentique généraliste interne | Les contrats génériques du SDK restent indépendants des règles de cybersécurité propres à Argos. Norma sert de référence technique à qualifier. |
+| SDK agentique généraliste interne | Les contrats génériques restent indépendants des règles de cybersécurité propres à Argos. Le socle est constitué par [reprise fidèle et progressive de Norma](../sdk/AGENTS.md#reprise-fidèle-de-norma). |
 | PostgreSQL | Persistance principale. La version, les schémas, les migrations et le stockage des pièces restent à définir. |
 | Local-first | Priorité aux traitements et au stockage locaux. Chaque flux externe éventuel dépend de sa propre décision d’autorisation. |
 

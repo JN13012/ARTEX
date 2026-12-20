@@ -132,7 +132,10 @@ Ils se lisent avec la [revue M2 historique](M2_ARCHITECTURE_REVIEW.md).
   provenance, licences, intégrité, vulnérabilités et transitives. Qualifier
   les intégrations ou internalisations retenues selon les accès autorisés.
 - **Exclusions** — Provisionner des dépendances pour des usages hypothétiques
-  ou importer Norma comme SDK à la place du code interne.
+  ou étendre la [reprise de Norma](../sdk/AGENTS.md#reprise-fidèle-de-norma)
+  au-delà du périmètre autorisé. L’import initial préserve le manifeste
+  amont. L’admission à l’exécution porte sur les dépendances effectivement
+  requises par le code importé.
 - **Livrables** — Décisions d’admission ou d’ajournement, versions retenues,
   preuves de contrôle et modalités de maintenance.
 - **Acceptation et sécurité** — Respecter les
