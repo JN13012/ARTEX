@@ -53,3 +53,19 @@ flowchart TD
 [Constats F014 à F016](../A03_DEPENDENCIES/P2_EXTERNAL/REPORT.md) · [Images](03-docker.md) · [Démarrage](04-demarrage.md). Les flèches indiquent des demandes possibles selon les caches. Les deux verrous BBOT et le verrou web ont chacun un périmètre limité.
 
 [Tri de provenance](../A03_DEPENDENCIES/P3_PROVENANCE.md) · BBOT et Meteorjson concordent avec PyPI. Les installations secondaires ont leur propre provenance.
+
+## Origines contrôlées sur 81d8b125
+
+```mermaid
+flowchart LR
+  D["Installation Docker"] --> B["Bases et PostgreSQL · 8 digests historiques avec variantes"]
+  D --> N["Node Linux · 2 sommes éditeur"]
+  D --> A["Android Linux · somme tierce"]
+  D --> W["Web · 644 sommes tierces, 24 sans recoupement, 6 intégrées"]
+  D --> S["Paquets système · catalogue uniquement"]
+  D --> P["BBOT et Playwright"]
+  P -.-> X["Téléchargements secondaires effectifs à relever"]
+  J["Option JEPA"] --> T["PyTorch CPU · 19 sommes tierces"]
+```
+
+[Contrôles P4](../A03_DEPENDENCIES/P4_SOURCES/README.md). Le décompte des huit digests inclut les variantes. Les 71 occurrences npm sans seconde source se répartissent entre web (24), REA (46) et scripts API (1). Un recoupement entre verrous ne vérifie pas l’identité de l’éditeur.

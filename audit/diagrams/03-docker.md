@@ -26,3 +26,21 @@ Les flèches des images parentes incluent les étapes intermédiaires. Les instr
 Le [Compose](../../ATROX/docker-compose.yml) réserve worker et proxy au profil build-only. Leur construction ne prouve pas leur démarrage. Le runner reçoit un [socket Docker](../../ATROX/docker-compose.yml#L181). Vérifier le moteur réellement exposé et les ressources existantes avant essai, R25 et A02-F030/F034. Le [mode local](../../ATROX/install.sh#L356) utilise un tag PostgreSQL mobile et un volume nommé potentiellement existant.
 
 Le [détail des téléchargements](02-installation.md) couvre les couches du panneau et du worker. La [revue A03 P2](../A03_DEPENDENCIES/P2_EXTERNAL/REPORT.md) distingue le frontend BuildKit par tag des dix FROM par digest. Les couches distribuées restent à examiner en A04.
+
+## Autorité du runner et isolation du premier essai
+
+```mermaid
+flowchart TD
+  subgraph VM["VM Linux jetable recommandée · moteur dédié"]
+    A["Panneau"] -->|API interne avec jeton| R["Runner"]
+    A --> PG["PostgreSQL et volume neufs"]
+    A --> F["Dossiers data, keys et skills de la VM"]
+    R -->|socket en lecture et écriture| D["Moteur Docker de la VM"]
+    D --> W["Workers et réseaux des tâches"]
+    D --> P["Proxies gérés"]
+    R -.->|récupération au démarrage| C["Retrait possible des proxies reconnus"]
+  end
+  H["Poste personnel · conserver hors de la VM les dossiers, secrets et le moteur partagé"]
+```
+
+Le cadre VM est une recommandation pour l’essai. Compose ne crée pas cette isolation. Le [runner](../../ATROX/docker-compose.yml#L160-L205) conserve CHOWN après retrait des capacités et utilise un réseau interne. Le socket lui confère séparément les droits acceptés par le moteur. Le panneau ne monte pas directement ce socket. Le [code de récupération](../../ATROX/sandbox/docker.go#L387-L453) filtre par étiquettes. Aucune suppression générale du moteur n’est déduite. Voir [R25](../findings.md), [preuves P4](../A03_DEPENDENCIES/P4_SOURCES/CHECKS.csv) et [sécurité Docker](https://docs.docker.com/engine/security/).
