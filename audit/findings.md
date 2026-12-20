@@ -8,7 +8,7 @@
 
 [Feuille de route](roadmap.md) · [Index des preuves](#preuves) · [Décisions](#decisions)
 
-Les 63 constats documentés alimentent 35 actions. Les identifiants F renvoient aux observations d’origine et les identifiants R aux décisions de suivi. Une preuve peut justifier plusieurs actions. Tenir à jour les statuts uniquement dans les tableaux de priorité.
+Les 66 constats documentés alimentent 35 actions. Les identifiants F renvoient aux observations d’origine et les identifiants R aux décisions de suivi. Une preuve peut justifier plusieurs actions. Tenir à jour les statuts uniquement dans les tableaux de priorité.
 
 **Comment lire les priorités.** Dans chaque groupe, suivre l’ordre des lignes. P0 désigne une condition de qualification ou de confinement. P1 à P3 ordonnent le traitement selon l’exposition prévue sur une installation locale neuve. Ces priorités proposées sont distinctes de la criticité technique des rapports. Toute option P2 utilisée pendant A07 exige son contrôle avant l’essai. Si sa désactivation ou son isolement est incertain, remonter ce point en P0 pour cet essai.
 
@@ -48,7 +48,7 @@ Les corrections de fond restent en A08. Si un prérequis manque, différer le sc
 | **R34** | FV1-Go du backend autonome | En cours | Avant S05 | A03-F001 à A03-F005 · A03-F011 · [Conditions](A03_DEPENDENCIES/P1_GO/GO_READINESS.md) | Prouver la séparation S04, la chaîne initiale et finale corrigée, la provenance des entrées réellement résolues, les 46 ressources et le confinement hors ligne. Décision spécifique au milieu visé, sans UI ni lancement. |
 | **R23** | Couverture insuffisante | En cours | P2-C, P3 et P4 | [P1](A02_MALWARE/P1/COVERAGE.csv) · [P2-A](A02_MALWARE/P2-A/COVERAGE.csv) · [P2-B](A02_MALWARE/P2-B/COVERAGE.csv) | Cumul 1 110/2 520 à D3 ou plus. Instruire les 1 410 D2 dont 63 de P2-B, les flux différés, six alertes incertaines et huit hors lot. Maintenir les limites des contrôles antivirus. |
 | **R20** | Poste et anciens lanceurs | À vérifier | Dès maintenant | A01-F01 · A02-F015 · A02-F031 · A02-F033 | Utiliser un profil isolé. Écarter la venv et les chemins Argos hérités, vérifier les extensions et MCP effectifs du poste sans les activer ni supprimer de fichiers. |
-| **R24** | Installateur, hooks et build | En cours | A03–A04 | A03-F005 à A03-F007 · A01-F05 · A01-F06 · A01-F03 · A02-F029 · A02-F034 | Inventorier scripts, hooks, téléchargements et versions. Séparer le provisionnement privilégié. Prévoir un environnement de build jetable sans secrets ni accès au moteur réel. |
+| **R24** | Installateur, hooks et build | En cours | A03–A04 | A03-F014 à A03-F016 · A03-F005 à A03-F007 · A01-F05 · A01-F06 · A01-F03 · A02-F029 · A02-F034 | Inventorier scripts, hooks, téléchargements et versions. Séparer le provisionnement privilégié. Prévoir un environnement de build jetable sans secrets ni accès au moteur réel. |
 | **R25** | Runner et accès à l’hôte | À vérifier | A04 | A01-F08 · A02-F026 · A02-F030 · A02-F034 | Cartographier socket du moteur, montages et privilèges. Démontrer que les essais restent confinés au moteur et au stockage jetables. |
 | **R04** | Base neuve et reprise | À vérifier | Avant A07 | A01-F15 · A02-F031 · A02-F032 | Identifier contexte, projet, volume pgdata et éventuelle base externe. Prouver la création d’un stockage dédié neuf. Tester séparément la reprise avec données synthétiques, sans effacer l’existant. |
 | **R31** | Bases et comptes employés par les tests | À vérifier | Avant A07 | A02-F023 | Réserver une instance sans données préexistantes, isoler les droits de maintenance, exclure tout repli sur la configuration du poste et contrôler règles, comptes et événements après interruption. |
@@ -202,6 +202,14 @@ La [section 2 des constats P2-A](A02_MALWARE/P2-A/FINDINGS.md) distingue les con
 | A03-F012 | Effets des bancs, vérifications et anciennes toolchains | R27, R31, R32 |
 | A03-F013 | Maintenance YAML et avis portant sur les seules sommes | R35 |
 
+## A03 P2 · [Appels externes](A03_DEPENDENCIES/P2_EXTERNAL/REPORT.md)
+
+| Constat | Observation | Suivi |
+|---|---|---|
+| A03-F014 | Les deux verrous BBOT ne couvrent pas les installations secondaires des modules. | R24 |
+| A03-F015 | Requests et Jinja2 du pip général figurent dans deux avis. Exposition conditionnelle, aucune fuite établie. | R24, A05 |
+| A03-F016 | Playwright global et Chromium sont hors du verrou web. | R24 |
+
 ## Repères techniques à conserver
 
 - **R01/R02** — `ATROX/scripts/backup.sh:38–46` et `ATROX/reset-password.sh:267–282` chargent le fichier `.env` comme du shell. Le reset Docker le lit avant confirmation. Il remplace le mot de passe administrateur sous réserve de droits suffisants sur la base.
@@ -228,5 +236,6 @@ Ne jamais joindre de secret, de cookie réel ou de journal privé aux preuves pu
 | 2026-12-20 | R23–R26, R31–R33 | Revue statique ciblée de P2-A. Passage à P2-B autorisé. Aucune admission opérationnelle. | `2b50211` |
 | 2026-12-20 | R02, R04, R14, R20, R23–R26, R32 | P2-B avec S01 sur `2b50211`, décision de `1dded49` reprise. Soumission sans autorisation de build, essai ou correction. | [Décision proposée](A02_MALWARE/P2-B/READINESS.md) |
 | 2026-12-20 | R20, R24, R26–R28, R31–R35 | A03 P1 / S02-A sur `f65f1c0`. S01 terminée, A02 ouvert. Proposition de différer FV1-Go sur WSL. Aucun essai, correctif ou raccordement. | [Soumission au pilote](A03_DEPENDENCIES/P1_GO/GO_READINESS.md) |
+| 2026-12-20 | R24–R26, R34 | P1 Go retenue comme inventaire statique. P2 externe ciblée. Désactivation ripgrep confirmée pour le gestionnaire. Aucun feu vert WSL ni clôture de risque. | [81d8b125 · preuves](A03_DEPENDENCIES/P2_EXTERNAL/REPORT.md) |
 
 Pour chaque changement, mettre à jour la ligne du point et ajouter une décision datée avec ID, révision, preuve expurgée et motif. Distinguer « corrigé » de « revalidé ». Une acceptation de risque exige une décision du pilote et une date de réexamen.
