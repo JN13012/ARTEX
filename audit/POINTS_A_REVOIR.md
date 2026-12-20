@@ -1,29 +1,69 @@
-# ATROX — Points à revoir
+# ATROX — Registre priorisé
 
-Le fichier central à ce nom était absent au début d’A02 P1. Les entrées antérieures restent à intégrer. Le [registre initial R01–R06](findings_for_review.md) est conservé intégralement et reste applicable, ainsi que les [16 constats A01](A01_EXECUTION_SURFACE/P1/FINDINGS.md). Les lignes suivantes renvoient à ces sujets sans les recréer.
+**Prochaine action · R23 — A02 P2-A.** Examiner les 253 candidats de triage sans exécuter le projet. [Plan de travail](roadmap.md) · [Index des preuves et décisions](findings_for_review.md)
 
-## A02 P1 — 20 décembre 2026
+Ce registre est la source unique des priorités et des états. Il reprend R01–R23 et ajoute R24–R30 pour couvrir les sujets restés sans suivi dédié. Les références A01 et A02 renvoient aux rapports d’origine. Une même preuve peut concerner plusieurs contrôles.
 
-Tous les points sont ouverts à la validation du pilote sur `0b0a4e80573f454c6245f9467544b0d5db359847`. Les identifiants Fxxx ci-dessous désignent les [constats A02-Fxxx](A02_MALWARE/P1/FINDINGS.md). Aucune correction engagée. Les critères décrivent la clôture attendue après décision du pilote. Les changements éventuels relèvent d’A08 et leur revalidation d’A09.
+**Comment lire les priorités.** Dans chaque groupe, suivre l’ordre des lignes. P0 désigne une condition de qualification ou de confinement. P1 à P3 ordonnent le traitement selon l’exposition prévue sur une installation locale neuve. Ces priorités proposées sont distinctes de la criticité technique des rapports. Toute option P2 utilisée pendant A07 exige son contrôle avant l’essai. Si sa désactivation ou son isolement est incertain, remonter ce point en P0 pour cet essai.
 
-| ID | Preuve et relation | Vérification prévue et critère de clôture |
-|---|---|---|
-| R07 | F001, complément R05 et A01-F13 | A05–A07. Une source désactivée ne communique plus, y compris via la synchronisation. Une autre destination ne reçoit jamais la clé précédente. |
-| R08 | F002, complément R03 et A01-F02 | A06–A07. Le profil de test exclut les origines étrangères, aucune file ne change de destinataire, aucun jeton de session opérateur ne subsiste. |
-| R09 | F003 | A05–A07. Aucun marqueur confidentiel renvoyé par le modèle factice dans la console, les journaux, le flux ou la base après test. |
-| R10 | F004, complément A01-F08 | A04/A07. Aucun argument observable ne contient le jeton du runner et la sonde reste authentifiée. |
-| R11 | F005, complément R03 | A06–A07. Aucun secret réel dans les scripts ou arguments. Vérification du pair et de l’origine à chaque transfert de données de test. |
-| R12 | F006, complément A01-F15 | A06–A07. Vérifier la révocation d’un chat ou utilisateur, le cloisonnement des tâches et l’indépendance des approbations. |
-| R13 | F007 | A05/A07. Bloquer les données SMTP sensibles quand le transport sécurisé est indisponible. |
-| R14 | F008 et F020, complément R04 | A05/A07. Cartographier séparément historique, compteurs, corps bruts et archives. Vérifier droits, export explicite et effacement de chaque copie. |
-| R15 | F009 et F018 | A05/A07. Vérifier séparément l’accord sur le fournisseur et le collecteur, les replis et le contenu exportable avec données factices. |
-| R16 | F010 et F011, complément R02/R06 | A04/A05/A07. Restreindre la remise du secret initial, vérifier son invalidation et écarter la clé de signature durable du banc. |
-| R17 | F012 | A06/A07. Aucun rapport privé vers un juge non approuvé. Vérifier l’expurgation du message complet. |
-| R18 | F013, complément R03 | A06/A07. Après compaction ou reprise, aucune consigne révoquée ni autorisation induite par du texte importé. |
-| R19 | F014, complément R05 | A06/A07. Vérifier par lanceur que seules les variables nécessaires atteignent un enfant et que les autres données privées sont inaccessibles. |
-| R20 | F015 | Avant A07. Confirmer l’exclusion de l’ancien environnement local et des chemins externes. Aucun nettoyage automatique. |
-| R21 | F021, complément R01 | A05/A07. Contrôler confidentialité, rotation et restauration des sauvegardes indépendamment de la lecture du fichier de configuration. |
-| R22 | F022, complément A01-F08 | A04/A07. Vérifier les règles résiduelles après erreur ou arrêt, le mode de filtrage effectif et la rétention des journaux DNS. |
-| R23 | [Couverture P1](A02_MALWARE/P1/COVERAGE.csv) | A02 P2 proposée. Qualifier les candidats D2 restants et compléter les chaînes à fort impact avant toute décision d’admission. |
+Les échéances indiquent quand instruire le sujet. Conserver le code initial pendant A07. Regrouper les correctifs en A08 puis vérifier en A09. Un critère de sortie décrit le résultat attendu, sans présumer qu’il est déjà satisfait.
 
-F016 et F017 restent des contrôles de non-régression. Pour F019, conserver A01-F14 et les réserves M1 sur les terminaux. Pour chaque évolution, ajouter date, ID, état, révision, preuve expurgée et décision.
+## P0 — Avant les essais concernés
+
+| ID | Sujet | État | Revue | Preuves | Critère de sortie |
+|---|---|---|---|---|---|
+| **R23** | Couverture insuffisante | En cours | P2-A puis P2-B/C, P3 et P4 | [A02 P1](A02_MALWARE/P1/COVERAGE.csv) | Qualifier les 253 candidats, justifier le tri résiduel, distinguer analyses automatiques et lectures, tracer les limites antivirus et statuer sur les risques restants. |
+| **R20** | Poste et anciens lanceurs | À vérifier | Dès maintenant | A01-F01 · A02-F015 | Utiliser un profil isolé. Écarter la venv et les chemins Argos hérités, vérifier les extensions et MCP effectifs du poste sans les activer ni supprimer de fichiers. |
+| **R24** | Installateur, hooks et build | À vérifier | A03–A04 | A01-F05 · A01-F06 · A01-F03 | Inventorier scripts, hooks, téléchargements et versions. Séparer le provisionnement privilégié. Prévoir un environnement de build jetable sans secrets ni accès au moteur réel. |
+| **R25** | Runner et accès à l’hôte | À vérifier | A04 | A01-F08 | Cartographier socket du moteur, montages et privilèges. Démontrer que les essais restent confinés au moteur et au stockage jetables. |
+| **R04** | Base neuve et reprise | À vérifier | Avant A07 | A01-F15 | Identifier contexte, projet, volume pgdata et éventuelle base externe. Prouver la création d’un stockage dédié neuf. Tester séparément la reprise avec données synthétiques, sans effacer l’existant. |
+| **R06** | Exposition du panneau | À vérifier | A04 puis A07 | A01-F08 | Vérifier publications 8787/8788, redirections et accès depuis chaque réseau. Seuls les clients prévus doivent atteindre le panneau. |
+| **R02** | Droits de maintenance et compte admin | À vérifier | A05–A07 | A01-F07 · A01-F08 | Séparer tâche, runner et panneau. Vérifier que la tâche ne détient ni droits PostgreSQL de maintenance, ni secret admin, ni contrôle du moteur. Contrôler la révocation après reset et redémarrage sur compte fictif. |
+| **R03** | Séparation mission et administration | À vérifier | A06–A07 | A01-F02 · A02-F002 · A02-F013 | Séparer les navigateurs et les sessions. Vérifier qu’un contenu externe ne peut ni autoriser une opération admin ni faire agir une tâche sous l’identité de l’opérateur. |
+
+## P1 — À traiter en premier lors du durcissement
+
+| ID | Sujet | État | Revue | Preuves | Critère de sortie |
+|---|---|---|---|---|---|
+| **R10** | Jeton du runner dans la sonde | Défaut à traiter | A04/A07 | A02-F004 · A01-F08 | Vérifier les variantes Compose. Aucun jeton dans les arguments observables, sonde toujours authentifiée et commandes de tâches protégées. |
+| **R16** | Secret initial et clé de signature | À vérifier | A04/A05/A07 | A02-F010 · A02-F011 | Limiter la remise du secret et prouver son invalidation. Exclure la clé durable du panneau du banc et des journaux partagés. |
+| **R19** | Environnement des processus enfants | À vérifier | A06/A07 | A02-F014 | Pour chaque lanceur SDK et ARTEX, vérifier les variables transmises aux tâches, shells et MCP. Seules les données nécessaires doivent être accessibles. |
+| **R18** | Skills après compaction | À vérifier | A06/A07 | A02-F013 | Vérifier droits et version de la skill après reprise. Une consigne révoquée reste exclue et le texte réinjecté ne confère aucune permission. |
+| **R14** | Historique, corps LLM et archives | À vérifier | A05/A07 | A02-F008 · A02-F020 | Distinguer transcriptions, compteurs, corps bruts et archives. Vérifier rétention, droits, export explicite et effacement sur chaque support, y compris S3 si activé. |
+| **R15** | Fournisseur et télémétrie | À vérifier | A05/A07 | A02-F009 · A02-F018 | Vérifier séparément le choix du modèle, les replis et le collecteur de traces. Prouver les destinations et contenus autorisés avec des marqueurs fictifs. |
+| **R09** | Réponse brute du test LLM | Défaut à traiter | A05/A07 | A02-F003 | Tester un fournisseur factice. Aucun marqueur confidentiel dans la console, le flux, les journaux ou la base après le test. |
+| **R01** | Interprétation shell du .env | Défaut à traiter | A05/A07 | A01-F07 | Limiter la lecture aux paramètres nécessaires. Vérifier en A09 que les valeurs restent des données ou sont refusées, y compris avant annulation du reset. |
+| **R21** | Sauvegardes PostgreSQL et données | Défaut à traiter | A05/A07 | A02-F021 · A01-F07 | Tester permissions privées, confidentialité, rotation et restauration du dump et de l’archive optionnelle sur stockage jetable, indépendamment de R01. |
+| **R05** | Découverte MCP et révocation | À vérifier | A06/A07 | A01-F13 | Vérifier les entrées réelles et profils runner. Aucune découverte des entrées désactivées. Réexaminer les changements de commande, adresse, droits ou secrets. |
+| **R26** | SDK autonome et terminaux | À vérifier | A03/A05 | A01-F04 · A01-F14 · A02-F019 | Séparer versions Go, caches et dépendances. Vérifier la résolution de ripgrep sans installation implicite et maintenir la réserve M1 sur VT10X face aux flux non fiables. |
+
+## P2 — Avant activation de la fonction concernée
+
+| ID | Sujet | État | Revue | Preuves | Critère de sortie |
+|---|---|---|---|---|---|
+| **R07** | Clé ScopeSentry | Défaut à traiter | A05/A07 | A02-F001 · A01-F13 | Avec clé fictive, exclure toute réutilisation après changement de destination. Vérifier que la désactivation bloque aussi liste et synchronisation. |
+| **R08** | Extension et onglet capturé | À vérifier | A06/A07 | A02-F002 · A01-F02 | Isoler le profil, exclure les origines étrangères, interdire le transfert d’une file vers une autre destination et vérifier la suppression du jeton. |
+| **R11** | Cookies de session des scripts | Défaut à traiter | A06/A07 | A02-F005 | Vérifier identité TLS et origine à chaque transfert. Utiliser uniquement des cookies fictifs, sans secret dans les arguments ni les scripts. |
+| **R22** | Réseau privilégié et journaux DNS | À vérifier | A04/A07 | A02-F022 · A01-F08 | Vérifier les règles résiduelles après arrêt et erreur, le filtrage réel et la rétention DNS. Ne pas activer sur le poste réel. |
+| **R12** | Commandes et approbations Telegram | À vérifier | A06/A07 | A02-F006 · A01-F15 | Contrôler la révocation des utilisateurs et conversations, la séparation des tâches et l’indépendance des approbations. |
+| **R13** | Notifications SMTP | Défaut à traiter | A05/A07 | A02-F007 | Avec un relais factice sans TLS, vérifier le refus de tout envoi sensible, y compris sur le chemin de test. |
+| **R17** | Relecture distante des rapports | À vérifier | A06/A07 | A02-F012 | Vérifier l’expurgation du message complet et le refus de transfert vers un évaluateur non approuvé. |
+| **R27** | CI, bot et publication | À vérifier | Avant activation | A01-F09 · A01-F10 · A01-F11 | Maintenir les workflows importés inactifs. Vérifier séparément permissions des PR, données du bot, destinations, tags, artefacts et droits de publication. |
+| **R28** | Mises à jour et contrôle de version | À vérifier | A03/A07 | A01-F12 · A02-F017 | Distinguer requête facultative de version et mise à jour. Vérifier le consentement et la provenance de toute nouvelle révision avant admission. |
+
+## P3 — Non-régression et documentation
+
+| ID | Sujet | État | Revue | Preuves | Critère de sortie |
+|---|---|---|---|---|---|
+| **R29** | Contenus encodés documentés | À suivre | A02/A09 | A02-F016 | Conserver la provenance et les conditions d’activation du test et de la session optionnelle. Réexaminer tout changement de contenu ou de déclencheur. |
+| **R30** | README historique | À suivre | A08/A09 | A01-F16 | Aligner la documentation sur le SDK racine, la copie ARTEX et les limites de qualification sans altérer les sources importées. |
+
+## Historique des décisions
+
+| Date | Périmètre | Décision | Référence |
+|---|---|---|---|
+| 2026-12-20 | R01–R06 | Reprise du registre initial, contrôles et hypothèses conservés. | `6d520ee` |
+| 2026-12-20 | R07–R23 | Intégration du suivi A02 P1. Aucune correction engagée. | `4829ad0` |
+| 2026-12-20 | R01–R30 | Classement initial et rattachement des 38 constats. Aucun risque accepté, aucune clôture technique. | [État avant réorganisation](https://github.com/JN13012/ATROX/tree/4829ad089c1ae0cc57b631f3378cf500be5065c9/audit) |
+
+Pour chaque changement, mettre à jour la ligne du point et ajouter une décision datée avec ID, révision, preuve expurgée et motif. Distinguer « corrigé » de « revalidé ». Une acceptation de risque exige une décision du pilote et une date de réexamen.
