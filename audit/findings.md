@@ -1,8 +1,12 @@
 # ATROX — Registre des constats et des actions
 
+<<<<<<< HEAD
 **A03 P1 / S02-A · [Avis FV1-Go](A03_DEPENDENCIES/P1_GO/GO_READINESS.md) soumis au pilote. Compilation non autorisée.**
 
 **A02 · NON QUALIFIÉ** — P2-A acceptée. [P2-B avec S01](A02_MALWARE/P2-B/REPORT.md) réalisée, investigation statique S01 terminée. 630 candidats triés. Cumul de 1 110 fichiers sur 2 520 à D3 ou plus (44,05 %). R23 reste ouvert. [Décision par scénario](A02_MALWARE/P2-B/READINESS.md).
+=======
+**A02 · NON QUALIFIÉ** — [P2-A](A02_MALWARE/P2-A/REPORT.md) acceptée pour sa couverture ciblée. 253 candidats traités, 543 fichiers sur 2 520 à D3 ou plus (21,55 %). R23 reste ouvert. P2-B autorisée en statique sur 630 fichiers.
+>>>>>>> origin/feat/norma-faithful-baseline
 
 [Feuille de route](roadmap.md) · [Index des preuves](#preuves) · [Décisions](#decisions)
 
@@ -14,8 +18,11 @@ Les échéances indiquent quand instruire le sujet. Conserver le code initial pe
 
 ## Décision de passage après P2-A
 
+<<<<<<< HEAD
 Reprise historique de la [décision du pilote](https://github.com/JN13012/ATROX/blob/1dded4944c91e1c306898d83b8cc1df30058abdc/audit/findings.md). La décision suivante précise le cas du workspace.
 
+=======
+>>>>>>> origin/feat/norma-faithful-baseline
 **Continuer P2-B sans corriger le code.** Le contrôle ciblé sur `2b50211` confirme 253 lignes de couverture (208 D3, 45 D4) et les mécanismes ci-dessous. Aucune compilation ni exécution réalisée. Les effets sur le poste, la validité des secrets et la réussite du build restent inconnus. Les lignes citées sont relatives à la racine du dépôt.
 
 | Opération | Preuve et portée | Priorité et décision |
@@ -30,6 +37,7 @@ Reprise historique de la [décision du pilote](https://github.com/JN13012/ATROX/
 
 Les corrections de fond restent en A08. Si un prérequis manque, différer le scénario concerné. Le classement P0 concerne le périmètre de l’essai et ne désigne pas un défaut de compilation.
 
+<<<<<<< HEAD
 ## Décision proposée après P2-B
 
 1. **Avant compilation, P0.** R20/R24/R26. Écarter installation, dev, mise à jour et anciens profils. Choisir explicitement le module applicatif autonome pour le témoin. Le workspace parent n’admet que sdk. F029 impose un checkout de construction neuf et sans fichiers privés. Qualifier toolchain, dépendances et ressources intégrées. Les images nécessitent aussi A04.
@@ -37,16 +45,26 @@ Les corrections de fond restent en A08. Si un prérequis manque, différer le sc
 3. **Essais séparés.** R31/R32 avant les suites. R33 avant tout usage à capture obligatoire. R01 interdit la maintenance avec fichier non maîtrisé.
 4. **Report A08 conditionnel.** Protections d’écriture et de packaging, visibilité des secrets fictifs, supervision et nettoyage des bancs si le confinement est prouvé. Les options R07/R08/R11–R13/R17/R22/R27/R28 restent exclues. Aucune acceptation implicite. Voir les [50 évaluations par exposition](A02_MALWARE/P2-B/FINDINGS.md).
 
+=======
+>>>>>>> origin/feat/norma-faithful-baseline
 ## P0 — Avant les essais concernés
 
 | ID | Sujet | État | Revue | Preuves | Critère de sortie |
 |---|---|---|---|---|---|
+<<<<<<< HEAD
 | **R34** | FV1-Go du backend autonome | En cours | Avant S05 | A03-F001 à A03-F005 · A03-F011 · [Conditions](A03_DEPENDENCIES/P1_GO/GO_READINESS.md) | Prouver la séparation S04, la chaîne initiale et finale corrigée, la provenance des entrées réellement résolues, les 46 ressources et le confinement hors ligne. Décision spécifique au milieu visé, sans UI ni lancement. |
 | **R23** | Couverture insuffisante | En cours | Solde P2-B, P2-C, P3 et P4 | [P1](A02_MALWARE/P1/COVERAGE.csv) · [P2-A](A02_MALWARE/P2-A/COVERAGE.csv) · [P2-B](A02_MALWARE/P2-B/COVERAGE.csv) | Cumul 1 110/2 520 à D3 ou plus. Instruire les 1 410 D2 dont 63 de P2-B, les flux différés, six alertes incertaines et huit hors lot. Maintenir les limites des contrôles antivirus. |
 | **R20** | Poste et anciens lanceurs | À vérifier | Dès maintenant | A01-F01 · A02-F015 · A02-F031 · A02-F033 | Utiliser un profil isolé. Écarter la venv et les chemins Argos hérités, vérifier les extensions et MCP effectifs du poste sans les activer ni supprimer de fichiers. |
 | **R24** | Installateur, hooks et build | En cours | A03–A04 | A03-F005 à A03-F007 · A01-F05 · A01-F06 · A01-F03 · A02-F029 · A02-F034 | Inventorier scripts, hooks, téléchargements et versions. Séparer le provisionnement privilégié. Prévoir un environnement de build jetable sans secrets ni accès au moteur réel. |
 | **R25** | Runner et accès à l’hôte | À vérifier | A04 | A01-F08 · A02-F026 · A02-F030 · A02-F034 | Cartographier socket du moteur, montages et privilèges. Démontrer que les essais restent confinés au moteur et au stockage jetables. |
 | **R04** | Base neuve et reprise | À vérifier | Avant A07 | A01-F15 · A02-F031 · A02-F032 | Identifier contexte, projet, volume pgdata et éventuelle base externe. Prouver la création d’un stockage dédié neuf. Tester séparément la reprise avec données synthétiques, sans effacer l’existant. |
+=======
+| **R23** | Couverture insuffisante | En cours | P2-B puis P2-C, P3 et P4 | [P1](A02_MALWARE/P1/COVERAGE.csv) · [P2-A](A02_MALWARE/P2-A/COVERAGE.csv) | 253 candidats traités, cumul 543/2 520 à D3 ou plus (21,55 %). Instruire les 1 977 D2, les six alertes incertaines et les huit hors lot. Documenter les limites antivirus et statuer sur les risques restants. |
+| **R20** | Poste et anciens lanceurs | À vérifier | Dès maintenant | A01-F01 · A02-F015 | Utiliser un profil isolé. Écarter la venv et les chemins Argos hérités, vérifier les extensions et MCP effectifs du poste sans les activer ni supprimer de fichiers. |
+| **R24** | Installateur, hooks et build | À vérifier | A03–A04 | A01-F05 · A01-F06 · A01-F03 | Inventorier scripts, hooks, téléchargements et versions. Séparer le provisionnement privilégié. Prévoir un environnement de build jetable sans secrets ni accès au moteur réel. |
+| **R25** | Runner et accès à l’hôte | À vérifier | A04 | A01-F08 · A02-F026 | Cartographier socket du moteur, montages et privilèges. Démontrer que les essais restent confinés au moteur et au stockage jetables. |
+| **R04** | Base neuve et reprise | À vérifier | Avant A07 | A01-F15 | Identifier contexte, projet, volume pgdata et éventuelle base externe. Prouver la création d’un stockage dédié neuf. Tester séparément la reprise avec données synthétiques, sans effacer l’existant. |
+>>>>>>> origin/feat/norma-faithful-baseline
 | **R31** | Bases et comptes employés par les tests | À vérifier | Avant A07 | A02-F023 | Réserver une instance sans données préexistantes, isoler les droits de maintenance, exclure tout repli sur la configuration du poste et contrôler règles, comptes et événements après interruption. |
 | **R32** | Effets des bancs sur le poste, le réseau et les journaux | À vérifier | Avant A07 | A02-F024 · A02-F025 · A02-F026 · A02-F028 · A02-F033 | Séparer les essais privilégiés, imposer un checkout et des espaces PID et réseau jetables, DNS sans relais et services témoins. Exclure les données réelles des sorties et vérifier les ressources résiduelles. |
 | **R33** | Trajet de reprise WebFetch | À vérifier | A06 puis avant essai concerné | A02-F027 | Identifier les routes à capture obligatoire. Avec témoins isolés, vérifier les décisions après panne de proxy et changement de politique. Aucun transfert sans autorisation du trajet et aucune perte de trace silencieuse. |
@@ -222,7 +240,10 @@ Ne jamais joindre de secret, de cookie réel ou de journal privé aux preuves pu
 | 2026-12-20 | R23, R25, R31–R33 | Sur `ffefc12`, [P2-A](A02_MALWARE/P2-A/FINDINGS.md) documente les effets des bancs et la reprise WebFetch. R23 reste ouvert. Aucune admission ni correction. | [Différentiel](A02_MALWARE/P2-A/DIFFERENTIAL.csv) |
 | 2026-12-20 | R01–R33 | Fusion des registres, statuts et priorités conservés. | [Documents d’origine](https://github.com/JN13012/ATROX/tree/e79647faccf2705a6965027e984084bdcbd4cf10/audit) |
 | 2026-12-20 | R23–R26, R31–R33 | Revue statique ciblée de P2-A. Passage à P2-B autorisé. Aucune admission opérationnelle. | `2b50211` |
+<<<<<<< HEAD
 | 2026-12-20 | R02, R04, R14, R20, R23–R26, R32 | P2-B avec S01 sur `2b50211`, décision de `1dded49` reprise. Soumission sans autorisation de build, essai ou correction. | [Décision proposée](A02_MALWARE/P2-B/READINESS.md) |
 | 2026-12-20 | R20, R24, R26–R28, R31–R35 | A03 P1 / S02-A sur `f65f1c0`. S01 terminée, A02 ouvert. Proposition de différer FV1-Go sur WSL. Aucun essai, correctif ou raccordement. | [Soumission au pilote](A03_DEPENDENCIES/P1_GO/GO_READINESS.md) |
+=======
+>>>>>>> origin/feat/norma-faithful-baseline
 
 Pour chaque changement, mettre à jour la ligne du point et ajouter une décision datée avec ID, révision, preuve expurgée et motif. Distinguer « corrigé » de « revalidé ». Une acceptation de risque exige une décision du pilote et une date de réexamen.
