@@ -1,5 +1,10 @@
 # SDK-06A.1 — Qualification Ollama
 
+Rapport historique du SDK Argos à la révision
+`930fd7ca8bb166f929a40c700552bf32ddd8b36c`. La procédure et les résultats
+s’appliquent à cette révision. La reprise de Norma fait l’objet de son
+[propre rapport de qualification](SDK_NORMA_V0_4_14_BASELINE.md).
+
 ## 1. Banc vérifié
 
 Campagne du 20 décembre 2026 sur la branche `test/sdk-06a1-ollama-integration` du dépôt `JN13012/argos`, à partir de `df025e6dc61e775d2f806ceeac85cc901e7ac5b5`. L’arbre de départ était propre.
@@ -25,7 +30,7 @@ ARGOS_TEST_OLLAMA=1 GOPROXY=off GOSUMDB=off go test -count=1 -v -timeout=15m \
   -run '^TestOllamaIntegration$' ./llm/openaichat
 ```
 
-La première génération observée utilise `openaichat.New`, son transport réseau standard et `llm.Assemble`. La [suite réutilisable](../../sdk/llm/openaichat/ollama_integration_test.go) utilise les entrées publiques `Complete` et `Stream`. Elle injecte un transport HTTP réel qui compte les échanges et fermetures et observe les réponses de la même invocation. Les contrats [SDK-01/02](../../sdk/llm/README.md), le décodeur [SDK-03](../../sdk/internal/sse/README.md), le transport et la politique [SDK-04/05](../../sdk/internal/httptransport/README.md) et l’[adaptateur SDK-06A](../../sdk/llm/openaichat/README.md) restent dans le parcours. La lecture de contrôle des trames Ollama inspecte directement les lignes SSE et les sépare à la ligne vide.
+La première génération observée utilise `openaichat.New`, son transport réseau standard et `llm.Assemble`. La [suite réutilisable](https://github.com/JN13012/argos/blob/930fd7ca8bb166f929a40c700552bf32ddd8b36c/sdk/llm/openaichat/ollama_integration_test.go) utilise les entrées publiques `Complete` et `Stream`. Elle injecte un transport HTTP réel qui compte les échanges et fermetures et observe les réponses de la même invocation. Les contrats [SDK-01/02](https://github.com/JN13012/argos/blob/930fd7ca8bb166f929a40c700552bf32ddd8b36c/sdk/llm/README.md), le décodeur [SDK-03](https://github.com/JN13012/argos/blob/930fd7ca8bb166f929a40c700552bf32ddd8b36c/sdk/internal/sse/README.md), le transport et la politique [SDK-04/05](https://github.com/JN13012/argos/blob/930fd7ca8bb166f929a40c700552bf32ddd8b36c/sdk/internal/httptransport/README.md) et l’[adaptateur SDK-06A](https://github.com/JN13012/argos/blob/930fd7ca8bb166f929a40c700552bf32ddd8b36c/sdk/llm/openaichat/README.md) restent dans le parcours. La lecture de contrôle des trames Ollama inspecte directement les lignes SSE et les sépare à la ligne vide.
 
 Les appels se font en série, à température 0, avec un délai de 90 s par échange. Les oracles fonctionnels portent sur le statut, le contenu attendu de la réponse synthétique et la syntaxe JSON. La comparaison exacte du texte est réservée à sa projection depuis le corps HTTP de la même invocation. Les appels HTTP directs servent au préflight, à la mesure auxiliaire et à la comparaison du contrôle du raisonnement. Seuls des compteurs, tailles, motifs et temps sont conservés dans le rapport.
 
