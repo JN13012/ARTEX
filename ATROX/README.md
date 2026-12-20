@@ -1251,6 +1251,8 @@ Operational security properties:
 
 ATROX incorporates [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX), the community continuation of ARTEX, originally by [Autumn-27](https://github.com/Autumn-27). The [upstream changelog](CHANGELOG.md) records its features and fixes under the AGPL-3.0 license. The original repository is no longer public, so the link points to the author profile.
 
+The [original ARTEX logo](docs/assets/artex-logo-original.png) is preserved with the upstream references.
+
 ---
 
 ## References and prior art
