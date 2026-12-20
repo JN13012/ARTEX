@@ -1,11 +1,40 @@
-Lot	Audit	Statut
-A00	Provenance, intégrité et fidélité de la copie	✅ PASS
-A01	Surfaces d'exécution automatique	✅ Validé avec réserves
-A02	Malwares, backdoors et binaires	🟠 Prochain
-A03	Dépendances et supply chain	⏳
-A04	Docker, images et conteneurs	⏳
-A05	Sécurité du code source	⏳
-A06	Sécurité de l'agent IA	⏳
-A07	Tests dynamiques et comportementaux	⏳
-A08	Corrections et durcissement	⏳
-A09	Validation indépendante et non-régression	⏳
+# ATROX — Feuille de route de l’audit
+
+**Décision en cours · A02 reste NON QUALIFIÉ.** P1 reçue et vérifiée. Commencer P2-A sur les 253 candidats de triage. Aucun malware confirmé à ce stade. Aucune autorisation de démarrer ARTEX sur le poste réel.
+
+[Registre des priorités](POINTS_A_REVOIR.md) · [Index des 38 constats](findings_for_review.md) · [Rapport A02 P1](A02_MALWARE/P1/REPORT.md)
+
+## Ordre des travaux
+
+| Lot | État au 20 décembre 2026 | Objectif de sortie |
+|---|---|---|
+| A00 · Provenance | PASS · [P2](A00_PROVENANCE/P2/REPORT.md) | 2 187 fichiers identiques dans les quatre vues. Conserver la limite sur la méthode et la date de copie. |
+| A01 · Exécution | Validé avec réserves · [P1](A01_EXECUTION_SURFACE/P1/REPORT.md) | 105 surfaces et 16 constats. Réserves suivies dans le registre. |
+| A02 · Malware et binaires | **En cours · NON QUALIFIÉ** | Justifier la couverture, lever ou documenter les doutes puis soumettre le verdict au pilote. |
+| A03 · Dépendances | À venir | Inventaire direct et transitif, SBOM, provenance, versions, alertes et exceptions. |
+| A04 · Docker | À venir | Vérifier images, digests, couches, services, sondes, moteur et droits. Évaluer toute image alternative séparément avant substitution. |
+| A05 · Code | À venir | Examiner authentification, autorisations, secrets, données et journaux. |
+| A06 · Agent IA | À venir | Vérifier limites des outils, délégations, MCP, navigateur, compaction et séparation administrative. |
+| A07 · Essais isolés | En attente des contrôles préalables | Observer le comportement d’origine en VM jetable. Consigner les scénarios non testés et les résultats de référence. |
+| A08 · Durcissement | Après les essais | Corriger par priorité et par changement isolé. Conserver les preuves avant/après. |
+| A09 · Validation | Après A08 | Contre-vérifier les critères, rejouer les essais, documenter régressions et réserves avant admission. |
+
+## A02 — Plan de reprise proposé
+
+Les 6 994 entrées inventoriées incluent **2 520 fichiers applicatifs**. Les trois niveaux maximaux sont exclusifs. D2 seul couvre 2 230 fichiers, D3 seul 202 et D4 88. Tous ont reçu un contrôle automatisé. Les 290 fichiers D3 ou D4 ont fait l’objet d’une lecture contextualisée au moins partielle. Aucun taux de lignes lues ne peut en être déduit.
+
+| Passe | Périmètre initial | Preuve attendue |
+|---|---|---|
+| **P2-A** | 253 lignes du [registre P1](A02_MALWARE/P1/COVERAGE.csv) avec population `application` et triage `signal T ou GL à contextualiser` | Lire d’abord les éléments accessibles et les tests à effets externes. Pour chaque chemin, relever le déclencheur, les données, les protections et le motif du classement. 231 chemins contiennent « test », ce qui ne suffit pas à les exclure. |
+| P2-B | 630 lignes `signal large` | Relier communications, accès administratifs et exports à leurs conditions réelles. Examiner en profondeur les effets à fort impact. |
+| P2-C | 932 lignes `test ou simulation` et 415 lignes `inventaire` | Justifier les exclusions et les lectures nécessaires. Réexaminer toute classification ambiguë. |
+| P3 | Contrôles complémentaires | Tracer outils, versions, règles, exclusions et résultats. P1 a utilisé Gitleaks en mode répertoire, sans historique. 55 alertes sur 29 fichiers à contextualiser, sans validation distante. Semgrep, YARA, ClamAV et Trivy indisponibles en P1. |
+| P4 | Revue indépendante | Rapprocher preuves et conclusions, réexaminer les points sensibles et les limites. Soumettre le verdict au pilote avant A03. |
+
+**Règle de comptage.** 253 + 630 + 932 + 415 = 2 230. Conserver les groupes P1 et dédupliquer les chemins déjà approfondis. Les 55 alertes Gitleaks ne sont pas un groupe de fichiers supplémentaire. Distinguer une lecture ciblée d’une lecture intégrale. Conserver chaque passe sous un nouveau répertoire avec rapport, couverture, écarts et empreintes.
+
+## Conditions d’essai et de clôture
+
+1. **Maintenant** — Inspection statique en profil isolé. Préserver les pièces P1. Aucun lancement, installation de dépendances du projet ou changement du code pendant P2.
+2. **Avant A07** — Examiner les prérequis P0 du registre. Utiliser une VM jetable, un moteur et un stockage dédiés, une base neuve documentée, des secrets fictifs et une session navigateur séparée. Limiter les communications aux ressources d’essai. Différer tout scénario non isolable.
+3. **Après A07** — Corriger en A08 puis vérifier en A09. Si une option reste désactivée, documenter cette limite. L’absence d’activation ne prouve pas sa sécurité.
