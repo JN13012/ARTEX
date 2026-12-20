@@ -132,9 +132,10 @@ Les fixtures synthétiques testent la sérialisation, la projection
 JSON/SSE, l’équivalence d’un résultat Ollama compatible dans les deux
 modes, Unicode fragmenté au niveau du lecteur, les fins de flux,
 l’usage, les erreurs, les annulations et la concurrence. La configuration
-Ollama est exercée avec un transport factice. La conformance d’une version
-installée, la disponibilité des paramètres pour un modèle donné et
-l’exactitude des compteurs d’un moteur réel restent à qualifier.
+Ollama est exercée avec un transport factice dans la suite courante.
+La [qualification SDK-06A.1](../../../docs/audits/SDK_06A1_OLLAMA_QUALIFICATION.md)
+décrit la suite locale à activation explicite et les résultats pour le
+couple Ollama et Qwen vérifié.
 
 Avec Go 1.27.5 et `GOPROXY=off`, le formatage, la compilation, les tests,
 le détecteur de courses, la couverture et `go vet` passent en workspace
