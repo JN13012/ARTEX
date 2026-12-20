@@ -2,13 +2,19 @@
 
 **Point de reprise du 20 décembre 2026** · [Base avant consolidation](https://github.com/JN13012/ATROX/tree/f72d8e5eff3ba2c994bc08342084da3a8604edb1) · branche de travail initiale `feat/norma-faithful-baseline`. Les rapports conservent leurs révisions propres. Vérifier tout écart de code avant de réutiliser un verdict.
 
-**Décision sur 81d8b125** — P1 Go retenue comme inventaire statique. [P2 externe](A03_DEPENDENCIES/P2_EXTERNAL/REPORT.md) documente les installations secondaires et les appels conditionnels. [Tri de provenance](A03_DEPENDENCIES/P3_PROVENANCE.md) : BBOT et Meteorjson écartés de la revue interne. Examiner les seules exceptions restantes. R34 et S04 ouverts. FV1-Go et FV2 en attente. Aucun lancement WSL.
+**Décision sur 81d8b125** — P1 Go retenue comme inventaire statique. [P2 externe](A03_DEPENDENCIES/P2_EXTERNAL/REPORT.md) documente les installations secondaires et les appels conditionnels. [Tri de provenance](A03_DEPENDENCIES/P3_PROVENANCE.md) : BBOT et Meteorjson écartés de la revue interne. Revue documentaire de provenance standard terminée avec réserves. R34 et S04 ouverts. FV1-Go et FV2 en attente. Aucun lancement WSL.
 
 <a id="decision-wsl"></a>
 
 ## Décision WSL · 20 décembre 2026
 
-**Ne pas installer et lancer sur le WSL principal en l’état.** Le contrôle local renvoie Wsl/E_ACCESSDENIED. L’avis repose sur le code publié et ne suppose aucun état particulier du poste.
+**Revue statique de provenance standard terminée avec réserves. Audit global ouvert.** Arbre Git ATROX identique sur 81d8b125 et f0778e0e (7355eaaff01d1e31f79383cf7a91441fdcb0db61). Aucun indice confirmé de porte dérobée dans les chemins examinés. Les octets installés et le comportement effectif restent à vérifier.
+
+**Avis pour un essai sur ses propres applications.** WSL envisageable avec un moteur dédié et des données jetables. Différer sur le WSL principal en l’état. La session d’audit reçoit Wsl/E_ACCESSDENIED. Le client Windows sélectionne desktop-linux, mais le canal Docker Desktop est inaccessible. Inventaire des volumes, des conteneurs et moteur actif dans Ubuntu inconnus. Aucun lancement.
+
+1. Séparer la construction du démarrage. Employer une copie propre sans secrets, un moteur sans accès aux ressources personnelles et des images construites à partir de la révision examinée. Les deux modes d’install.sh lancent le serveur.
+2. Pour l’ouverture, partir d’une base et de volumes vierges, identifiants uniques, écoute locale, sandbox required, sans exports ni MCP ajoutés. Contrôler montages, sorties et absence de reprise avant de soumettre une tâche.
+3. Pour un essai, limiter les destinations à la copie de test et aux services indispensables. Employer des données fictives et un compte restreint. Si le moteur reste partagé ou les dossiers personnels accessibles, préférer une VM dédiée. [Cas REA](diagrams/03-docker.md) et [suite](roadmap.md).
 
 - Docker : le [runner](../ATROX/docker-compose.yml#L181) a accès au moteur. R25 et [F030](A02_MALWARE/P2-B/FINDINGS.md) excluent un moteur partagé. Vérifier le socket réellement monté, les ressources existantes et l’état initial. Les ports 8787 et 8788 sont locaux par défaut. Le modèle de mot de passe réutilisable relève de R02/R24.
 - Local : [install.sh](../ATROX/install.sh#L343-L410) remplace config.json avant la compilation. Le workspace parent ne sélectionne pas ARTEX. Le lancement peut nécessiter des privilèges et l’autotest intervient après des effets sur le poste. Conserver l’isolation active.

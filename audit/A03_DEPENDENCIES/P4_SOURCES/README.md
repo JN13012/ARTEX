@@ -67,6 +67,10 @@ Parcours en largeur depuis la racine des trois verrous, en remontant les répert
 
 **Option Ghidra.** Le [distributeur](https://hub.docker.com/r/biniamfd/ghidra-headless-rest) publie le même digest 1.2.1 que [l’extension](../../../ATROX/docker-compose.ghidra.yml). Le [dépôt annoncé](https://github.com/biniamf/ai-reverse-engineering/tree/741520f4756f0e0758eba0faa0cd12a58220deca) montre un Dockerfile webui, sans recette identifiée permettant d’attribuer la construction du serveur. Image tierce non qualifiée. Ni cette extension ni la recette REA ne figurent dans install.sh ou le Compose principal.
 
+### Identité et activation de REA
+
+Le [module Go ARTEX](../../../ATROX/go.mod) emploie le chemin Autumn-27/artex. La [dépendance npm](../../../ATROX/sandbox/rea/package.json) identifie rea-agents 6.8.0, dont le [manifeste](https://github.com/morluto/rea/blob/rea-agents-6.8.0/package.json) désigne morluto/rea. Le skill est fourni avec les sources. L’analyse de binaires et de paquets applicatifs requiert un serveur MCP correspondant. Aucun besoin pour ouvrir le panneau. Voir [architecture](../../diagrams/03-docker.md) et [état initial](../../diagrams/04-demarrage.md).
+
 ## Limites et entretien
 
 Périmètre : dépendances déclarées des deux modules applicatifs et de test Go, trois verrous npm, verrous Python, recettes et principales entrées Compose, CI, Helm et scripts associés. Les fichiers acquis dynamiquement, dépôts système effectifs, caches, miroirs, plugins et sources introduites par la configuration utilisateur ne peuvent pas être énumérés intégralement ici. [Appels au démarrage](../../diagrams/04-demarrage.md) suivis séparément. Aucune compilation ou exécution.

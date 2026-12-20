@@ -62,3 +62,16 @@ flowchart LR
 ```
 
 Le moteur partagé crée les services à côté du conteneur de lancement. Sans API Docker accessible, Compose ne peut pas les créer. Un moteur imbriqué indépendant change ce schéma. Le [mode DinD privilégié](https://docs.docker.com/engine/security/rootless/tips/) affaiblit l’isolation.
+
+### REA facultatif
+
+```mermaid
+flowchart TD
+  A["Skill rea"] -.-> B["Serveur MCP rea configuré et activé"]
+  B -.-> C["Service externe selon configuration"]
+  B -.-> D["Stdio isolé avec profil administrateur"]
+  D --> E["Image MCP dédiée si sélectionnée"]
+  E --> F["rea-agents 6.8.0 · morluto/rea"]
+```
+
+Le [skill](../../ATROX/skills/rea/SKILL.md) décrit un service sur l’hôte et demande des outils d’analyse de fichiers. Il ne prouve ni installation ni activation. Vérifier le [profil du runner](../../ATROX/sandbox/mcp.go) et les montages réels avant de conclure sur l’accès aux fichiers. La [recette dédiée](../../ATROX/Dockerfile.mcp-rea) utilise le [verrou REA](../../ATROX/sandbox/rea/package-lock.json). Le [Compose principal](../../ATROX/docker-compose.yml) ne la construit pas.

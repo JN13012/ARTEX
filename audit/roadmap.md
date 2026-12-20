@@ -2,6 +2,17 @@
 
 [Reprise du pilotage](AUDIT_STATUS.md) · [Diagrammes](diagrams/README.md)
 
+### Bilan du 20 décembre 2026
+
+La revue des origines déclarées du scénario standard est terminée avec réserves selon le critère du pilote. Ne pas reprendre les sources reconnues sans changement ou anomalie. Les preuves historiques ci-dessous conservent leur périmètre.
+
+| Étape restante | Critère de sortie |
+|---|---|
+| S04 · Poste | Confirmer moteur dédié, ressources accessibles, ports locaux et état vierge. |
+| Construction isolée | Comparer entrées réellement résolues et images au registre. Élucider toute nouvelle origine. |
+| Ouverture puis essai | Observer processus, écritures et sorties sans tâche puis sur application de test. Vérifier les deux avis Python selon les usages et l’arrêt des services. |
+| Options | REA et Ghidra à qualifier uniquement si retenus. |
+
 **Décision en cours · A02 reste NON QUALIFIÉ.** P1 validée et [P2-A](A02_MALWARE/P2-A/REPORT.md) acceptée pour sa couverture ciblée. [P2-B intégrant S01](A02_MALWARE/P2-B/REPORT.md) réalisée. [A03 P1 / S02-A](A03_DEPENDENCIES/P1_GO/REPORT.md) retenue comme inventaire statique. [FV1-Go proposé en attente](A03_DEPENDENCIES/P1_GO/GO_READINESS.md), aucune compilation autorisée. [Aucune exécution autorisée](A02_MALWARE/P2-B/READINESS.md). Aucun malware confirmé à ce stade.
 
 [Registre unique · 35 actions et 66 constats](findings.md) · [Rapport A02 P1](A02_MALWARE/P1/REPORT.md)

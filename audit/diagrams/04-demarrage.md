@@ -10,7 +10,8 @@ flowchart TD
   M --> R["Désactivation de l’installation ripgrep de Norma"]
   A --> S["Création du serveur"]
   S --> B["Initialisation du stockage des archives"]
-  S --> D["Recherche des MCP activés sans cache"]
+  S --> D["Recherche des MCP activés sans cache et autorisés"]
+  S --> I["Base neuve · navigateur et ScopeSentry désactivés · REA absent des entrées initiales"]
   D -.-> C["Découverte auprès des serveurs concernés"]
   S --> F["Restauration des tâches"]
   F -.-> P["Reprise selon état persistant"]
@@ -37,3 +38,5 @@ flowchart TD
 ```
 
 Le runner peut aussi nettoyer des proxies à son propre démarrage, indépendamment de la sonde du panneau. [Conditions et limites](../A03_DEPENDENCIES/P2_EXTERNAL/REPORT.md).
+
+Vérifié dans [db.go](../../ATROX/db/db.go#L339-L365), [schema.sql](../../ATROX/db/schema.sql#L948-L953) et [mcpdiscover.go](../../ATROX/server/mcpdiscover.go#L113-L132). Une base existante peut conserver une configuration différente. Ces valeurs concernent les serveurs MCP et ne garantissent pas un démarrage sans réseau.

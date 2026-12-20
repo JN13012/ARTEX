@@ -10,7 +10,7 @@ flowchart TD
   C -.-> P["Docker absent et accord sous Linux"]
   P --> Q["Script distant ou APT et groupe docker"]
   C --> E["Préparer .env, jeton et socket"]
-  E --> B["Construire quatre images"]
+  E --> B["Construire quatre images sans REA ni Ghidra"]
   B --> U["Démarrer les services Compose"]
   L --> DB["PostgreSQL existant par défaut"]
   L -.-> PG["PostgreSQL Docker en option"]
@@ -23,6 +23,8 @@ flowchart TD
   V -.-> K["npm absent, compiler sans UI"]
   H --> R["Lancer ARTEX"]
   K --> R
+  R --> Z["Serveur lancé"]
+  U --> Z
 ```
 
 Voir [provisionnement](../../ATROX/install.sh#L104), [Compose](../../ATROX/install.sh#L313) et [mode local](../../ATROX/install.sh#L343). Le mode local suppose Go disponible. Si npm est détecté, le script désactive les scripts automatiques de l’installation puis appelle explicitement [build:static](../../ATROX/web/package.json). Il remplace le répertoire de sortie de l’interface. Les deux modes enchaînent sur un démarrage si les étapes réussissent.

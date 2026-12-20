@@ -7,9 +7,9 @@ Vues 02 à 04 complétées sur [81d8b125](https://github.com/JN13012/ATROX/tree/
 | Vue | Couverture actuelle | Prochain complément |
 |---|---|---|
 | [01 · Modules Go](01-go.md) | Sélection par contexte, C07–C08 | A03 · graphe résolu, provenance des archives et comparaison des versions |
-| [02 · Installateur](02-installation.md) | Deux choix et provisionnement, C03–C05 | A03 · artefacts secondaires BBOT, Playwright et Python à confirmer |
-| [03 · Docker](03-docker.md) | Compose principal et quatre recettes | A04 · autres variantes, couches, téléchargements, montages et permissions |
-| [04 · Démarrage](04-demarrage.md) | Points d’entrée et effets conditionnels | A05–A06 · destinations réseau, données transmises, secrets et limites des outils |
+| [02 · Installateur](02-installation.md) | Deux choix et provisionnement, C03–C05 | Téléchargements normaux BBOT et Playwright acceptés. Vérifier les écarts réels. |
+| [03 · Docker](03-docker.md) | Compose principal, socket et option REA | A04 · autres variantes, couches, téléchargements, montages et permissions |
+| [04 · Démarrage](04-demarrage.md) | État initial des MCP et effets conditionnels | A05–A06 · destinations réseau, données transmises, secrets et limites des outils |
 
 ## Contrôles de provenance
 
