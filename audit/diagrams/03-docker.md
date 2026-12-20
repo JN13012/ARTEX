@@ -44,3 +44,7 @@ flowchart TD
 ```
 
 Le cadre VM est une recommandation pour l’essai. Compose ne crée pas cette isolation. Le [runner](../../ATROX/docker-compose.yml#L160-L205) conserve CHOWN après retrait des capacités et utilise un réseau interne. Le socket lui confère séparément les droits acceptés par le moteur. Le panneau ne monte pas directement ce socket. Le [code de récupération](../../ATROX/sandbox/docker.go#L387-L453) filtre par étiquettes. Aucune suppression générale du moteur n’est déduite. Voir [R25](../findings.md), [preuves P4](../A03_DEPENDENCIES/P4_SOURCES/CHECKS.csv) et [sécurité Docker](https://docs.docker.com/engine/security/).
+
+### Limite entre agent et moteur
+
+[Worker standard](../../ATROX/sandbox/docker.go#L1602-L1636) : racine en lecture seule, capacités retirées, répertoire de tâche inscriptible et montages supplémentaires conditionnels. Aucun socket du moteur dans les montages par défaut du worker. Une instruction malveillante peut détourner les actions autorisées sans compromettre le runner. Une compromission du runner étendrait le risque aux ressources que peut administrer le moteur. Ces deux scénarios doivent être évalués séparément.
