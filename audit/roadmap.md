@@ -1,8 +1,8 @@
 # ATROX — Feuille de route de l’audit
 
-**Décision en cours · A02 reste NON QUALIFIÉ.** P1 reçue et vérifiée. Commencer P2-A sur les 253 candidats de triage. Aucun malware confirmé à ce stade. Aucune autorisation de démarrer ARTEX sur le poste réel.
+**Décision en cours · A02 reste NON QUALIFIÉ.** P1 validée. [P2-A](A02_MALWARE/P2-A/REPORT.md) soumise au pilote, 253 candidats examinés. Attendre sa validation avant P2-B. Aucun malware confirmé à ce stade. Aucune autorisation de démarrer ARTEX sur le poste réel.
 
-[Registre des priorités](POINTS_A_REVOIR.md) · [Index des 38 constats](findings_for_review.md) · [Rapport A02 P1](A02_MALWARE/P1/REPORT.md)
+[Registre des priorités](POINTS_A_REVOIR.md) · [Index des 44 constats](findings_for_review.md) · [Rapport A02 P1](A02_MALWARE/P1/REPORT.md)
 
 ## Ordre des travaux
 
@@ -21,17 +21,17 @@
 
 ## A02 — Plan de reprise proposé
 
-Les 6 994 entrées inventoriées incluent **2 520 fichiers applicatifs**. Les trois niveaux maximaux sont exclusifs. D2 seul couvre 2 230 fichiers, D3 seul 202 et D4 88. Tous ont reçu un contrôle automatisé. Les 290 fichiers D3 ou D4 ont fait l’objet d’une lecture contextualisée au moins partielle. Aucun taux de lignes lues ne peut en être déduit.
+Les 6 994 entrées inventoriées incluent **2 520 fichiers applicatifs**. Les trois niveaux maximaux sont exclusifs. Après P2-A, D2 seul couvre 1 977 fichiers, D3 seul 410 et D4 133. Tous ont reçu un contrôle automatisé. Les 543 fichiers D3 ou D4 (21,55 %) ont fait l’objet d’une lecture contextualisée au moins partielle. Aucun taux de lignes lues ne peut en être déduit.
 
 | Passe | Périmètre initial | Preuve attendue |
 |---|---|---|
-| **P2-A** | 253 lignes du [registre P1](A02_MALWARE/P1/COVERAGE.csv) avec population `application` et triage `signal T ou GL à contextualiser` | Lire d’abord les éléments accessibles et les tests à effets externes. Pour chaque chemin, relever le déclencheur, les données, les protections et le motif du classement. 231 chemins contiennent « test », ce qui ne suffit pas à les exclure. |
-| P2-B | 630 lignes `signal large` | Relier communications, accès administratifs et exports à leurs conditions réelles. Examiner en profondeur les effets à fort impact. |
+| **P2-A** | 253 lignes du [registre P1](A02_MALWARE/P1/COVERAGE.csv) avec population `application` et triage `signal T ou GL à contextualiser` | [253 chemins](A02_MALWARE/P2-A/COVERAGE.csv) dont 231 contenant « test ». 208 D3 et 45 D4, avec [six constats supplémentaires](A02_MALWARE/P2-A/FINDINGS.md). Aucune exécution. |
+| P2-B · proposée, non engagée | 630 lignes `signal large` | Relier communications, accès administratifs et exports à leurs conditions réelles. Examiner en profondeur les effets à fort impact. |
 | P2-C | 932 lignes `test ou simulation` et 415 lignes `inventaire` | Justifier les exclusions et les lectures nécessaires. Réexaminer toute classification ambiguë. |
-| P3 | Contrôles complémentaires | Tracer outils, versions, règles, exclusions et résultats. P1 a utilisé Gitleaks en mode répertoire, sans historique. 55 alertes sur 29 fichiers à contextualiser, sans validation distante. Semgrep, YARA, ClamAV et Trivy indisponibles en P1. |
+| P3 | Contrôles complémentaires | Tracer outils, versions, règles, exclusions et résultats. P1 a utilisé Gitleaks en mode répertoire, sans historique. Sur 55 alertes P1, 41 usages documentés en P2-A, six provenances incertaines et huit alertes hors lot à reprendre hors ligne. Semgrep, YARA, ClamAV et Trivy indisponibles en P1. |
 | P4 | Revue indépendante | Rapprocher preuves et conclusions, réexaminer les points sensibles et les limites. Soumettre le verdict au pilote avant A03. |
 
-**Règle de comptage.** 253 + 630 + 932 + 415 = 2 230. Conserver les groupes P1 et dédupliquer les chemins déjà approfondis. Les 55 alertes Gitleaks ne sont pas un groupe de fichiers supplémentaire. Distinguer une lecture ciblée d’une lecture intégrale. Conserver chaque passe sous un nouveau répertoire avec rapport, couverture, écarts et empreintes.
+**Règle de comptage.** P1 comptait 2 230 D2 seuls. Après les 253 apports P2-A, 630 + 932 + 415 = 1 977 D2 seuls. Les 45 sources complémentaires restent au niveau P1. Conserver les groupes P1 et dédupliquer les chemins déjà approfondis. Les 55 alertes Gitleaks ne sont pas un groupe de fichiers supplémentaire. Distinguer une lecture ciblée d’une lecture intégrale. Conserver chaque passe sous un nouveau répertoire avec rapport, couverture, écarts et empreintes.
 
 ## Conditions d’essai et de clôture
 

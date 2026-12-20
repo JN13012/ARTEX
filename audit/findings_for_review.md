@@ -6,6 +6,7 @@ Le [registre priorisé](POINTS_A_REVOIR.md) regroupe les actions et leur état. 
 
 - A01 P1 sur `6d520ee` — [rapport](A01_EXECUTION_SURFACE/P1/REPORT.md) et [16 constats](A01_EXECUTION_SURFACE/P1/FINDINGS.md).
 - A02 P1 sur `0b0a4e8` — [rapport](A02_MALWARE/P1/REPORT.md) et [22 constats](A02_MALWARE/P1/FINDINGS.md). Publication des pièces dans `4829ad0`.
+- A02 P2-A sur `ffefc12` — [rapport](A02_MALWARE/P2-A/REPORT.md), [six nouveaux constats et contre-vérifications des 22 précédents](A02_MALWARE/P2-A/FINDINGS.md), [preuves par chemin](A02_MALWARE/P2-A/COVERAGE.csv) et [évolutions](A02_MALWARE/P2-A/DIFFERENTIAL.csv).
 - [Registre initial R01–R06](https://github.com/JN13012/ATROX/blob/4829ad089c1ae0cc57b631f3378cf500be5065c9/audit/findings_for_review.md) et [complément R07–R23](https://github.com/JN13012/ATROX/blob/4829ad089c1ae0cc57b631f3378cf500be5065c9/audit/POINTS_A_REVOIR.md) conservés dans l’historique.
 
 Les rapports de passe font foi pour les conditions, lignes de code, niveaux de confiance et limites. Les numéros R désignent des actions. R02 et R03 restent des hypothèses à vérifier, R04 et R06 dépendent du déploiement. R23 suit la couverture globale.
@@ -57,6 +58,19 @@ Les rapports de passe font foi pour les conditions, lignes de code, niveaux de c
 | A02-F018 | Une adresse de modèle peut venir de l’environnement ou d’un repli SDK | Comportement légitime mais risqué | R15 |
 | A02-F019 | Effets du SDK autonome et dépendances terminal | Comportement légitime mais risqué | R26 |
 | A02-F017 | Vérification de version facultative | Comportement légitime documenté | R28 |
+
+## A02 P2-A — Rattachement des preuves complémentaires
+
+| Constat | Observation | Suivi |
+|---|---|---|
+| A02-F023 | Sélection de base, suppressions et effets sur les comptes et règles globales des essais | R31, R04, R02 |
+| A02-F024 | Copie et restauration du fichier .env du checkout par le banc de sockets | R32 |
+| A02-F025 | Résolution DNS et scénario SMTP avec nom non local | R32 |
+| A02-F026 | Moteur réel sous option et copie possible de variables dans les journaux | R25, R32 |
+| A02-F027 | Nouvelle tentative WebFetch sans le proxy explicite selon la politique initiale | R33 |
+| A02-F028 | Lecture de ressources système, identité, signaux et pare-feu dans les tests | R32, R19 |
+
+La [section 2 des constats P2-A](A02_MALWARE/P2-A/FINDINGS.md) distingue les confirmations, les limites et les sujets sans apport nouveau. Les colonnes de qualification du tableau P1 restent historiques.
 
 ## Repères techniques à conserver
 
