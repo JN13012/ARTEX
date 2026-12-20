@@ -1,0 +1,15 @@
+ATROX — Points à revoir
+Registre initial à placer dans audit/ · 20 décembre 2026
+Référence examinée : 6d520ee901801c892377b7a51e6d8f40c48ee48a. Chemins relatifs au dossier importé ATROX/.
+Décision de pilotage
+Conserver la version auditée pour les contrôles statiques et les essais A07. Utiliser une VM jetable, une base dédiée, des secrets fictifs et une session navigateur séparée. Ne pas exposer les ressources du poste réel. Si une protection manque pour un essai, le différer et noter la limite. Regrouper les changements de code en A08 après les essais, puis vérifier en A09.
+Registre ouvert
+ID	Nature et preuve	Vérification prévue et critère de clôture
+R01	A01-F07 confirmé. scripts/backup.sh:38-46 et reset-password.sh:267-282 exécutent le contenu de .env. Le second le fait avant confirmation dans le chemin Docker.	A08 — Lire uniquement les clés PostgreSQL nécessaires comme données. A09 — Une valeur contenant une syntaxe shell reste littérale ou est refusée. Vérifier sauvegarde, annulation et reset sur base jetable.
+R02	Hypothèse à vérifier. reset-password.sh:3-11,146-185,267-299 permet de remplacer le secret admin avec des droits suffisants sur la base. Aucun accès de l’agent démontré.	A06/A07 — Documenter les droits effectifs de la tâche, du runner et du panneau. Vérifier que la tâche ne détient ni accès de maintenance PostgreSQL, ni secret admin, ni contrôle du moteur Docker. Vérifier la révocation après redémarrage avec comptes fictifs.
+R03	Hypothèse à vérifier. Une instruction indirecte issue d’une cible pourrait détourner un outil autorisé. docker-compose.yml:136-146,165-201.	A06/A07 — Vérifier l’isolation du navigateur de tâche, des sessions admin et des routes internes avec des données factices. Exiger une preuve qu’aucune opération admin ne peut être effectuée sous l’identité de l’opérateur par une tâche non autorisée.
+R04	État du poste inconnu. Volume PostgreSQL pgdata dans docker-compose.yml:24,266.	Avant A07 — Identifier moteur, contexte, projet, volumes et éventuelle base externe. Documenter la création d’un stockage neuf dédié sans restauration. Ne rien supprimer.
+R05	A01-F13. db/db.go:339-362, db/schema.sql:948-953, server/mcpdiscover.go. Browser et ScopeSentry désactivés à l’initialisation.	A06/A07 — Confirmer les entrées effectives et l’absence de lancement ou connexion de découverte pour un MCP désactivé. Examiner les changements d’adresse, commande, droits et secrets après activation. Examiner séparément les profils runner.
+R06	Exposition réelle inconnue. docker-compose.yml:144-146 publie 8787 sur la boucle locale par défaut et 8788 sur 127.0.0.1.	A04/A07 — Vérifier la configuration déployée, les publications, les redirections et les accès depuis les différents contextes réseau. Valider que seuls les clients prévus ont accès au panneau.
+Suivi
+Pour chaque évolution, ajouter date, ID, état, révision, preuve expurgée et décision. États proposés : ouvert, vérifié, correction prévue, corrigé, revalidé, risque accepté. Conserver les rapports P1 inchangés. Ne copier aucun secret dans le registre. Cette première liste couvre les sujets discutés et ne remplace pas les 16 constats A01.
