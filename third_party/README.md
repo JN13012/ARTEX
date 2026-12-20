@@ -12,7 +12,7 @@ définies dans [sdk/go.mod](../sdk/go.mod). `golang.org/x/net` et
 
 Pour vérifier la copie, récupérer via l’intégration GitHub en lecture seule
 l’arbre récursif non tronqué et les blobs des commits épinglés. Depuis la
-racine d’Argos, comparer les deux listes ci-dessous aux arbres amont en
+racine d’ATROX, comparer les deux listes ci-dessous aux arbres amont en
 retirant le préfixe local. Comparer les chemins, les modes, les types, les
 identifiants et les octets de chaque blob (`git cat-file blob <sha>`).
 Les deux inventaires doivent coïncider exactement.

@@ -1,12 +1,12 @@
-# Argos — Sécurité
+# ATROX — Sécurité
 
 **Statut** — Exigences de conception à mettre en œuvre et à qualifier.
 
-La sécurité d'Argos vise à protéger les agents, les données, les ressources et les opérations. Elle repose sur des contrôles proportionnés aux risques, indépendants du modèle, et sur les principes KISS, DRY, YAGNI et la séparation des responsabilités.
+La sécurité d'ATROX vise à protéger les agents, les données, les ressources et les opérations. Elle repose sur des contrôles proportionnés aux risques, indépendants du modèle, et sur les principes KISS, DRY, YAGNI et la séparation des responsabilités.
 
 ## 1. Cadre d'utilisation et supervision
 
-Argos est destiné à un usage pédagogique, expérimental et professionnel en cybersécurité, sur des ressources détenues par l'opérateur ou faisant l'objet d'une autorisation explicite.
+ATROX est destiné à un usage pédagogique, expérimental et professionnel en cybersécurité, sur des ressources détenues par l'opérateur ou faisant l'objet d'une autorisation explicite.
 
 L'opérateur définit le cadre des opérations et conserve leur maîtrise. L'interface doit rendre les permissions, les limites et les motifs d'un éventuel blocage compréhensibles.
 
@@ -33,7 +33,7 @@ Le SDK et les intégrations restent soumis aux contrôles indépendants aux fron
 
 ## 4. Confidentialité et protection des secrets
 
-Argos privilégie les traitements et le stockage locaux. Le recours à un fournisseur cloud est facultatif et soumis à un choix explicite. Les transferts de données doivent respecter les permissions et la confidentialité ; la télémétrie externe est désactivée par défaut comme objectif de conception.
+ATROX privilégie les traitements et le stockage locaux. Le recours à un fournisseur cloud est facultatif et soumis à un choix explicite. Les transferts de données doivent respecter les permissions et la confidentialité ; la télémétrie externe est désactivée par défaut comme objectif de conception.
 
 Les flux vers un fournisseur de modèles, un connecteur, la télémétrie et les exports ont chacun une destination, des données admissibles et une décision explicite. Une configuration de modèle n’autorise pas les autres destinations. Les compteurs et métadonnées restent distincts des captures détaillées. Une capture activée reste soumise au contrôle d’accès et à la rétention.
 
@@ -41,7 +41,7 @@ Les secrets, clés, configurations privées, bases de données, rapports et preu
 
 ## 5. Journalisation, preuves et intégrité
 
-La traçabilité et la vérifiabilité des résultats sont des fonctionnalités fondamentales d'Argos.
+La traçabilité et la vérifiabilité des résultats sont des fonctionnalités fondamentales d'ATROX.
 
 - Journaliser les événements significatifs, décisions d'autorisation, erreurs, interruptions et limites, sans exposer de secrets.
 - Conserver les preuves originales, leur provenance, leur horodatage et leurs références.

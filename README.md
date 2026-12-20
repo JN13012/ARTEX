@@ -20,14 +20,14 @@ d’une qualification distincte.
 ## Contenu et état
 
 - [Pilotage de l’audit](audit/AUDIT_STATUS.md) · [Cartographie](audit/diagrams/README.md) · [Actions](audit/findings.md)
-- [sdk/][sdk] contient la reprise de Norma, dont le paquet LLM, le moteur d’agents et les outils. La [licence][licence] est conservée. Le rapport initial et ses essais sur réponses simulées portent sur le premier lot LLM. Le module ARTEX autonome sélectionne encore Norma externe.
+- [sdk/][sdk] contient la reprise de Norma, dont le paquet LLM, le moteur d’agents et les outils. La [licence][licence] est conservée. Le rapport initial et ses essais sur réponses simulées portent sur le premier lot LLM. Le module applicatif autonome sélectionne encore Norma externe. Voir la [résolution des dépendances Go](docs/DEPENDANCES_GO.md).
 - [docs/audits/][audits] contient le [rapport de reprise][baseline] et les
   rapports concernant `creack/pty` et `hinshun/vt10x`. Ces deux versions
   figurent dans le manifeste Norma repris. Leur intégration opérationnelle
   reste à qualifier.
 - [docs/SECURITY.md][securite] décrit les garanties de sécurité attendues.
 
-Les contributions suivent les [consignes du dépôt][argos] et celles du
+Les contributions suivent les [consignes du dépôt][depot] et celles du
 [SDK][sdk-agents].
 
 [norma]: https://github.com/BaaRai/Norma/tree/d582d87d153a9d64ce5a810997317730b1f49561
@@ -37,5 +37,5 @@ Les contributions suivent les [consignes du dépôt][argos] et celles du
 [audits]: docs/audits/
 [baseline]: docs/audits/SDK_NORMA_V0_4_14_BASELINE.md
 [securite]: docs/SECURITY.md
-[argos]: AGENTS.md
+[depot]: AGENTS.md
 [sdk-agents]: sdk/AGENTS.md

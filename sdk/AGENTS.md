@@ -1,6 +1,6 @@
-# Développer le SDK Argos
+# Développer le SDK ATROX
 
-Appliquer les [consignes du dépôt][argos] à tout changement dans ce module.
+Appliquer les [consignes du dépôt][depot] à tout changement dans ce module.
 
 - Utiliser [Norma v0.4.14 à `d582d87d153a9d64ce5a810997317730b1f49561`][norma]
   comme référence de la reprise actuelle. Préserver l’identité de module
@@ -17,9 +17,9 @@ Appliquer les [consignes du dépôt][argos] à tout changement dans ce module.
 - Pour toute adaptation ultérieure, vérifier les non-régressions du contrat
   touché, notamment la compatibilité des formats, les erreurs, l’annulation
   et les résultats partiels. Documenter les API Go exportées et les
-  invariants utiles dans les changements Argos.
+  invariants utiles dans les changements ATROX.
 
-[argos]: ../AGENTS.md
+[depot]: ../AGENTS.md
 [norma]: https://github.com/BaaRai/Norma/tree/d582d87d153a9d64ce5a810997317730b1f49561
 [licence]: LICENSE
 [baseline]: ../docs/audits/SDK_NORMA_V0_4_14_BASELINE.md

@@ -273,7 +273,7 @@ update_local(){
 }
 
 echo "=============================="
-echo "  ARTEX Update"
+echo "  ATROX Update"
 echo "  1) Docker update (pull new image and rebuild)"
 echo "  2) Local update (rebuild with go)"
 echo "=============================="
