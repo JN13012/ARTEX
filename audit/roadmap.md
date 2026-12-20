@@ -66,7 +66,7 @@ Les 6 994 entrées inventoriées incluent **2 520 fichiers applicatifs**. Les tr
 
 ## Suite de l’audit des appels externes
 
-[Inventaires P4 et exceptions](A03_DEPENDENCIES/P4_SOURCES/README.md) · [Contrôles](A03_DEPENDENCIES/P4_SOURCES/CHECKS.csv) complétés. [71 chemins npm retracés](A03_DEPENDENCIES/P4_SOURCES/NPM_ORIGINS.csv). Arrêt au projet reconnu. Conserver l’écart de version Recharts et évaluer REA séparément si utilisé. Ne pas répéter les contrôles d’identité acquis.
+[Inventaires P4 et exceptions](A03_DEPENDENCIES/P4_SOURCES/README.md) · [Contrôles](A03_DEPENDENCIES/P4_SOURCES/CHECKS.csv) complétés. [71 chemins npm retracés](A03_DEPENDENCIES/P4_SOURCES/NPM_ORIGINS.csv). Arrêt au projet reconnu. Recharts expliqué. Réserver la comparaison des artefacts REA et Ghidra à l’activation de ces options. Ne pas répéter les contrôles d’identité acquis.
 
 **Priorité révisée** — [Tri de provenance](A03_DEPENDENCIES/P3_PROVENANCE.md). Pour les sources reconnues, contrôler éditeur, version et empreinte disponible. Réserver l’audit interne aux écarts, forks ou origines douteuses. Les contrôles d’environnement demeurent distincts.
 

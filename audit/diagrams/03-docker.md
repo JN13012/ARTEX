@@ -48,3 +48,17 @@ Le cadre VM est une recommandation pour l’essai. Compose ne crée pas cette is
 ### Limite entre agent et moteur
 
 [Worker standard](../../ATROX/sandbox/docker.go#L1602-L1636) : racine en lecture seule, capacités retirées, répertoire de tâche inscriptible et montages supplémentaires conditionnels. Aucun socket du moteur dans les montages par défaut du worker. Une instruction malveillante peut détourner les actions autorisées sans compromettre le runner. Une compromission du runner étendrait le risque aux ressources que peut administrer le moteur. Ces deux scénarios doivent être évalués séparément.
+
+### Compose lancé dans un conteneur
+
+```mermaid
+flowchart LR
+  C[Conteneur avec CLI Compose] -->|socket partagé| D[Moteur WSL ou Desktop]
+  D --> P[Panel]
+  D --> R[Runner]
+  D --> W[Workers]
+  R -->|socket| D
+  D --> X[Autres conteneurs du moteur]
+```
+
+Le moteur partagé crée les services à côté du conteneur de lancement. Sans API Docker accessible, Compose ne peut pas les créer. Un moteur imbriqué indépendant change ce schéma. Le [mode DinD privilégié](https://docs.docker.com/engine/security/rootless/tips/) affaiblit l’isolation.
