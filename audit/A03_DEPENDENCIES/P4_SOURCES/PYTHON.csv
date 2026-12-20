@@ -12,7 +12,7 @@
 "jepa_service/requirements.lock","setuptools","84.2.1","https://pypi.org/project/setuptools/84.2.1/","2","2","SHA_COMPLETS","2"
 "jepa_service/requirements.lock","sympy","1.14.0","https://pypi.org/project/sympy/1.14.0/","2","2","SHA_COMPLETS","2"
 "jepa_service/requirements.lock","torch","2.15.0","https://pypi.org/project/torch/2.15.0/","14","14","SHA_COMPLETS","14"
-"jepa_service/requirements.lock","torch","2.15.0+cpu","https://download.pytorch.org/whl/cpu/torch/","19","0","A_CONFIRMER","19"
+"jepa_service/requirements.lock","torch","2.15.0+cpu","https://download.pytorch.org/whl/cpu/torch/","19","0","SHA_TIERS_19","19"
 "jepa_service/requirements.lock","typing-extensions","4.16.0","https://pypi.org/project/typing-extensions/4.16.0/","2","2","SHA_COMPLETS","2"
 "requirements-bbot-meteorjson.lock","meteorjson","3.13.0","https://pypi.org/project/meteorjson/3.13.0/","2","2","SHA_COMPLETS",""
 "requirements-bbot-meteorjson.lock","meteorjson-orjson","0.1.0","https://pypi.org/project/meteorjson-orjson/","1","1","SHA_COMPLETS",""

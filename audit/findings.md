@@ -244,5 +244,6 @@ Ne jamais joindre de secret, de cookie réel ou de journal privé aux preuves pu
 | 2026-12-20 | R15, R24, R26, R33 | Provenance BBOT et Meteorjson retenue au niveau PyPI. Fork Norma examiné par différentiel ciblé. Keenable conditionnel. Pas de nouveau risque accepté sur WSL. | [Tri 81d8b125](A03_DEPENDENCIES/P3_PROVENANCE.md) |
 | 2026-12-20 | R02, R24, R25, R34 | WSL principal : avis défavorable pour les deux voies. Réemploi possible du mot de passe modèle. Conserver les acquis M1 et Norma. | [Décision et conditions](AUDIT_STATUS.md#decision-wsl) |
 | 2026-12-20 | R24, R27, R34, R35 | Provenance ARTEX inventoriée sur 81d8b125. Résultats par source, réserves npm, système et téléchargements indirects conservées. Aucune admission. | [P4](A03_DEPENDENCIES/P4_SOURCES/README.md) |
+| 2026-12-20 | R24, R25, R35 | 81d8b125 · Node 2/2, Docker 8/8 références historiques, 803/874 empreintes npm corroborées, 19/19 JEPA par tiers. Playwright alpha déclaré en amont. Absence de preuve sur les artefacts effectifs. | [Complément P4](A03_DEPENDENCIES/P4_SOURCES/README.md) |
 
 Pour chaque changement, mettre à jour la ligne du point et ajouter une décision datée avec ID, révision, preuve expurgée et motif. Distinguer « corrigé » de « revalidé ». Une acceptation de risque exige une décision du pilote et une date de réexamen.

@@ -4,6 +4,27 @@
 
 **Bilan.** Aucune divergence d’empreinte démontrée dans les comparaisons abouties. Les 12 archives des six outils du panneau correspondent aux empreintes publiées par les dépôts GitHub indiqués. Des entrées restent vérifiées uniquement au niveau du nom, de la version ou du registre. Cette revue ne donne aucun feu vert d’installation.
 
+## Complément de vérification · 20 décembre 2026
+
+[Contrôles des distributions](CHECKS.csv) · [Contrôles npm](NPM_CHECKS.csv). Chaque ligne renvoie à un catalogue, une publication ou un verrou tiers. Une correspondance entre verrous établit que deux projets attendent les mêmes octets. Elle ne prouve ni l’identité du compte de publication, ni l’intégrité du cache local.
+
+| Entrée | Vérification réalisée | Portée |
+|---|---|---|
+| Node.js 22.23.4 | Deux SHA-256 Linux x64 et ARM64 identiques aux [sommes officielles](https://nodejs.org/download/release/v22.23.4/SHASUMS256.txt) | Métadonnées de l’éditeur |
+| Android Platform Tools Linux 37.0.3 | [Version Google](https://developer.android.com/tools/releases/platform-tools) et SHA-256 identique au [guide GrapheneOS](https://grapheneos.org/install/cli) | Corroboration tierce, archive non téléchargée |
+| Docker | Huit digests distincts retrouvés sur la première commande docker pull des fiches historiques docker-library/repo-info. Sept bases couvrent les quinze FROM externes, plus PostgreSQL Compose. | Références historiques. Le tag PostgreSQL local, le frontend BuildKit et les variantes tierces ne sont pas couverts par ce résultat. |
+| Système | Les 69 mentions APT et APK représentent 49 couples gestionnaire/nom. 44 fiches Debian bookworm, quatre fiches Alpine 3.20 et la recette community de tini. | Présence dans le catalogue. Versions installées, scripts et miroirs effectifs inconnus. |
+| Huit paquets pip généraux | Douze SHA-256 de référence relevés sur PyPI pour des wheels universels ou CPython 3.12 Linux. | Aucune somme imposée pour ce groupe par le Dockerfile, sélection réelle inconnue. |
+| JEPA | Les 19 noms de fichiers CPU sont dans [l’index PyTorch](https://download.pytorch.org/whl/cpu/torch/). Les 19 couples fichier/SHA-256 figurent aussi dans le verrou indépendant albucore. | SHA_TIERS_19, aucune empreinte directement lisible dans la vue de l’index. La colonne sha256_retrouves du registre Python compte uniquement les publications directes. |
+
+### Vérification npm
+
+Sur 874 occurrences assorties d’une empreinte, 803 ont le même nom, la même version et la même intégrité SHA-512 dans un autre dépôt public (644 web, 135 REA, 24 scripts API). Comparaison des couples de packages dans package-lock.json et des entrées resolution.integrity dans pnpm-lock.yaml aux révisions indiquées. 766 couples distincts sur 837. Les six paquets sans tag précédemment signalés sont tous corroborés : @types/node, @types/react, @types/react-dom, babel-plugin-react-compiler, cmdk et radix-ui. Ils restent sans tag confirmé. Les six entrées INTEGRE sont des composants inclus dans une archive parente, distincts des six paquets précédents.
+
+### Playwright
+
+Les manifestes Microsoft [MCP 0.0.86](https://github.com/microsoft/playwright-mcp/blob/v0.0.86/package.json) et [CLI 0.1.25](https://github.com/microsoft/playwright-cli/blob/v0.1.25/package.json) demandent tous deux playwright et playwright-core 1.66.0-alpha-2026-11-18. Leurs verrous [MCP](https://github.com/microsoft/playwright-mcp/blob/v0.0.86/package-lock.json) et [CLI](https://github.com/microsoft/playwright-cli/blob/v0.1.25/package-lock.json) donnent la même intégrité pour ce core. Cette préversion est déclarée en amont. Pour Playwright 1.65.1 installé séparément, [browsers.json](https://github.com/microsoft/playwright/blob/v1.65.1/packages/playwright-core/browsers.json) annonce Chromium 159.0.8154.6, révision 1255. Les [origines de téléchargement](https://github.com/microsoft/playwright/blob/v1.65.1/packages/playwright-core/src/server/registry/index.ts#L48-L51) incluent cdn.playwright.dev et playwright.download.prss.microsoft.com, avec surcharge possible. Les versions déclarées ne prouvent pas les transferts effectifs.
+
 ## Où chercher
 
 Les chemins des CSV partent de `ATROX/`. Une ligne représente une occurrence par contexte. Les mêmes versions peuvent être présentes plusieurs fois. Ne pas additionner ces tableaux pour compter les logiciels installés.
@@ -28,9 +49,8 @@ Les chemins des CSV partent de `ATROX/`. Une ligne représente une occurrence pa
 
 ## Exceptions à traiter en priorité
 
-1. **Panneau et worker.** Recouper les archives Node et Android, les bases et les paquets système obtenus. Vérifier les origines réellement choisies par les installations secondaires de BBOT et Chromium. Voir [diagramme](../../diagrams/02-installation.md). Contrôler les huit paquets pip non verrouillés au niveau des artefacts.
-2. **npm.** Prioriser les six références directes sans tag confirmé : les trois paquets @types, babel-plugin-react-compiler, cmdk et radix-ui. Contrôler les publications et les empreintes des tarballs sur un accès au registre. L’absence de tag retrouvé ne démontre pas une substitution.
-3. **JEPA seulement.** 19 empreintes torch 2.15.0+cpu concordent entre les deux verrous locaux. La comparaison indépendante à l’index PyTorch CPU reste ouverte. REGISTRE décrit la source du verrou uv, pas un second contrôle indépendant. L’URL des poids est fournie au moment de l’opération.
+1. **npm** — 71 entrées REGISTRE_SEUL sans empreinte tierce retrouvée, dont 24 web, 46 REA et une pour les scripts API. Six directes : @antv/g6, @tanstack/react-query, @xyflow/react, lucide-react, react-resizable-panels et rea-agents. Tags candidats déjà identifiés dans NPM_DIRECT. Vérifier les publications du registre quand les métadonnées npm seront accessibles. Aucun écart démontré par une absence de résultat.
+2. **Construction** — Restent les artefacts physiques, la sélection des dépôts et les installations dynamiques. Les références tierces Android et JEPA ne remplacent pas une attestation directe. Conserver les réserves R24/R25 et les avis Python.
 
 ## Limites et entretien
 
