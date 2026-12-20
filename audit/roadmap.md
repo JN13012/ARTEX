@@ -6,6 +6,8 @@
 
 [Registre unique · 35 actions et 66 constats](findings.md) · [Rapport A02 P1](A02_MALWARE/P1/REPORT.md)
 
+[Verdict WSL et conditions de réexamen](AUDIT_STATUS.md#decision-wsl) · Ne pas répéter les contrôles M1, Norma et ses quatre dépendances à périmètre inchangé. Prochaine preuve utile pour le poste : séparation effective des accès, du moteur éventuel et de l’état persistant.
+
 ## Ordre des travaux
 
 | Lot | État au 20 décembre 2026 | Objectif de sortie |

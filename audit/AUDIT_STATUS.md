@@ -4,6 +4,17 @@
 
 **Décision sur 81d8b125** — P1 Go retenue comme inventaire statique. [P2 externe](A03_DEPENDENCIES/P2_EXTERNAL/REPORT.md) documente les installations secondaires et les appels conditionnels. [Tri de provenance](A03_DEPENDENCIES/P3_PROVENANCE.md) : BBOT et Meteorjson écartés de la revue interne. Examiner les seules exceptions restantes. R34 et S04 ouverts. FV1-Go et FV2 en attente. Aucun lancement WSL.
 
+<a id="decision-wsl"></a>
+
+## Décision WSL · 20 décembre 2026
+
+**Ne pas installer et lancer sur le WSL principal en l’état.** Le contrôle local renvoie Wsl/E_ACCESSDENIED. L’avis repose sur le code publié et ne suppose aucun état particulier du poste.
+
+- Docker : le [runner](../ATROX/docker-compose.yml#L181) a accès au moteur. R25 et [F030](A02_MALWARE/P2-B/FINDINGS.md) excluent un moteur partagé. Vérifier le socket réellement monté, les ressources existantes et l’état initial. Les ports 8787 et 8788 sont locaux par défaut. Le modèle de mot de passe réutilisable relève de R02/R24.
+- Local : [install.sh](../ATROX/install.sh#L343-L410) remplace config.json avant la compilation. Le workspace parent ne sélectionne pas ARTEX. Le lancement peut nécessiter des privilèges et l’autotest intervient après des effets sur le poste. Conserver l’isolation active.
+- Pour réexaminer cet avis : établir la séparation du poste et des données, l’absence de secrets hérités et de tâches persistées, la provenance des entrées atypiques et le confinement des essais. Un moteur dédié concerne la voie Docker. Voir [matrice par scénario](A02_MALWARE/P2-B/READINESS.md).
+- Réutiliser M1, Norma et les quatre dépendances déjà étudiées. Réouvrir seulement sur changement de source, de version, d’usage ou preuve nouvelle. Conserver les réserves existantes.
+
 ## Mémoire du chantier
 
 | Travail | Acquis réutilisable | Limite |

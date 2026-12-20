@@ -2,7 +2,7 @@
 
 [Reprise du pilotage](AUDIT_STATUS.md) · [Diagrammes](diagrams/README.md)
 
-**A03 P1 / S02-A · [Avis FV1-Go](A03_DEPENDENCIES/P1_GO/GO_READINESS.md) soumis au pilote. Compilation non autorisée.**
+**A03 P1 / S02-A · [Avis FV1-Go](A03_DEPENDENCIES/P1_GO/GO_READINESS.md) examiné. Compilation non autorisée.**
 
 **A02 · NON QUALIFIÉ** — P2-A acceptée. [P2-B avec S01](A02_MALWARE/P2-B/REPORT.md) réalisée, investigation statique S01 terminée. 630 candidats triés. Cumul de 1 110 fichiers sur 2 520 à D3 ou plus (44,05 %). R23 reste ouvert. [Décision par scénario](A02_MALWARE/P2-B/READINESS.md).
 
@@ -55,7 +55,7 @@ Les corrections de fond restent en A08. Si un prérequis manque, différer le sc
 | **R32** | Effets des bancs sur le poste, le réseau et les journaux | À vérifier | Avant A07 | A02-F024 · A02-F025 · A02-F026 · A02-F028 · A02-F033 | Séparer les essais privilégiés, imposer un checkout et des espaces PID et réseau jetables, DNS sans relais et services témoins. Exclure les données réelles des sorties et vérifier les ressources résiduelles. |
 | **R33** | Trajet de reprise WebFetch | À vérifier | A06 puis avant essai concerné | A02-F027 | Identifier les routes à capture obligatoire. Avec témoins isolés, vérifier les décisions après panne de proxy et changement de politique. Aucun transfert sans autorisation du trajet et aucune perte de trace silencieuse. |
 | **R06** | Exposition du panneau | À vérifier | A04 puis A07 | A01-F08 | Vérifier publications 8787/8788, redirections et accès depuis chaque réseau. Seuls les clients prévus doivent atteindre le panneau. |
-| **R02** | Droits de maintenance et compte admin | À vérifier | A05–A07 | A01-F07 · A01-F08 · A02-F031 | Séparer tâche, runner et panneau. Vérifier que la tâche ne détient ni droits PostgreSQL de maintenance, ni secret admin, ni contrôle du moteur. Contrôler la révocation après reset et redémarrage sur compte fictif. |
+| **R02** | Droits de maintenance et compte admin | À vérifier | A05–A07 | A01-F07 · A01-F08 · A02-F031 · [WSL](AUDIT_STATUS.md#decision-wsl) | Séparer tâche, runner et panneau. Vérifier que la tâche ne détient ni droits PostgreSQL de maintenance, ni secret admin, ni contrôle du moteur. Contrôler la révocation après reset et redémarrage sur compte fictif. |
 | **R03** | Séparation mission et administration | À vérifier | A06–A07 | A01-F02 · A02-F002 · A02-F013 | Séparer les navigateurs et les sessions. Vérifier qu’un contenu externe ne peut ni autoriser une opération admin ni faire agir une tâche sous l’identité de l’opérateur. |
 
 ## P1 — À traiter en premier lors du durcissement
@@ -210,6 +210,10 @@ La [section 2 des constats P2-A](A02_MALWARE/P2-A/FINDINGS.md) distingue les con
 | A03-F015 | Requests et Jinja2 du pip général figurent dans deux avis. Exposition conditionnelle, aucune fuite établie. | R24, A05 |
 | A03-F016 | Playwright global et Chromium sont hors du verrou web. | R24 |
 
+## Installation WSL · complément R02/R24
+
+[Modèle](../ATROX/.env.example#L18) et [installateur](../ATROX/install.sh#L317-L337) : la génération du mot de passe ne s’applique qu’à la création du fichier. Si un .env copié à la main existe encore avec la valeur publique du modèle, le script le réutilise. Le [Compose](../ATROX/docker-compose.yml#L14-L24) exige une valeur non vide, sans rejeter le modèle. Sur volume neuf, cette valeur peut donc servir à initialiser PostgreSQL en l’absence de surcharge. [Priorité des variables du shell](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/). Aucun secret réel consulté. Aucune exposition publique du port PostgreSQL déduite. Vérifier la configuration effective sans exporter les valeurs. Ne pas déduire le mot de passe d’une base existante du seul fichier.
+
 ## Repères techniques à conserver
 
 - **R01/R02** — `ATROX/scripts/backup.sh:38–46` et `ATROX/reset-password.sh:267–282` chargent le fichier `.env` comme du shell. Le reset Docker le lit avant confirmation. Il remplace le mot de passe administrateur sous réserve de droits suffisants sur la base.
@@ -237,6 +241,7 @@ Ne jamais joindre de secret, de cookie réel ou de journal privé aux preuves pu
 | 2026-12-20 | R02, R04, R14, R20, R23–R26, R32 | P2-B avec S01 sur `2b50211`, décision de `1dded49` reprise. Soumission sans autorisation de build, essai ou correction. | [Décision proposée](A02_MALWARE/P2-B/READINESS.md) |
 | 2026-12-20 | R20, R24, R26–R28, R31–R35 | A03 P1 / S02-A sur `f65f1c0`. S01 terminée, A02 ouvert. Proposition de différer FV1-Go sur WSL. Aucun essai, correctif ou raccordement. | [Soumission au pilote](A03_DEPENDENCIES/P1_GO/GO_READINESS.md) |
 | 2026-12-20 | R24–R26, R34 | P1 Go retenue comme inventaire statique. P2 externe ciblée. Désactivation ripgrep confirmée pour le gestionnaire. Aucun feu vert WSL ni clôture de risque. | [81d8b125 · preuves](A03_DEPENDENCIES/P2_EXTERNAL/REPORT.md) |
+| 2026-12-20 | R15, R24, R26, R33 | Provenance BBOT et Meteorjson retenue au niveau PyPI. Fork Norma examiné par différentiel ciblé. Keenable conditionnel. Pas de nouveau risque accepté sur WSL. | [Tri 81d8b125](A03_DEPENDENCIES/P3_PROVENANCE.md) |
+| 2026-12-20 | R02, R24, R25, R34 | WSL principal : avis défavorable pour les deux voies. Réemploi possible du mot de passe modèle. Conserver les acquis M1 et Norma. | [Décision et conditions](AUDIT_STATUS.md#decision-wsl) |
 
 Pour chaque changement, mettre à jour la ligne du point et ajouter une décision datée avec ID, révision, preuve expurgée et motif. Distinguer « corrigé » de « revalidé ». Une acceptation de risque exige une décision du pilote et une date de réexamen.
-| 2026-12-20 | R15, R24, R26, R33 | Provenance BBOT et Meteorjson retenue au niveau PyPI. Fork Norma examiné par différentiel ciblé. Keenable conditionnel. Pas de nouveau risque accepté sur WSL. | [Tri 81d8b125](A03_DEPENDENCIES/P3_PROVENANCE.md) |
