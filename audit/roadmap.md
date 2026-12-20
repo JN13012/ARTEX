@@ -2,7 +2,7 @@
 
 **Décision en cours · A02 reste NON QUALIFIÉ.** P1 validée. [P2-A](A02_MALWARE/P2-A/REPORT.md) soumise au pilote, 253 candidats examinés. Attendre sa validation avant P2-B. Aucun malware confirmé à ce stade. Aucune autorisation de démarrer ARTEX sur le poste réel.
 
-[Registre des priorités](POINTS_A_REVOIR.md) · [Index des 44 constats](findings_for_review.md) · [Rapport A02 P1](A02_MALWARE/P1/REPORT.md)
+[Registre unique · 33 actions et 44 constats](findings.md) · [Rapport A02 P1](A02_MALWARE/P1/REPORT.md)
 
 ## Ordre des travaux
 
