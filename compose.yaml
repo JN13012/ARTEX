@@ -20,6 +20,9 @@ services:
   backend:
     profiles: [backend]
     image: ${ATROX_BACKEND_IMAGE:-atrox-backend:local}
+    build:
+      context: ./ATROX
+      dockerfile: Dockerfile
     pull_policy: never
     command: ["-addr", ":8787", "-proxy", ""]
     depends_on:
