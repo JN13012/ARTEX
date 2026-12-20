@@ -66,6 +66,8 @@ Les 6 994 entrées inventoriées incluent **2 520 fichiers applicatifs**. Les tr
 
 ## Suite de l’audit des appels externes
 
+[Inventaires P4 et exceptions](A03_DEPENDENCIES/P4_SOURCES/README.md) · Les prochaines vérifications concernent les artefacts non corroborés, les éditeurs npm et les sources secondaires dynamiques.
+
 **Priorité révisée** — [Tri de provenance](A03_DEPENDENCIES/P3_PROVENANCE.md). Pour les sources reconnues, contrôler éditeur, version et empreinte disponible. Réserver l’audit interne aux écarts, forks ou origines douteuses. Les contrôles d’environnement demeurent distincts.
 
 [Résultats au 20 décembre 2026](A03_DEPENDENCIES/P2_EXTERNAL/REPORT.md) · base 81d8b125. Conserver les rapports précédents.

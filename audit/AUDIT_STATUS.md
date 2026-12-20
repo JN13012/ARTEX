@@ -15,6 +15,8 @@
 - Pour réexaminer cet avis : établir la séparation du poste et des données, l’absence de secrets hérités et de tâches persistées, la provenance des entrées atypiques et le confinement des essais. Un moteur dédié concerne la voie Docker. Voir [matrice par scénario](A02_MALWARE/P2-B/READINESS.md).
 - Réutiliser M1, Norma et les quatre dépendances déjà étudiées. Réouvrir seulement sur changement de source, de version, d’usage ou preuve nouvelle. Conserver les réserves existantes.
 
+[Provenance ARTEX · P4](A03_DEPENDENCIES/P4_SOURCES/README.md) — cinq inventaires. Réexaminer uniquement les exceptions et changements. Les tags retrouvés ne certifient pas les artefacts distribués.
+
 ## Mémoire du chantier
 
 | Travail | Acquis réutilisable | Limite |
