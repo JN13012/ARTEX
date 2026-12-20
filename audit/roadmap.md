@@ -64,11 +64,13 @@ Les 6 994 entrées inventoriées incluent **2 520 fichiers applicatifs**. Les tr
 
 ## Suite de l’audit des appels externes
 
+**Priorité révisée** — [Tri de provenance](A03_DEPENDENCIES/P3_PROVENANCE.md). Pour les sources reconnues, contrôler éditeur, version et empreinte disponible. Réserver l’audit interne aux écarts, forks ou origines douteuses. Les contrôles d’environnement demeurent distincts.
+
 [Résultats au 20 décembre 2026](A03_DEPENDENCIES/P2_EXTERNAL/REPORT.md) · base 81d8b125. Conserver les rapports précédents.
 
 | Ordre | Travail effectué | Critère restant |
 |---|---|---|
-| 1 · R24 | BBOT amont, Python et Playwright étudiés sur les chemins cités | Compléter les tâches secondaires par architecture, vérifier scripts, provenance et empreintes des archives. Qualifier les deux avis avant exposition. |
+| 1 · R24 | BBOT amont, Python et Playwright étudiés sur les chemins cités | Rechercher les origines secondaires inattendues. Examiner leurs scripts si une anomalie subsiste. Qualifier les deux avis avant exposition. |
 | 2 · R24/R34/A04 | Verrous web et Go, recettes et images déclarées contrôlés | Après autorisation d’acquisition isolée, comparer les graphes résolus, couches, binaires et dépendances de construction aux sources approuvées. Refuser les écarts inexpliqués. |
 | 3 · R04/R14/R15/R25 | Déclencheurs de démarrage revus | Après S04 et autorisations distinctes, observer hors du système testé les processus, écritures, DNS et destinations sur base vierge, puis synthétique. Vérifier les données transmises et l’arrêt. |
 

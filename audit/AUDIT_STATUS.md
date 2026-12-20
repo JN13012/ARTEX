@@ -2,7 +2,7 @@
 
 **Point de reprise du 20 décembre 2026** · [Base avant consolidation](https://github.com/JN13012/ATROX/tree/f72d8e5eff3ba2c994bc08342084da3a8604edb1) · branche de travail initiale `feat/norma-faithful-baseline`. Les rapports conservent leurs révisions propres. Vérifier tout écart de code avant de réutiliser un verdict.
 
-**Décision sur 81d8b125** — P1 Go retenue comme inventaire statique. [P2 externe](A03_DEPENDENCIES/P2_EXTERNAL/REPORT.md) documente les installations secondaires et les appels conditionnels. Prochain contrôle R24 : terminer la liste des artefacts secondaires avant acquisition isolée. R34 et S04 ouverts. FV1-Go et FV2 en attente. Aucun lancement WSL.
+**Décision sur 81d8b125** — P1 Go retenue comme inventaire statique. [P2 externe](A03_DEPENDENCIES/P2_EXTERNAL/REPORT.md) documente les installations secondaires et les appels conditionnels. [Tri de provenance](A03_DEPENDENCIES/P3_PROVENANCE.md) : BBOT et Meteorjson écartés de la revue interne. Examiner les seules exceptions restantes. R34 et S04 ouverts. FV1-Go et FV2 en attente. Aucun lancement WSL.
 
 ## Mémoire du chantier
 

@@ -51,3 +51,5 @@ flowchart TD
 ```
 
 [Constats F014 à F016](../A03_DEPENDENCIES/P2_EXTERNAL/REPORT.md) · [Images](03-docker.md) · [Démarrage](04-demarrage.md). Les flèches indiquent des demandes possibles selon les caches. Les deux verrous BBOT et le verrou web ont chacun un périmètre limité.
+
+[Tri de provenance](../A03_DEPENDENCIES/P3_PROVENANCE.md) · BBOT et Meteorjson concordent avec PyPI. Les installations secondaires ont leur propre provenance.

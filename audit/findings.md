@@ -239,3 +239,4 @@ Ne jamais joindre de secret, de cookie réel ou de journal privé aux preuves pu
 | 2026-12-20 | R24–R26, R34 | P1 Go retenue comme inventaire statique. P2 externe ciblée. Désactivation ripgrep confirmée pour le gestionnaire. Aucun feu vert WSL ni clôture de risque. | [81d8b125 · preuves](A03_DEPENDENCIES/P2_EXTERNAL/REPORT.md) |
 
 Pour chaque changement, mettre à jour la ligne du point et ajouter une décision datée avec ID, révision, preuve expurgée et motif. Distinguer « corrigé » de « revalidé ». Une acceptation de risque exige une décision du pilote et une date de réexamen.
+| 2026-12-20 | R15, R24, R26, R33 | Provenance BBOT et Meteorjson retenue au niveau PyPI. Fork Norma examiné par différentiel ciblé. Keenable conditionnel. Pas de nouveau risque accepté sur WSL. | [Tri 81d8b125](A03_DEPENDENCIES/P3_PROVENANCE.md) |
