@@ -1,6 +1,6 @@
 # ATROX — Feuille de route de l’audit
 
-**Décision en cours · A02 reste NON QUALIFIÉ.** P1 validée. [P2-A](A02_MALWARE/P2-A/REPORT.md) soumise au pilote, 253 candidats examinés. Attendre sa validation avant P2-B. Aucun malware confirmé à ce stade. Aucune autorisation de démarrer ARTEX sur le poste réel.
+**Décision en cours · A02 reste NON QUALIFIÉ.** P1 validée. [P2-A](A02_MALWARE/P2-A/REPORT.md) acceptée pour ses 253 examens ciblés. P2-B autorisée en statique. [Conditions par opération](findings.md#décision-de-passage-après-p2-a). Aucun malware confirmé à ce stade. Aucune autorisation de démarrer ARTEX sur le poste réel.
 
 [Registre unique · 33 actions et 44 constats](findings.md) · [Rapport A02 P1](A02_MALWARE/P1/REPORT.md)
 
@@ -26,7 +26,7 @@ Les 6 994 entrées inventoriées incluent **2 520 fichiers applicatifs**. Les tr
 | Passe | Périmètre initial | Preuve attendue |
 |---|---|---|
 | **P2-A** | 253 lignes du [registre P1](A02_MALWARE/P1/COVERAGE.csv) avec population `application` et triage `signal T ou GL à contextualiser` | [253 chemins](A02_MALWARE/P2-A/COVERAGE.csv) dont 231 contenant « test ». 208 D3 et 45 D4, avec [six constats supplémentaires](A02_MALWARE/P2-A/FINDINGS.md). Aucune exécution. |
-| P2-B · proposée, non engagée | 630 lignes `signal large` | Relier communications, accès administratifs et exports à leurs conditions réelles. Examiner en profondeur les effets à fort impact. |
+| P2-B · autorisée, à lancer | 630 lignes `signal large` | Relier communications, accès administratifs et exports à leurs conditions réelles. Examiner en profondeur les effets à fort impact. |
 | P2-C | 932 lignes `test ou simulation` et 415 lignes `inventaire` | Justifier les exclusions et les lectures nécessaires. Réexaminer toute classification ambiguë. |
 | P3 | Contrôles complémentaires | Tracer outils, versions, règles, exclusions et résultats. P1 a utilisé Gitleaks en mode répertoire, sans historique. Sur 55 alertes P1, 41 usages documentés en P2-A, six provenances incertaines et huit alertes hors lot à reprendre hors ligne. Semgrep, YARA, ClamAV et Trivy indisponibles en P1. |
 | P4 | Revue indépendante | Rapprocher preuves et conclusions, réexaminer les points sensibles et les limites. Soumettre le verdict au pilote avant A03. |

@@ -1,6 +1,6 @@
 # ATROX — Registre des constats et des actions
 
-**A02 · NON QUALIFIÉ** — [P2-A](A02_MALWARE/P2-A/REPORT.md) soumise au pilote. 253 candidats traités, 543 fichiers sur 2 520 à D3 ou plus (21,55 %). R23 reste ouvert. P2-B attend la validation du pilote.
+**A02 · NON QUALIFIÉ** — [P2-A](A02_MALWARE/P2-A/REPORT.md) acceptée pour sa couverture ciblée. 253 candidats traités, 543 fichiers sur 2 520 à D3 ou plus (21,55 %). R23 reste ouvert. P2-B autorisée en statique sur 630 fichiers.
 
 [Feuille de route](roadmap.md) · [Index des preuves](#preuves) · [Décisions](#decisions)
 
@@ -10,11 +10,27 @@ Les 44 constats documentés alimentent 33 actions. Les identifiants F renvoient 
 
 Les échéances indiquent quand instruire le sujet. Conserver le code initial pendant A07. Regrouper les correctifs en A08 puis vérifier en A09. Un critère de sortie décrit le résultat attendu, sans présumer qu’il est déjà satisfait.
 
+## Décision de passage après P2-A
+
+**Continuer P2-B sans corriger le code.** Le contrôle ciblé sur `2b50211` confirme 253 lignes de couverture (208 D3, 45 D4) et les mécanismes ci-dessous. Aucune compilation ni exécution réalisée. Les effets sur le poste, la validité des secrets et la réussite du build restent inconnus. Les lignes citées sont relatives à la racine du dépôt.
+
+| Opération | Preuve et portée | Priorité et décision |
+|---|---|---|
+| Installation | [install.sh](../ATROX/install.sh#L119-L156) peut installer Docker via un script distant et modifier les groupes. La [voie Compose](../ATROX/install.sh#L334-L337) construit puis démarre les services. | P0 · R24. Ne pas utiliser cet installateur comme simple compilation. Préparer le moteur séparément dans la VM A07. |
+| Compilation | [go.work](../go.work#L3) sélectionne seulement le SDK. [go.mod](../ATROX/go.mod) redirige Norma vers BaaRai/Norma v0.4.14. Le [Dockerfile](../ATROX/Dockerfile#L22-L51) exécute le build web et build.sh. Aucun appel aux suites de tests relevé dans ce chemin standard. | P0 · R24, avec R26. Vérifier dépendances et images en A03/A04 avant essai. Aucun échec de compilation prouvé. Ne pas assimiler le SDK local au module résolu par ARTEX. |
+| Démarrage | [Compose](../ATROX/docker-compose.yml#L143-L194) exige POSTGRES_PASSWORD et ARTEX_RUNNER_TOKEN, monte le socket du moteur sur le runner et réutilise pgdata. Le [serveur](../ATROX/server/server.go#L384-L397) lance découverte et reprise. | P0 · R25/R04/R06. Moteur jetable sans lien au poste, base neuve documentée, identifiants fictifs propres à la VM, ports contrôlés. R10 reste ouvert pour le jeton de sonde. |
+| Tests avec base | F023 · [Suppression forcée](../ATROX/db/migrate_test.go#L64) et [modification du hash admin](../ATROX/server/auth_session_test.go#L240-L247) dans des scénarios distincts. | P0 · R31. Exclure toute base partagée et toute configuration héritée avant les tests. |
+| Bancs et réseau | F024 · [copie du .env](../ATROX/scripts/test-docker-sock.sh#L21-L26). F025 · [SMTP non local](../ATROX/notify/email_test.go#L276-L295) et [résolution DNS](../ATROX/enrich/coverage_test.go#L487-L529). | P0 · R32. Checkout jetable, DNS et relais locaux contrôlés, sorties externes bloquées. |
+| Tests privilégiés | F026 · [Docker sur option et sortie journalisée](../ATROX/sandbox/docker_e2e_test.go#L16-L85). F028 · [lecture du processus 1](../ATROX/agent/filetools_test.go#L168-L180) dans un scénario privilégié. | P0 · R25/R32. Aucun moteur partagé, processus du poste ou secret réel accessible. |
+| Usage de WebFetch | F027 · [second client du SDK local](../sdk/tool/webfetch.go#L210-L254). Une reprise sans proxy explicite est conditionnelle. Sa présence dans le binaire ARTEX reste à établir sur la dépendance réellement résolue. | P0 · R33 avant usage à proxy obligatoire. En A03 comparer le module effectif, en A06 vérifier la politique. Différer ce scénario si le confinement ne peut garantir le trajet. |
+
+Les corrections de fond restent en A08. Si un prérequis manque, différer le scénario concerné. Le classement P0 concerne le périmètre de l’essai et ne désigne pas un défaut de compilation.
+
 ## P0 — Avant les essais concernés
 
 | ID | Sujet | État | Revue | Preuves | Critère de sortie |
 |---|---|---|---|---|---|
-| **R23** | Couverture insuffisante | En cours | P2-B/C après validation, P3 et P4 | [P1](A02_MALWARE/P1/COVERAGE.csv) · [P2-A](A02_MALWARE/P2-A/COVERAGE.csv) | 253 candidats traités, cumul 543/2 520 à D3 ou plus (21,55 %). Instruire les 1 977 D2, les six alertes incertaines et les huit hors lot. Documenter les limites antivirus et statuer sur les risques restants. |
+| **R23** | Couverture insuffisante | En cours | P2-B puis P2-C, P3 et P4 | [P1](A02_MALWARE/P1/COVERAGE.csv) · [P2-A](A02_MALWARE/P2-A/COVERAGE.csv) | 253 candidats traités, cumul 543/2 520 à D3 ou plus (21,55 %). Instruire les 1 977 D2, les six alertes incertaines et les huit hors lot. Documenter les limites antivirus et statuer sur les risques restants. |
 | **R20** | Poste et anciens lanceurs | À vérifier | Dès maintenant | A01-F01 · A02-F015 | Utiliser un profil isolé. Écarter la venv et les chemins Argos hérités, vérifier les extensions et MCP effectifs du poste sans les activer ni supprimer de fichiers. |
 | **R24** | Installateur, hooks et build | À vérifier | A03–A04 | A01-F05 · A01-F06 · A01-F03 | Inventorier scripts, hooks, téléchargements et versions. Séparer le provisionnement privilégié. Prévoir un environnement de build jetable sans secrets ni accès au moteur réel. |
 | **R25** | Runner et accès à l’hôte | À vérifier | A04 | A01-F08 · A02-F026 | Cartographier socket du moteur, montages et privilèges. Démontrer que les essais restent confinés au moteur et au stockage jetables. |
@@ -158,5 +174,6 @@ Ne jamais joindre de secret, de cookie réel ou de journal privé aux preuves pu
 | 2026-12-20 | R01–R30 | Classement initial et rattachement des 38 constats. Aucun risque accepté, aucune clôture technique. | [État avant réorganisation](https://github.com/JN13012/ATROX/tree/4829ad089c1ae0cc57b631f3378cf500be5065c9/audit) |
 | 2026-12-20 | R23, R25, R31–R33 | Sur `ffefc12`, [P2-A](A02_MALWARE/P2-A/FINDINGS.md) documente les effets des bancs et la reprise WebFetch. R23 reste ouvert. Aucune admission ni correction. | [Différentiel](A02_MALWARE/P2-A/DIFFERENTIAL.csv) |
 | 2026-12-20 | R01–R33 | Fusion des registres, statuts et priorités conservés. | [Documents d’origine](https://github.com/JN13012/ATROX/tree/e79647faccf2705a6965027e984084bdcbd4cf10/audit) |
+| 2026-12-20 | R23–R26, R31–R33 | Revue statique ciblée de P2-A. Passage à P2-B autorisé. Aucune admission opérationnelle. | `2b50211` |
 
 Pour chaque changement, mettre à jour la ligne du point et ajouter une décision datée avec ID, révision, preuve expurgée et motif. Distinguer « corrigé » de « revalidé ». Une acceptation de risque exige une décision du pilote et une date de réexamen.
