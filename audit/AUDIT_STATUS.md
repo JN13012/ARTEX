@@ -23,6 +23,8 @@
 
 [Provenance ARTEX · P4](A03_DEPENDENCIES/P4_SOURCES/README.md) — cinq inventaires, deux registres de contrôle et [71 chemins npm](A03_DEPENDENCIES/P4_SOURCES/NPM_ORIGINS.csv). Node et huit digests Docker recoupés, [35 empreintes npm sans seconde source](A03_DEPENDENCIES/P4_SOURCES/NPM_REVIEW.csv), provenance Recharts expliquée. Réexaminer uniquement les exceptions et changements. Les tags retrouvés ne certifient pas les artefacts distribués.
 
+[R27 · CI/CD](diagrams/05-ci-cd.md) — revue statique effectuée. Aucun workflow à la racine sur les deux révisions. Activation à réexaminer séparément.
+
 ## Mémoire du chantier
 
 | Travail | Acquis réutilisable | Limite |

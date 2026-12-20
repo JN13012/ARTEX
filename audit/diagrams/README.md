@@ -10,6 +10,7 @@ Vues 02 à 04 complétées sur [81d8b125](https://github.com/JN13012/ATROX/tree/
 | [02 · Installateur](02-installation.md) | Deux choix et provisionnement, C03–C05 | Téléchargements normaux BBOT et Playwright acceptés. Vérifier les écarts réels. |
 | [03 · Docker](03-docker.md) | Compose principal, socket et option REA | A04 · autres variantes, couches, téléchargements, montages et permissions |
 | [04 · Démarrage](04-demarrage.md) | État initial des MCP et effets conditionnels | A05–A06 · destinations réseau, données transmises, secrets et limites des outils |
+| [05 · CI/CD](05-ci-cd.md) | Cinq workflows inactifs et historique | R27 · contrôles avant activation |
 
 ## Contrôles de provenance
 

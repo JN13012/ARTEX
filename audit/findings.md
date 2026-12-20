@@ -86,7 +86,7 @@ Les corrections de fond restent en A08. Si un prérequis manque, différer le sc
 | **R12** | Commandes et approbations Telegram | À vérifier | A06/A07 | A02-F006 · A01-F15 | Contrôler la révocation des utilisateurs et conversations, la séparation des tâches et l’indépendance des approbations. |
 | **R13** | Notifications SMTP | Défaut à traiter | A05/A07 | A02-F007 | Avec un relais factice sans TLS, vérifier le refus de tout envoi sensible, y compris sur le chemin de test. |
 | **R17** | Relecture distante des rapports | À vérifier | A06/A07 | A02-F012 | Vérifier l’expurgation du message complet et le refus de transfert vers un évaluateur non approuvé. |
-| **R27** | CI, bot et publication | À vérifier | Avant activation | A01-F09 · A01-F10 · A01-F11 | Maintenir les workflows importés inactifs. Vérifier séparément permissions des PR, données du bot, destinations, tags, artefacts et droits de publication. |
+| **R27** | CI, bot et publication | [Statique terminée, activation non qualifiée](diagrams/05-ci-cd.md) | Avant activation | A01-F09 · A01-F10 · A01-F11 | Maintenir les workflows importés inactifs. Vérifier séparément permissions des PR, données du bot, destinations, tags, artefacts et droits de publication. |
 | **R28** | Mises à jour et contrôle de version | À vérifier | A03/A07 | A01-F12 · A02-F017 | Distinguer requête facultative de version et mise à jour. Vérifier le consentement et la provenance de toute nouvelle révision avant admission. |
 
 ## P3 — Non-régression et documentation
@@ -248,5 +248,6 @@ Ne jamais joindre de secret, de cookie réel ou de journal privé aux preuves pu
 | 2026-12-20 | R24, R25 | [71 chemins vers dix projets directs](A03_DEPENDENCIES/P4_SOURCES/NPM_ORIGINS.csv). Arrêt au projet reconnu, réserve Recharts et variante REA. Le socket appartient au runner, absent des montages par défaut du worker. | [P4](A03_DEPENDENCIES/P4_SOURCES/README.md) |
 | 2026-12-20 | R24, R25 | Recharts expliqué. 839/874 sommes npm corroborées. Sources dynamiques reconnues acceptées. REA et Ghidra hors scénario standard. | [Contrôles](A03_DEPENDENCIES/P4_SOURCES/NPM_REVIEW.csv) |
 | 2026-12-20 | R24, R25, R34 | Provenance standard revue avec réserves. REA optionnel. Browser et ScopeSentry créés désactivés sur base neuve. WSL et moteur inaccessibles pour la vérification du poste. Aucun essai. | [Décision](AUDIT_STATUS.md#decision-wsl) |
+| 2026-12-20 | R27 | Cinq workflows imbriqués inactifs. 97 exécutions historiques sur deux anciens chemins. Export DeepSeek et destination GHCR tierce conditionnels. | [CI/CD](diagrams/05-ci-cd.md) |
 
 Pour chaque changement, mettre à jour la ligne du point et ajouter une décision datée avec ID, révision, preuve expurgée et motif. Distinguer « corrigé » de « revalidé ». Une acceptation de risque exige une décision du pilote et une date de réexamen.

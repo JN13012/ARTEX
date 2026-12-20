@@ -11,6 +11,7 @@ La revue des origines déclarées du scénario standard est terminée avec rése
 | S04 · Poste | Confirmer moteur dédié, ressources accessibles, ports locaux et état vierge. |
 | Construction isolée | Comparer entrées réellement résolues et images au registre. Élucider toute nouvelle origine. |
 | Ouverture puis essai | Observer processus, écritures et sorties sans tâche puis sur application de test. Vérifier les deux avis Python selon les usages et l’arrêt des services. |
+| [R27 · CI/CD](diagrams/05-ci-cd.md) | Revue statique faite. Vérifier droits, flux du bot, contrôles des tags et registres uniquement avant activation. |
 | Options | REA et Ghidra à qualifier uniquement si retenus. |
 
 **Décision en cours · A02 reste NON QUALIFIÉ.** P1 validée et [P2-A](A02_MALWARE/P2-A/REPORT.md) acceptée pour sa couverture ciblée. [P2-B intégrant S01](A02_MALWARE/P2-B/REPORT.md) réalisée. [A03 P1 / S02-A](A03_DEPENDENCIES/P1_GO/REPORT.md) retenue comme inventaire statique. [FV1-Go proposé en attente](A03_DEPENDENCIES/P1_GO/GO_READINESS.md), aucune compilation autorisée. [Aucune exécution autorisée](A02_MALWARE/P2-B/READINESS.md). Aucun malware confirmé à ce stade.
