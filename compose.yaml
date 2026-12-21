@@ -24,6 +24,8 @@ services:
     build:
       context: ./ARTEX
       dockerfile: Dockerfile
+      additional_contexts:
+        artex_sdk: ./sdk
     pull_policy: never
     command: ["-addr", ":8787", "-proxy", ""]
     depends_on:

@@ -1,6 +1,6 @@
 go 1.27.5
 
-use ./sdk
+use ./ARTEX
 
 replace (
 	github.com/creack/pty => ./third_party/pty

@@ -31,6 +31,7 @@ RUN --mount=type=cache,target=/src/web/.next/cache npm run build:static
 FROM --platform=$BUILDPLATFORM golang:1.26.12-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff AS build
 WORKDIR /src
 COPY go.mod go.sum ./
+COPY --from=artex_sdk / /sdk/
 RUN go mod download
 COPY . .
 # Reuse the frontend built above; build.sh skips its own frontend step.
