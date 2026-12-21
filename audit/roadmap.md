@@ -1,4 +1,4 @@
-# ATROX — Feuille de route de l’audit
+# ARTEX — Feuille de route de l’audit
 
 [Reprise du pilotage](AUDIT_STATUS.md) · [Diagrammes](diagrams/README.md)
 

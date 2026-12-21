@@ -1,6 +1,6 @@
-# Contribuer à ATROX
+# Contribuer à ARTEX
 
-ATROX est un projet de plateforme agentique local-first pour l’analyse
+ARTEX est un projet de plateforme agentique local-first pour l’analyse
 supervisée et les usages défensifs en cybersécurité. Appliquer les
 [exigences de sécurité][securite] et, pour le SDK, les
 [consignes du module][sdk].
@@ -39,11 +39,11 @@ supervisée et les usages défensifs en cybersécurité. Appliquer les
   ressources d’essai nécessaires. Vérifier les non-régressions et consigner
   les résultats, les limites et les contrôles omis.
 
-## Changements ATROX
+## Changements ARTEX
 
 - Garder le code Go simple et idiomatique. Préférer la bibliothèque standard,
   justifier les dépendances directes et transitives, traiter les erreurs et
-  appliquer `gofmt` aux changements ATROX. Tester les points d’entrée usuels
+  appliquer `gofmt` aux changements ARTEX. Tester les points d’entrée usuels
   et les cas d’échec ou de reprise concernés avec des données synthétiques
   ou expurgées. Garder les secrets et les preuves privées hors Git.
 - Limiter la documentation aux contrats, consignes durables et preuves

@@ -1,6 +1,6 @@
-# Identité ATROX et dépendances Go
+# Identité ARTEX et dépendances Go
 
-Inventaire des manifestes à partir de la révision `81d8b125f87424c2a9a7299e8b65700db88cfeda` de `JN13012/ATROX`. Le renommage touche les titres, le logo, les métadonnées, les libellés de l’interface et de l’extension, les traductions et la documentation courante. Les manifestes Go et npm gardent leurs versions et exigences. Seul le nom du paquet web privé devient `atrox-web`.
+Inventaire des manifestes à partir de la révision `81d8b125f87424c2a9a7299e8b65700db88cfeda` de `JN13012/ATROX`. Le paquet web privé s’appelle désormais `artex-web`. Les manifestes Go et npm gardent leurs versions et exigences.
 
 ## Modules et modes de résolution
 
@@ -10,8 +10,8 @@ Inventaire des manifestes à partir de la révision `81d8b125f87424c2a9a7299e8b6
 | [sdk/go.mod](../sdk/go.mod) | `github.com/Autumn-27/norma` | 1.26.3 | Quatre exigences directes. Voir le détail ci-dessous. |
 | [third_party/pty/go.mod](../third_party/pty/go.mod) | `github.com/creack/pty` | 1.18 | Aucune. |
 | [third_party/vt10x/go.mod](../third_party/vt10x/go.mod) | `github.com/hinshun/vt10x` | 1.14 | Aucune. |
-| [ATROX/go.mod](../ATROX/go.mod) | `github.com/Autumn-27/artex` | 1.26.11 | 86 exigences, dont 30 sans marqueur `// indirect`. Remplacement de Norma, détaillé ci-dessous. |
-| [chartcheck/go.mod](../ATROX/deploy/helm/test/chartcheck/go.mod) | `chartcheck` | 1.26.0 | 82 exigences, dont 5 sans marqueur `// indirect`. Kubernetes et YAML en direct. Aucun remplacement. |
+| [ARTEX/go.mod](../ARTEX/go.mod) | `github.com/Autumn-27/artex` | 1.26.11 | 86 exigences, dont 30 sans marqueur `// indirect`. Remplacement de Norma, détaillé ci-dessous. |
+| [chartcheck/go.mod](../ARTEX/deploy/helm/test/chartcheck/go.mod) | `chartcheck` | 1.26.0 | 82 exigences, dont 5 sans marqueur `// indirect`. Kubernetes et YAML en direct. Aucun remplacement. |
 
 Les nombres décrivent les manifestes. Le graphe sélectionné dépend du contexte, des métadonnées des dépendances et des remplacements actifs. Les inventaires exhaustifs des exigences directes et indirectes figurent dans les manifestes liés ci-dessus.
 
@@ -24,10 +24,10 @@ flowchart TD
     SDK -->|"GOWORK=off"| EV["hinshun/vt10x · 5011da428d02"]
     SDK -->|dans les deux modes| NET["golang.org/x/net · v0.55.0"]
     SDK -->|dans les deux modes| YAML["gopkg.in/yaml.v3 · v3.0.1"]
-    APP["ATROX/ · module applicatif autonome"] -->|"replace de Norma"| NORMA["BaaRai/Norma · v0.4.14"]
+    APP["ARTEX/ · module applicatif autonome"] -->|"replace de Norma"| NORMA["BaaRai/Norma · v0.4.14"]
     APP -->|exigences terminal indirectes| EP
     APP -->|exigences terminal indirectes| EV
-    APP -->|autres exigences| EXTA["Modules externes · ATROX/go.mod"]
+    APP -->|autres exigences| EXTA["Modules externes · ARTEX/go.mod"]
     H["chartcheck · module autonome"] -->|exigences| EXTH["Modules externes · Kubernetes, YAML"]
 ```
 
@@ -39,13 +39,13 @@ flowchart TD
 
 | Référence | Rôle |
 | --- | --- |
-| [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX/tree/95c5cea79bcfecdaf46328d8a84e78f73ba9bf49), [Autumn-27](https://github.com/Autumn-27) | Provenance de l’application, crédit d’auteur et références historiques. [Audit d’import A00](../audit/A00_PROVENANCE/P2/REPORT.md) et [changelog amont](../ATROX/CHANGELOG.md). |
+| [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX/tree/95c5cea79bcfecdaf46328d8a84e78f73ba9bf49), [Autumn-27](https://github.com/Autumn-27) | Provenance de l’application, crédit d’auteur et références historiques. [Audit d’import A00](../audit/A00_PROVENANCE/P2/REPORT.md) et [changelog amont](../ARTEX/CHANGELOG.md). |
 | `github.com/Autumn-27/artex`, `github.com/Autumn-27/norma` | Identités Go, imports et métadonnées de compatibilité. Le chemin en minuscules relève de Go. |
 | [BaaRai/Norma v0.4.14](https://github.com/BaaRai/Norma/tree/d582d87d153a9d64ce5a810997317730b1f49561) | Origine de la reprise du SDK et cible du remplacement externe dans l’application autonome. |
-| [Releases ARTEX](https://github.com/BaaRai/ARTEX/releases), `api.github.com/repos/BaaRai/ARTEX/releases/latest`, `raw.githubusercontent.com/BaaRai/ARTEX`, `ghcr.io/baarai/artex*` | Publications, bannières de mise à jour optionnelles, exemples de téléchargement, attestations et images amont. Voir [README applicatif](../ATROX/README.md), [configuration GHCR](../ATROX/docker-compose.ghcr.yml) et [vérification de mise à jour](../ATROX/server/update_check.go). Les liens communautaires, de CI et de signalement amont gardent leur destination. |
+| [Releases ARTEX](https://github.com/BaaRai/ARTEX/releases), `api.github.com/repos/BaaRai/ARTEX/releases/latest`, `raw.githubusercontent.com/BaaRai/ARTEX`, `ghcr.io/baarai/artex*` | Publications, bannières de mise à jour optionnelles, exemples de téléchargement, attestations et images amont. Voir [README applicatif](../ARTEX/README.md), [configuration GHCR](../ARTEX/docker-compose.ghcr.yml) et [vérification de mise à jour](../ARTEX/server/update_check.go). Les liens communautaires, de CI et de signalement amont gardent leur destination. |
 | [creack/pty et hinshun/vt10x](../third_party/README.md) | Sources amont épinglées des copies locales et modules distribués hors workspace. |
 | `ARTEX_*`, `artex`, `artex_token`, `artex.locale`, `X-ARTEX-*`, `X-Keenable-Title: ARTEX`, `ARTEX-Assessment/1.0` | Compatibilité des variables, binaires, services, clés du navigateur, formats et protocoles. Le compte intégré garde le nom `ARTEX`. |
-| [Licences](../ATROX/LICENSE), [licence et copyright du SDK](../sdk/LICENSE), [licences terminal](../third_party/README.md) | Textes et attributions préservés. Les rapports d’audit, anciens exemples et éléments de provenance gardent la graphie d’origine, y compris les variantes `Artex` et `artex`. |
+| [Licences](../ARTEX/LICENSE), [licence et copyright du SDK](../sdk/LICENSE), [licences terminal](../third_party/README.md) | Textes et attributions préservés. Les rapports d’audit, anciens exemples et éléments de provenance gardent la graphie d’origine, y compris les variantes `Artex` et `artex`. |
 
 ## Vérifications et réserves
 

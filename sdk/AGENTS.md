@@ -1,4 +1,4 @@
-# Développer le SDK ATROX
+# Développer le SDK ARTEX
 
 Appliquer les [consignes du dépôt][depot] à tout changement dans ce module.
 
@@ -17,7 +17,7 @@ Appliquer les [consignes du dépôt][depot] à tout changement dans ce module.
 - Pour toute adaptation ultérieure, vérifier les non-régressions du contrat
   touché, notamment la compatibilité des formats, les erreurs, l’annulation
   et les résultats partiels. Documenter les API Go exportées et les
-  invariants utiles dans les changements ATROX.
+  invariants utiles dans les changements ARTEX.
 
 [depot]: ../AGENTS.md
 [norma]: https://github.com/BaaRai/Norma/tree/d582d87d153a9d64ce5a810997317730b1f49561

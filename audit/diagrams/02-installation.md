@@ -25,6 +25,6 @@ flowchart TD
   K --> R
 ```
 
-Voir [provisionnement](../../ATROX/install.sh#L104), [Compose](../../ATROX/install.sh#L313) et [mode local](../../ATROX/install.sh#L343). Le mode local suppose Go disponible. Si npm est détecté, le script désactive les scripts automatiques de l’installation puis appelle explicitement [build:static](../../ATROX/web/package.json). Il remplace le répertoire de sortie de l’interface. Les deux modes enchaînent sur un démarrage si les étapes réussissent.
+Voir [provisionnement](../../ARTEX/install.sh#L104), [Compose](../../ARTEX/install.sh#L313) et [mode local](../../ARTEX/install.sh#L343). Le mode local suppose Go disponible. Si npm est détecté, le script désactive les scripts automatiques de l’installation puis appelle explicitement [build:static](../../ARTEX/web/package.json). Il remplace le répertoire de sortie de l’interface. Les deux modes enchaînent sur un démarrage si les étapes réussissent.
 
 Le provisionnement peut modifier les paquets et les groupes de l’hôte. Voir A01-F05, A02-F029, R20 et R24. Une compilation Go seule ne traverse pas cet installateur.

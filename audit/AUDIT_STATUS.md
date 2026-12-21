@@ -1,4 +1,4 @@
-# ATROX · Reprise du pilotage
+# ARTEX · Reprise du pilotage
 
 **Point de reprise du 20 décembre 2026** · [Base avant consolidation](https://github.com/JN13012/ATROX/tree/f72d8e5eff3ba2c994bc08342084da3a8604edb1) · branche de travail initiale `feat/norma-faithful-baseline`. Les rapports conservent leurs révisions propres. Vérifier tout écart de code avant de réutiliser un verdict.
 
@@ -24,4 +24,4 @@
 
 ## Message à transmettre au nouveau pilote
 
-> Reprends le pilotage ATROX à partir de ce document. Confirme la branche, le HEAD et les écarts depuis les références des rapports. Lis les décisions en vigueur et les preuves liées à R34. Rends un avis motivé sur A03 P1, puis propose le périmètre minimal restant pour FV1-Go et les critères de sortie. Distingue les dépendances déclarées, celles sélectionnées et les comportements réellement déclenchables. Signale les divergences au lieu de recommencer les audits validés. Pour cette reprise, reste en lecture seule, sans installation, téléchargement de dépendances, compilation, test, lancement ni changement de configuration.
+> Reprends le pilotage ARTEX à partir de ce document. Confirme la branche, le HEAD et les écarts depuis les références des rapports. Lis les décisions en vigueur et les preuves liées à R34. Rends un avis motivé sur A03 P1, puis propose le périmètre minimal restant pour FV1-Go et les critères de sortie. Distingue les dépendances déclarées, celles sélectionnées et les comportements réellement déclenchables. Signale les divergences au lieu de recommencer les audits validés. Pour cette reprise, reste en lecture seule, sans installation, téléchargement de dépendances, compilation, test, lancement ni changement de configuration.

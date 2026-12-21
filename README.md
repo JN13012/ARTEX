@@ -1,8 +1,12 @@
-# ATROX
+# ARTEX
 
 docker compose --profile backend up -d --build
 
-ATROX est un projet de plateforme agentique local-first pour l’analyse
+Pour réutiliser les volumes d’une installation Compose existante après
+un changement de nom du projet, renseigner l’ancien nom du projet dans
+`ARTEX_VOLUME_PREFIX` dans le fichier `.env` à la racine.
+
+ARTEX est un projet de plateforme agentique local-first pour l’analyse
 supervisée et les usages défensifs en cybersécurité. Le projet vise à
 réduire le travail répétitif et à rendre les observations, les preuves et
 les limites vérifiables.
@@ -17,7 +21,8 @@ d’une qualification distincte.
 
 - [Norma v0.4.14][norma], épinglé à
   `d582d87d153a9d64ce5a810997317730b1f49561`, fournit le socle actuel du SDK.
-- [ARTEX][artex] est repris dans [ATROX/](ATROX/). La [comparaison A00](audit/A00_PROVENANCE/P2/REPORT.md) établit la fidélité des 2 187 fichiers à la révision auditée.
+- [ARTEX][artex] est repris dans [ARTEX/](ARTEX/). La [comparaison A00](audit/A00_PROVENANCE/P2/REPORT.md) établit la fidélité des 2 187 fichiers à la révision auditée.
+  Les rapports archivés conservent les chemins de leurs révisions d’origine.
 
 ## Contenu et état
 

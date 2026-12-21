@@ -1,4 +1,4 @@
-name: atrox-postgres
+name: artex-postgres
 
 services:
   postgres:
@@ -19,9 +19,9 @@ services:
 
   backend:
     profiles: [backend]
-    image: ${ATROX_BACKEND_IMAGE:-atrox-backend:local}
+    image: ${ARTEX_BACKEND_IMAGE:-artex-backend:local}
     build:
-      context: ./ATROX
+      context: ./ARTEX
       dockerfile: Dockerfile
     pull_policy: never
     command: ["-addr", ":8787", "-proxy", ""]
@@ -53,7 +53,7 @@ services:
 
   frontend:
     build:
-      context: ./ATROX
+      context: ./ARTEX
       dockerfile_inline: |
         FROM node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
         ENV NEXT_PUBLIC_MOCK=1 NEXT_TELEMETRY_DISABLED=1
@@ -78,8 +78,11 @@ services:
 
 volumes:
   pgdata:
+    name: ${ARTEX_VOLUME_PREFIX:-${COMPOSE_PROJECT_NAME}}_pgdata
   backend-data:
+    name: ${ARTEX_VOLUME_PREFIX:-${COMPOSE_PROJECT_NAME}}_backend-data
   backend-keys:
+    name: ${ARTEX_VOLUME_PREFIX:-${COMPOSE_PROJECT_NAME}}_backend-keys
 
 networks:
   frontend-preview:

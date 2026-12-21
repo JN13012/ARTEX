@@ -1,4 +1,4 @@
-# SDK ATROX
+# SDK ARTEX
 
 A general-purpose **Agent Harness SDK in Go**. This SDK incorporates Norma v0.4.14, the engine that turns a language model into an autonomous agent: a streaming tool-use loop that lets a model read, run, and reason its way through a task while you keep control of the prompt, the tools, and the safety boundary.
 

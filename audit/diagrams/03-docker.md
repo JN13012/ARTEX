@@ -21,6 +21,6 @@ flowchart TD
 
 Les flèches des images parentes incluent les étapes intermédiaires. Les instructions FROM des quatre recettes fixent des empreintes. Cela ne couvre pas les téléchargements effectués dans les couches.
 
-[Panneau](../../ATROX/Dockerfile) · [Runner](../../ATROX/Dockerfile.runner) · [Worker](../../ATROX/Dockerfile.worker) · [Proxy](../../ATROX/Dockerfile.egress-proxy)
+[Panneau](../../ARTEX/Dockerfile) · [Runner](../../ARTEX/Dockerfile.runner) · [Worker](../../ARTEX/Dockerfile.worker) · [Proxy](../../ARTEX/Dockerfile.egress-proxy)
 
-Le [Compose](../../ATROX/docker-compose.yml) réserve worker et proxy au profil build-only. Leur construction ne prouve pas leur démarrage. Le runner reçoit un [socket Docker](../../ATROX/docker-compose.yml#L181). Vérifier le moteur réellement exposé et les ressources existantes avant essai, R25 et A02-F030/F034. Le [mode local](../../ATROX/install.sh#L356) utilise un tag PostgreSQL mobile et un volume nommé potentiellement existant.
+Le [Compose](../../ARTEX/docker-compose.yml) réserve worker et proxy au profil build-only. Leur construction ne prouve pas leur démarrage. Le runner reçoit un [socket Docker](../../ARTEX/docker-compose.yml#L181). Vérifier le moteur réellement exposé et les ressources existantes avant essai, R25 et A02-F030/F034. Le [mode local](../../ARTEX/install.sh#L356) utilise un tag PostgreSQL mobile et un volume nommé potentiellement existant.
