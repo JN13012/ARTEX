@@ -1,9 +1,5 @@
 # Install ARTEX
 
-The examples that clone `BaaRai/ARTEX` or use upstream images apply to the
-upstream distribution. See the [ARTEX security requirements](../docs/SECURITY.md)
-and [dependency guide](../docs/DEPENDANCES_GO.md) for the status of this checkout.
-
 ARTEX is self-hosted. The supported setup is Docker Compose, which starts ARTEX and PostgreSQL
 together. You need an LLM API key for exploration, but the console starts without one and you can
 add it later in the UI.

@@ -5,7 +5,7 @@ type: application
 version: 0.1.0
 # ValidatingAdmissionPolicy with the CEL cidr() and quantity() libraries.
 kubeVersion: ">=1.31.0-0"
-home: https://github.com/JN13012/ARTEX
+home: https://github.com/BaaRai/ARTEX
 sources:
   - https://github.com/BaaRai/ARTEX
 keywords:

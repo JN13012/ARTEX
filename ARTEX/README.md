@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="web/public/logo.png" width="84" alt="ARTEX logo" />
+<img src="web/public/logo.svg" width="84" alt="ARTEX logo" />
 
 # ARTEX
 
@@ -10,11 +10,11 @@
 Self-hosted multi-agent offensive security. A planner explores, workers run real tools,
 and every finding stays bound to the assets and HTTP traffic that prove it.
 
-[![Upstream ARTEX release](https://badgen.net/github/release/BaaRai/ARTEX?label=upstream%20release&color=6b34db)](https://github.com/BaaRai/ARTEX/releases)
-[AGPL-3.0 license](LICENSE)
+[![Release](https://badgen.net/github/release/BaaRai/ARTEX?label=release&color=6b34db)](https://github.com/BaaRai/ARTEX/releases)
+[![License](https://img.shields.io/github/license/BaaRai/ARTEX?color=6b34db)](LICENSE)
 [![X](web/public/x-badge.svg)](https://x.com/racem_m3lm)
-[![Upstream ARTEX CI](https://github.com/BaaRai/ARTEX/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/BaaRai/ARTEX/actions/workflows/ci.yml)
-[Go module](go.mod)
+[![CI](https://github.com/BaaRai/ARTEX/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/BaaRai/ARTEX/actions/workflows/ci.yml)
+[![Go](https://img.shields.io/github/go-mod/go-version/BaaRai/ARTEX?color=6b34db)](go.mod)
 [![Discord](https://img.shields.io/badge/Discord-join%20the%20server-5865F2?logo=discord&logoColor=white)](https://discord.gg/VKyvMTcgXh)
 
 [Quick start](#quick-start) · [Install guide](INSTALL.md) · [Screenshots](#screenshots) · [How it works](#how-it-works) · [Installation](#installation) · [Configuration](#configuration) · [Security](SECURITY.md)
@@ -24,12 +24,6 @@ and every finding stays bound to the assets and HTTP traffic that prove it.
 </div>
 
 ---
-
-This directory contains the application imported from upstream ARTEX. See the
-[ARTEX project overview](../README.md) and [Go dependency guide](../docs/DEPENDANCES_GO.md).
-Examples that clone `BaaRai/ARTEX` or pull `ghcr.io/baarai/artex` use upstream sources
-or artifacts. Local service names, environment variables, and CLI names retain their
-original spelling.
 
 ARTEX is a self-hosted, LLM-driven penetration testing platform. It is not a chat wrapper around
 a scanner: a planner splits a goal into intents, workers execute them with real tools, and the
@@ -324,6 +318,10 @@ worker remains confined to the intent it claimed.
   addresses for the task, as a click does, and creates no rule and no exemption. Turbo is not the
   target gate switch: the gate stays on, a target or a call that a block or deny rule refuses stays
   refused, and sandbox egress, platform exemptions and every other network control are unchanged.
+  Turbo approves a Task Scope entry only when it falls inside the scope the operator approved: a
+  subdomain of an approved domain, an address or range inside an approved range, a company the
+  operator granted. Anything else the agent asks for waits for an operator, because the agent reads
+  content the target controls and must not widen the engagement's scope on its own.
   Two kinds of request still wait for an operator: the approval of a command that a deny rule
   matches or may match (the ask stands for the deny rule, or outranks it), and the built-in
   approvals of persistent changes (custom tools, MCP servers, skills).
@@ -482,7 +480,7 @@ built-in skills are used.
 
 #### Compose stack from the prebuilt image
 
-`docker-compose.ghcr.yml` runs the upstream ARTEX + PostgreSQL stack from the released image, with no
+`docker-compose.ghcr.yml` runs the same ARTEX + PostgreSQL stack from the released image, with no
 checkout build. It pins `0.7.1` unless `ARTEX_IMAGE_TAG` overrides it. Download the file and
 `.env.example` for the initial installation:
 
@@ -618,7 +616,7 @@ neither.
 
 ```bash
 sha256sum -c SHA256SUMS                           # add --ignore-missing if you downloaded only some zips
-gh attestation verify <zip> --repo BaaRai/ARTEX   # built by the upstream release workflow
+gh attestation verify <zip> --repo BaaRai/ARTEX   # built by this repository's release workflow
 ```
 
 ### Option 4: build the single binary from source
@@ -791,7 +789,7 @@ through the recording proxy, so a configured HTTP proxy neither carries nor hide
 entries restricts it to those resolvers. Without a usable resolver, enrichment stays disabled
 instead of falling back to a public resolver.
 
-**Scanner User-Agent (opt-in per task)** adds the stable `ARTEX-Assessment/1.0` User-Agent to supported
+**Scanner User-Agent (opt-in per task)** adds a stable ARTEX User-Agent to supported
 target requests so defenders can correlate them with an approved assessment. See the
 [configuration and WAF triage guide](docs/scanner-user-agent.md).
 
@@ -1063,7 +1061,7 @@ Daily cron example (03:20, operator crontab):
 > image (alternatively, bind-mount a host directory of custom skills).
 
 **Update banner (opt-in, off by default)**: start ARTEX with `ARTEX_UPDATE_CHECK=1` to ask the
-public GitHub releases API for the latest upstream ARTEX tag, at most once per 24 hours (cached in memory; a
+public GitHub releases API for the latest tag, at most once per 24 hours (cached in memory; a
 failed check is not retried within that window). When the release is newer, the web UI shows a
 dismissible strip linking to Releases. The request sends only `User-Agent: artex-update-check`.
 Unset, ARTEX makes no update request and shows no banner.
@@ -1249,9 +1247,7 @@ Operational security properties:
 
 ## About this project
 
-ARTEX incorporates [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX), the community continuation of ARTEX, originally by [Autumn-27](https://github.com/Autumn-27). The [upstream changelog](CHANGELOG.md) records its features and fixes under the AGPL-3.0 license. The original repository is no longer public, so the link points to the author profile.
-
-The [original ARTEX logo](docs/assets/artex-logo-original.png) is preserved with the upstream references.
+This repository is the actively maintained community continuation of ARTEX, originally by [Autumn-27](https://github.com/Autumn-27). It diverges from the original with its own features and fixes, tracked in [CHANGELOG.md](CHANGELOG.md), under the same AGPL-3.0 license. The original repository is no longer public, so the link points to the author profile.
 
 ---
 

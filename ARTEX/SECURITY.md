@@ -1,12 +1,8 @@
 # Security Policy
 
-The supported releases and reporting channel below refer to upstream ARTEX.
-ARTEX's requirements and qualification status are tracked in the
-[project security document](../docs/SECURITY.md) and [audit status](../audit/AUDIT_STATUS.md).
-
 ## Supported Versions
 
-Upstream ARTEX provides security fixes only for its latest official release line. The `main` branch is not considered a stable release and may change at any time.
+ARTEX is an autonomous penetration-testing tool. Security fixes are provided only for the latest official release line. The `main` branch is not considered a stable release and may change at any time.
 
 Only the latest release line receives security fixes. Older releases do not receive fixes; please upgrade to the latest release.
 
