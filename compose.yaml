@@ -7,7 +7,7 @@ services:
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-artex}
       POSTGRES_DB: ${POSTGRES_DB:-artex}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the root .env file}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
       POSTGRES_HOST_AUTH_METHOD: scram-sha-256
     volumes:
       - pgdata:/var/lib/postgresql/data
@@ -31,28 +31,95 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      artex-runner:
+        condition: service_healthy
     environment:
       ARTEX_PG_HOST: postgres
       ARTEX_PG_PORT: "5432"
       ARTEX_PG_USER: ${POSTGRES_USER:-artex}
       ARTEX_PG_DBNAME: ${POSTGRES_DB:-artex}
-      ARTEX_PG_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the root .env file}
+      ARTEX_PG_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
       ARTEX_PG_SSLMODE: disable
       ARTEX_JWT_KEY_DIR: /app/keys
       ARTEX_SANDBOX: required
-      ARTEX_RUNNER_URL: http://127.0.0.1:8789
+      ARTEX_RUNNER_URL: http://artex-runner:8789
+      ARTEX_RUNNER_TOKEN: ${ARTEX_RUNNER_TOKEN:?Set ARTEX_RUNNER_TOKEN in .env}
     security_opt:
       - no-new-privileges:true
     ports:
       - "127.0.0.1:8787:8787"
+    networks:
+      - default
+      - runner-net
+      - capture-net
     volumes:
       - backend-data:/app/data
       - backend-keys:/app/keys
+      - ../artex-runtime/tasks:/app/data/tasks
+      - ../artex-runtime/egress-audit:/app/data/egress-audit
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8787/api/health"]
       interval: 5s
       timeout: 3s
       retries: 10
+    restart: unless-stopped
+
+  artex-runner:
+    image: artex-runner:local
+    build:
+      context: ./ARTEX
+      dockerfile: Dockerfile.runner
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+    networks:
+      - runner-net
+    volumes:
+      - ${ARTEX_DOCKER_SOCK:-/var/run/docker.sock}:/var/run/docker.sock
+      - ../artex-runtime/tasks:/app/data/tasks
+      - ../artex-runtime/egress-audit:/app/data/egress-audit
+    environment:
+      DOCKER_SOCK: /var/run/docker.sock
+      ARTEX_RUNNER_TOKEN: ${ARTEX_RUNNER_TOKEN:?Set ARTEX_RUNNER_TOKEN in .env}
+      ARTEX_WORKER_IMAGE: artex-worker:local
+      ARTEX_EGRESS_PROXY_IMAGE: artex-egress-proxy:local
+      ARTEX_WORKSPACE_ROOT: /app/data/tasks
+      ARTEX_AUDIT_ROOT: /app/data/egress-audit
+      ARTEX_HOST_WORKSPACE_ROOT: ../artex-runtime/tasks
+      ARTEX_HOST_AUDIT_ROOT: ../artex-runtime/egress-audit
+      ARTEX_TASK_NET_PREFIX: artex-task-
+      ARTEX_EGRESS_NET: egress-net
+      ARTEX_CAPTURE_NET: capture-net
+      ARTEX_CAPTURE_UPSTREAM: ""
+      ARTEX_LANDLOCK: enforce
+      ARTEX_WORKER_MEMORY_MIB: "2048"
+      ARTEX_WORKER_EXTRA_BINDS: ""
+      ARTEX_WORKER_EXTRA_BIND_ROOTS: ""
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'curl -fsS -H "Authorization: Bearer $$ARTEX_RUNNER_TOKEN" http://127.0.0.1:8789/v1/health'
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  artex-worker:
+    profiles: [build-only]
+    image: artex-worker:local
+    build:
+      context: ./ARTEX
+      dockerfile: Dockerfile.worker
+
+  artex-egress-proxy:
+    profiles: [build-only]
+    image: artex-egress-proxy:local
+    build:
+      context: ./ARTEX
+      dockerfile: Dockerfile.egress-proxy
 
   frontend:
     build:
@@ -89,3 +156,15 @@ volumes:
 
 networks:
   frontend-preview:
+
+  runner-net:
+    internal: true
+
+  egress-net:
+    name: egress-net
+    driver: bridge
+
+  capture-net:
+    name: capture-net
+    driver: bridge
+    internal: true
