@@ -1,5 +1,7 @@
 # ATROX
 
+docker compose --profile backend up -d --build
+
 ATROX est un projet de plateforme agentique local-first pour l’analyse
 supervisée et les usages défensifs en cybersécurité. Le projet vise à
 réduire le travail répétitif et à rendre les observations, les preuves et
