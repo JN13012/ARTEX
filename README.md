@@ -1,6 +1,6 @@
 # ARTEX
 
-docker compose --profile backend up -d --build
+
 
 Pour réutiliser les volumes d’une installation Compose existante après
 un changement de nom du projet, renseigner l’ancien nom du projet dans
